@@ -1,0 +1,102 @@
+/* 전체: 흑백 위주, 단순하게 */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  background: #f2f2f2;
+  color: #111;
+}
+
+/* 위쪽 도구 막대 */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { border-color: #111; }
+
+/* 지금 고른 도구·시간 */
+button.active {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+button.primary {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#clock {
+  min-width: 48px;
+  text-align: right;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 그리기 판: 캔버스 2장을 같은 자리에 겹친다 */
+main {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.board {
+  position: relative;
+  width: 600px;
+  height: 800px;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+.board canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 600px;   /* 화면 크기 = 캔버스 크기 (Atrament가 굵기를 이 크기 기준으로 계산) */
+  height: 800px;
+  touch-action: none;
+}
+
+/* 러프 판은 검정으로 그리고 판 전체를 반투명하게 보여 준다
+   (투명도는 drawing.js의 ROUGH_ALPHA로 정한다) */
+#rough {
+  pointer-events: none;  /* 러프 펜을 고를 때만 마우스를 받는다 (main.js) */
+}
+
+#rough.on { pointer-events: auto; }
+
+/* 시작 전·시간 종료 안내 (그림을 가리지 않게 판 아래에 둔다) */
+#notice {
+  margin: 0 0 16px;
+  text-align: center;
+  color: #666;
+}

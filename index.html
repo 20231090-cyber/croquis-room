@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>그림 연습실</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 위쪽 도구 막대 -->
+  <header class="toolbar">
+    <!-- 그리기 도구: data-tool 값으로 어떤 도구인지 구분한다 -->
+    <div class="group" id="tools">
+      <button data-tool="rough" class="active">러프</button>
+      <button data-tool="line">선화</button>
+      <button data-tool="red">붉은 펜</button>
+      <button data-tool="eraser">지우개</button>
+    </div>
+
+    <div class="group">
+      <button id="undo">되돌리기</button>
+      <button id="clear">전체 지우기</button>
+    </div>
+
+    <!-- 타이머: data-sec 값이 연습 시간(초) -->
+    <div class="group" id="times">
+      <button data-sec="30" class="active">30초</button>
+      <button data-sec="60">1분</button>
+      <button data-sec="120">2분</button>
+      <button data-sec="300">5분</button>
+    </div>
+
+    <div class="group">
+      <span id="clock">0:30</span>
+      <button id="start" class="primary">시작</button>
+    </div>
+  </header>
+
+  <!-- 캔버스 2장을 겹쳐 둔다.
+       main: 선화·붉은 펜·지우개가 그리는 판
+       rough: 러프 펜 한 획을 잠깐 그리는 판 (획이 끝나면 main으로 옮기고 비운다) -->
+  <main>
+    <div class="board">
+      <canvas id="main" width="600" height="800"></canvas>
+      <canvas id="rough" width="600" height="800"></canvas>
+    </div>
+  </main>
+  <p id="notice">시간을 고르고 시작을 누르세요</p>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

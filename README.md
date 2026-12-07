@@ -4,7 +4,7 @@
 
 - 유닉스시스템프로그래밍 기말 프로젝트 (2026-2)
 - 배포 주소(예정): https://20231090-cyber.github.io/croquis-room/
-- 현재 버전: v0.1 (저장소 만들기, 레퍼런스 원본 예제 실행, 라이선스 확인)
+- 현재 버전: v0.2 (그리기 판 + 타이머)
 
 ## 해결하려는 문제
 
@@ -19,7 +19,7 @@
 
 | 레퍼런스 | 이 프로젝트에서 쓰는 곳 | 원본 예제 | 라이선스 |
 | --- | --- | --- | --- |
-| [jakubfiala/atrament](https://github.com/jakubfiala/atrament) v5.1.0 | 그리기 판 (펜, 지우개, 선 스무딩) | 저장소의 `demo/` 폴더 | MIT (Copyright 2024 Jakub Fiala) |
+| [jakubfiala/atrament](https://github.com/jakubfiala/atrament) v5.1.0 | 그리기 판 (펜, 지우개, 선 스무딩). `lib/atrament/`에 원본 파일을 그대로 둠 | 저장소의 `demo/` 폴더 | MIT (Copyright 2024 Jakub Fiala) |
 | [WordPress/openverse](https://github.com/WordPress/openverse) API | 크로키 자료(사진) 검색 | API 문서의 검색 예제 `GET https://api.openverse.org/v1/images/?q=test` | 코드: MIT (Copyright 2021 Openverse) / 검색된 이미지: 이미지마다 다름 (CC 라이선스·퍼블릭 도메인) |
 
 라이선스 확인 메모
@@ -34,7 +34,22 @@
 
 ## 실행 방법
 
-v0.1에는 아직 사이트 코드가 없습니다. 레퍼런스 원본 예제를 실행한 기록은 [CHANGELOG.md](CHANGELOG.md)의 v0.1 항목을 참고하세요.
+1. 저장소를 내려받습니다: `git clone https://github.com/20231090-cyber/croquis-room.git`
+2. VS Code로 폴더를 열고 `index.html`을 마우스 오른쪽 버튼으로 눌러 **Open with Live Server**를 고릅니다.
+   - 자바스크립트 모듈(`type="module"`)을 쓰기 때문에 파일을 더블클릭해서 열면 동작하지 않습니다.
+
+## 파일 구성
+
+| 파일 | 하는 일 | 작성 |
+| --- | --- | --- |
+| `index.html` | 화면 뼈대 (도구 막대, 그리기 판) | 직접 |
+| `css/style.css` | 화면 꾸미기 | 직접 |
+| `js/main.js` | 버튼과 그리기 판·타이머 연결 | 직접 |
+| `js/drawing.js` | 펜 3종, 지우개, 되돌리기, 전체 지우기, 잠금 | 직접 (Atrament 사용) |
+| `js/timer.js` | 연습 시간 타이머 | 직접 |
+| `lib/atrament/` | Atrament 5.1.0 원본 파일과 라이선스 | 원본 그대로 복사 |
+
+버전별 변경 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
 ## 기술 스택
 
