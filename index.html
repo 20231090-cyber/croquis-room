@@ -9,7 +9,8 @@
 <body>
   <!-- [레퍼런스] Tabler Icons 3.56.0 (MIT, Copyright (c) 2020-2026 Paweł Kuna, https://github.com/tabler/tabler-icons)
        outline 아이콘 pencil, eraser, arrow-back-up, trash, photo, folder, search,
-       player-play, player-pause, refresh, player-skip-forward, check, grid-4x4, arrows-move, restore 의 SVG 경로를 그대로 옮김. <use>로 불러 씀 -->
+       player-play, player-pause, refresh, player-skip-forward, check, grid-4x4, arrows-move, restore,
+       arrows-left-right, download 의 SVG 경로를 그대로 옮김. <use>로 불러 씀 -->
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
     <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
@@ -83,6 +84,17 @@
       <path d="M3.06 13a9 9 0 1 0 .49 -4.087" />
       <path d="M3 4.001v5h5" />
       <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    </symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 17l-18 0" />
+      <path d="M6 10l-3 -3l3 -3" />
+      <path d="M3 7l18 0" />
+      <path d="M18 20l3 -3l-3 -3" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+      <path d="M7 11l5 5l5 -5" />
+      <path d="M12 4l0 12" />
     </symbol>
   </svg>
 
@@ -175,6 +187,10 @@
           <button data-sec="120">2m</button>
           <button data-sec="300">5m</button>
         </div>
+        <!-- 자료 틀과 그리기 판 좌우 바꾸기 (localStorage에 저장) -->
+        <button id="swap" class="icon-btn swap" title="Swap" aria-label="Swap">
+          <svg class="icon"><use href="#i-swap" /></svg>
+        </button>
       </div>
 
       <!-- 가운데: 큰 시계 -->
@@ -183,14 +199,14 @@
       <!-- 오른쪽: 상태에 따라 바뀜
            시작 전: Start·Skip (첫 획을 그어도 시작) / 그리는 중·일시정지: Pause(Resume)·Done·Restart / 늘: Quit -->
       <div class="group bar-right">
-        <button id="start" class="primary icon-btn" title="Start" aria-label="Start">
+        <button id="start" class="primary icon-btn" title="Start (Space)" aria-label="Start">
           <svg class="icon"><use href="#i-play" /></svg>
         </button>
         <button id="skip" class="icon-btn" title="Skip" aria-label="Skip">
           <svg class="icon"><use href="#i-skip" /></svg>
         </button>
         <!-- 한 버튼에서 아이콘·이름만 Pause ↔ Resume -->
-        <button id="pause" class="icon-btn" title="Pause" aria-label="Pause" hidden>
+        <button id="pause" class="icon-btn" title="Pause (Space)" aria-label="Pause" hidden>
           <svg class="icon"><use id="pause-icon" href="#i-pause" /></svg>
         </button>
         <button id="done" class="icon-btn" title="Done" aria-label="Done" hidden>
@@ -234,25 +250,34 @@
       <div class="col">
         <!-- 그리기 판 위: 아이콘 버튼 (Tabler Icons) -->
         <div class="col-bar">
-          <!-- 그리기 도구: data-tool 값으로 구분. 펜 아이콘 색 = 실제 선 색 -->
+          <!-- 그리기 도구: data-tool 값으로 구분. 펜 아이콘 색 = 실제 선 색. title 괄호 안은 단축키 -->
           <div class="group" id="tools">
-            <button data-tool="rough" class="icon-btn active" title="Rough" aria-label="Rough">
+            <button data-tool="rough" class="icon-btn active" title="Rough (1)" aria-label="Rough">
               <svg class="icon pen-rough"><use href="#i-pencil" /></svg>
             </button>
-            <button data-tool="line" class="icon-btn" title="Line" aria-label="Line">
+            <button data-tool="line" class="icon-btn" title="Line (2)" aria-label="Line">
               <svg class="icon pen-line"><use href="#i-pencil" /></svg>
             </button>
-            <button data-tool="red" class="icon-btn" title="Red Pen" aria-label="Red Pen">
+            <button data-tool="red" class="icon-btn" title="Red Pen (3)" aria-label="Red Pen">
               <svg class="icon pen-red"><use href="#i-pencil" /></svg>
             </button>
-            <button data-tool="eraser" class="icon-btn" title="Eraser" aria-label="Eraser">
+            <button data-tool="eraser" class="icon-btn" title="Eraser (E)" aria-label="Eraser">
               <svg class="icon"><use href="#i-eraser" /></svg>
             </button>
           </div>
 
-          <button id="undo" class="icon-btn" title="Undo" aria-label="Undo">
+          <!-- 지우개 크기: 지우개를 골랐을 때만 보임 (안 보일 때도 자리는 비워 둠) -->
+          <div class="group" id="eraser-sizes">
+            <button data-size="S" title="Eraser 10px">S</button>
+            <button data-size="M" title="Eraser 20px">M</button>
+            <button data-size="L" title="Eraser 40px">L</button>
+          </div>
+
+          <button id="undo" class="icon-btn" title="Undo (Ctrl+Z)" aria-label="Undo">
             <svg class="icon"><use href="#i-undo" /></svg>
           </button>
+          <!-- Undo 켜기/끄기 (localStorage에 저장) -->
+          <label title="Undo on/off"><input id="undo-on" type="checkbox" checked>Undo</label>
 
           <!-- 전체 지우기는 실수로 누르지 않게 오른쪽 끝에 따로 -->
           <button id="clear" class="icon-btn bar-end" title="Clear All" aria-label="Clear All">
@@ -335,8 +360,34 @@
             <svg class="icon"><use href="#i-grid" /></svg>
           </button>
         </div>
+
+        <!-- 내 그림만 PNG로 저장 (사진·붉은 펜은 넣지 않음, 아래 띠에 기록) -->
+        <div class="panel-save">
+          <button id="save-png" class="icon-btn wide" title="Save PNG" aria-label="Save PNG">
+            <svg class="icon"><use href="#i-download" /></svg>Save PNG
+          </button>
+        </div>
       </aside>
     </main>
+  </section>
+
+  <!-- ========== 화면 5. 결과: 이번 연습에서 그린 장 모아 보기 ========== -->
+  <section id="result-screen" hidden>
+    <!-- 위 막대: 왼쪽 제목·안내, 오른쪽 저장·새 연습 (양 끝을 카드 격자에 맞춤) -->
+    <header class="toolbar result-bar">
+      <div class="group">
+        <!-- "이번 연습 결과 · 5장 · 총 6:40" -->
+        <span id="result-title" class="result-title"></span>
+        <span class="record">새로고침하면 사라져요</span>
+      </div>
+      <div class="group">
+        <button id="save-all" class="primary">Save All</button>
+        <button id="new-session">New Session</button>
+      </div>
+    </header>
+
+    <!-- 카드 격자: 카드마다 내 그림 + 원본(작게) + 기록 + 저장 버튼 -->
+    <div id="result-list" class="result-list"></div>
   </section>
 
   <script type="module" src="js/main.js"></script>

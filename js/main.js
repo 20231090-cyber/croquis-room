@@ -1,16 +1,19 @@
 // 화면 흐름과 버튼 연결
-import { setTool, setLocked, undo, clearAll, reset, getDrawing, onStrokeStart } from './drawing.js';
+import { setTool, setEraserSize, setLocked, undo, clearAll, reset, getDrawing, hasDrawn, onStrokeStart } from './drawing.js';
 import { startTimer, stopTimer, pauseTimer, resumeTimer, leftSeconds, formatTime } from './timer.js';
 import { getPicked, showInFrame, makeCredit } from './materials.js';
 import { setAdjust } from './adjust.js';
-import { startSession, current, hasNext, goNext, progressText } from './session.js';
+import { startSession, current, hasNext, goNext, progressText, sheetNumber } from './session.js';
 import { openOverlay } from './overlay.js';
-import { clearRecords, startRecord, endRecord, cancelRecord, currentRecord, formatRecord } from './record.js';
+import { clearRecords, startRecord, endRecord, cancelRecord, currentRecord, getRecords, formatRecord } from './record.js';
+import { saveRecordPng } from './save.js';
+import { showResults } from './results.js';
 import './grid.js';
 
 const pickScreen = document.getElementById('pick-screen');
 const practiceScreen = document.getElementById('practice-screen');
 const overlayScreen = document.getElementById('overlay-screen');
+const resultScreen = document.getElementById('result-screen');
 
 const refImage = document.getElementById('ref');
 const clock = document.getElementById('clock');
@@ -24,6 +27,10 @@ const doneButton = document.getElementById('done');
 const restartButton = document.getElementById('restart');
 const toolButtons = document.querySelectorAll('#tools button');
 const timeButtons = document.querySelectorAll('#times button');
+const sizeButtons = document.querySelectorAll('#eraser-sizes button');
+const undoButton = document.getElementById('undo');
+const undoCheck = document.getElementById('undo-on');
+const swapButton = document.getElementById('swap');
 
 const overlayCredit = document.getElementById('ov-credit');
 const overlayProgress = document.getElementById('ov-progress');
@@ -33,9 +40,14 @@ const nextButton = document.getElementById('next');
 let seconds = 30;        // 연습 시간(초)
 let state = 'ready';     // 'ready' 시작 전 / 'running' 그리는 중 / 'paused' 일시정지
 
+// localStorage에 저장하는 설정
+let swapped = localStorage.getItem('swap') === 'on';           // 좌우 바꾸기 (기본 끔)
+let undoOn = localStorage.getItem('undoOn') !== 'off';         // Undo (기본 켬)
+let eraserSize = localStorage.getItem('eraserSize') || 'S';    // 지우개 크기 (기본 S)
+
 // 화면 하나만 보이기
 function showScreen(screen) {
-  [pickScreen, practiceScreen, overlayScreen].forEach((s) => { s.hidden = s !== screen; });
+  [pickScreen, practiceScreen, overlayScreen, resultScreen].forEach((s) => { s.hidden = s !== screen; });
 }
 
 // 누른 버튼만 검게 표시
@@ -62,7 +74,7 @@ function showState(name) {
   // 한 버튼에서 아이콘·이름만 Pause ↔ Resume
   const label = paused ? 'Resume' : 'Pause';
   pauseIcon.setAttribute('href', paused ? '#i-play' : '#i-pause');
-  pauseButton.title = label;
+  pauseButton.title = `${label} (Space)`;
   pauseButton.setAttribute('aria-label', label);
 
   // 그리기 잠금: 일시정지 중에만 (시작 전에도 그릴 수 있음, 첫 획에 시작)
@@ -92,21 +104,39 @@ function showSheet() {
 function showOverlay() {
   const item = current();
   const record = currentRecord();
-  openOverlay(refImage.src, refImage.style.filter, getDrawing());
+  openOverlay(refImage.src, refImage.style.filter, record.drawing);
   overlayCredit.replaceChildren(makeCredit(item));
   overlayProgress.textContent = progressText();
-  overlayRecord.textContent = record ? formatRecord(record) : '';
+  overlayRecord.textContent = formatRecord(record);
   nextButton.textContent = hasNext() ? 'Next' : 'Finish';
   showScreen(overlayScreen);
 }
 
-// 중단·끝 → 자료 고르기 (고른 목록 유지)
+// 중단·끝 → 그린 장이 있으면 결과 화면, 없으면 자료 고르기 (고른 목록 유지)
 function endSession() {
   stopTimer();
   cancelRecord();
   reset();
   setLocked(true);
-  showScreen(pickScreen);
+  if (getRecords().length > 0) {
+    showResults();
+    showScreen(resultScreen);
+  } else {
+    showScreen(pickScreen);
+  }
+}
+
+// 지금 장의 기록 남기기: 그림·원본·장 번호도 같이 (결과 화면용)
+// 판을 잠근 뒤에 불러야 그리던 러프 획까지 들어감
+function saveRecord(drawnSec, stopped) {
+  endRecord(drawnSec, {
+    stopped,
+    drawing: getDrawing(),
+    photoSrc: refImage.src,
+    item: current(),
+    sheetNo: sheetNumber(),
+    sheetText: progressText(),
+  });
 }
 
 // 자료 고르기 → 첫 장
@@ -138,14 +168,58 @@ timeButtons.forEach((button) => {
   });
 });
 
-document.getElementById('undo').addEventListener('click', undo);
+// 지우개 크기 S·M·L (마지막 선택 저장)
+function pickEraserSize(size) {
+  eraserSize = size;
+  localStorage.setItem('eraserSize', size);
+  setEraserSize(size);
+  sizeButtons.forEach((b) => b.classList.toggle('active', b.dataset.size === size));
+}
+
+sizeButtons.forEach((button) => {
+  button.addEventListener('click', () => pickEraserSize(button.dataset.size));
+});
+pickEraserSize(eraserSize);
+
+// Undo: 꺼져 있으면 버튼·Ctrl+Z 모두 동작 안 함
+function doUndo() {
+  if (undoOn) undo();
+}
+
+undoButton.addEventListener('click', doUndo);
 document.getElementById('clear').addEventListener('click', clearAll);
+
+// Undo 켜기/끄기 (그리는 중에도 바꿀 수 있음, 되돌리기 기록은 계속 저장)
+function showUndoOn() {
+  undoCheck.checked = undoOn;
+  undoButton.disabled = !undoOn;
+}
+
+undoCheck.addEventListener('change', () => {
+  undoOn = undoCheck.checked;
+  localStorage.setItem('undoOn', undoOn ? 'on' : 'off');
+  showUndoOn();
+});
+showUndoOn();
+
+// Swap: 자료 틀과 그리기 판 좌우 바꾸기 (겹쳐 보기는 그대로)
+function showSwap() {
+  practiceScreen.classList.toggle('swapped', swapped);
+  swapButton.classList.toggle('active', swapped);
+}
+
+swapButton.addEventListener('click', () => {
+  swapped = !swapped;
+  localStorage.setItem('swap', swapped ? 'on' : 'off');
+  showSwap();
+});
+showSwap();
 
 // 그리기 끝: 기록 남기고 잠근 뒤 겹쳐 보기
 function finish(drawnSec) {
   stopTimer();
-  endRecord(drawnSec);
   setLocked(true);            // 그리던 러프 획도 판에 옮김
+  saveRecord(drawnSec, false);
   showOverlay();
 }
 
@@ -211,6 +285,56 @@ nextButton.addEventListener('click', nextOrEnd);
 // 건너뛰기: 겹쳐 보기 없이 다음 장 (목록에서 빼지 않음, 기록 없음)
 skipButton.addEventListener('click', nextOrEnd);
 
-// 중단 (연습·겹쳐 보기 화면)
-document.getElementById('stop').addEventListener('click', endSession);
+// 연습 화면 Quit: 그리는 중·일시정지 중에 획이 있으면 그때까지 그린 시간으로 "(중단)" 기록
+document.getElementById('stop').addEventListener('click', () => {
+  if (state !== 'ready' && hasDrawn()) {
+    const drawnSec = seconds - leftSeconds();   // 타이머를 멈추기 전에 남은 시간을 읽음
+    stopTimer();
+    setLocked(true);
+    saveRecord(drawnSec, true);
+  }
+  endSession();
+});
+
+// 겹쳐 보기 Quit (이 장은 이미 기록됨)
 document.getElementById('ov-stop').addEventListener('click', endSession);
+
+// 결과 화면 New Session → 자료 고르기 (고른 목록 유지)
+document.getElementById('new-session').addEventListener('click', () => showScreen(pickScreen));
+
+// Save PNG: 내 그림만 + 아래 띠에 기록
+document.getElementById('save-png').addEventListener('click', () => {
+  saveRecordPng(currentRecord());
+});
+
+// 고정 단축키 (연습 화면에서만): 1 Rough, 2 Line, 3 Red Pen, E Eraser, Ctrl/Cmd+Z Undo, Space 시작·일시정지·이어서
+// 글자는 e.code로 봄 (한글 입력 상태에서도 동작)
+const TOOL_KEYS = { Digit1: 'rough', Digit2: 'line', Digit3: 'red', KeyE: 'eraser' };
+
+document.addEventListener('keydown', (e) => {
+  if (practiceScreen.hidden) return;
+  // 입력칸에 글자를 칠 때는 무시
+  const target = e.target;
+  if (target instanceof Element && target.matches('textarea, input[type="text"], input[type="search"], input[type="password"]')) return;
+
+  // Ctrl+Z (Mac은 Cmd+Z)
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.code === 'KeyZ') {
+    e.preventDefault();
+    doUndo();
+    return;
+  }
+  // 다른 조합 키(Ctrl+1 탭 이동 등)는 브라우저에 맡김
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  // Space: 버튼과 같은 일 (스크롤·포커스된 버튼 누르기는 막음, 꾹 누름은 무시)
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (state === 'ready') startButton.click();
+    else pauseButton.click();
+    return;
+  }
+
+  const tool = TOOL_KEYS[e.code];
+  if (tool) document.querySelector(`#tools [data-tool="${tool}"]`).click();
+});

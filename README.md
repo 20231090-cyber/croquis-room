@@ -4,7 +4,7 @@
 
 - 유닉스시스템프로그래밍 기말 프로젝트 (2026-2)
 - 배포 주소: https://20231090-cyber.github.io/croquis-room/
-- 버전: v1.6
+- 버전: v1.7
 
 ## 소개
 
@@ -41,7 +41,7 @@
   - 아래 막대에 "Search 3/20 · Mine 57"처럼 표시. [Expand]로 고른 목록을 여러 줄로 펼쳐서 볼 수 있음 (펼쳐도 마지막 결과와 [Load More]가 가리지 않음)
 - 연습
   - 왼쪽 자료 틀, 오른쪽 그리기 판 (둘 다 600×800)
-  - 위 막대: 왼쪽 진행 표시(예: 3/20)와 연습 시간 [30s] [1m] [2m] [5m], 가운데 큰 시계, 오른쪽 아이콘 버튼과 [Quit]
+  - 위 막대: 왼쪽 진행 표시(예: 3/20)와 연습 시간 [30s] [1m] [2m] [5m]·Swap(⇄), 가운데 큰 시계, 오른쪽 아이콘 버튼과 [Quit]
     - 시작 전: Start(▶)·Skip(▶|)
     - 그리는 중·일시정지: Pause/Resume(같은 버튼에서 ❚❚ ↔ ▶)·Done(✓)·Restart(↻)
   - 일시정지: Pause를 누르면 남은 시간이 멈추고 그릴 수 없음. Resume으로 이어서
@@ -51,22 +51,32 @@
   - 자료 틀 위: [Grayscale] 켜기/끄기, Contrast 100~200% (변경 금지 자료에는 쓸 수 없고, 저작자 줄 옆에 안내가 나옴), Grid 아이콘
   - 그리기 판 위 아이콘 버튼 (마우스를 올리면 이름이 보임)
     - 펜 3종 Rough·Line·Red Pen: 같은 연필 아이콘에 실제 선 색(연회색, 검정, 빨강). 굵기 2px
-    - Eraser, Undo. Clear All은 실수로 누르지 않게 오른쪽 끝에 따로
+    - Eraser: 고르면 옆에 크기 [S] [M] [L] (10·20·40px, 마지막 선택을 브라우저에 기억)
+    - Undo와 그 옆 [Undo] 체크박스: 끄면 Undo 버튼과 Ctrl+Z가 동작하지 않음 (기본 켬, 브라우저에 기억). Clear All은 실수로 누르지 않게 오른쪽 끝에 따로
+  - Swap(⇄): 자료 틀과 그리기 판(각 판 위 막대 포함)의 좌우를 바꿈. 다음 장에서도 유지, 브라우저에 기억 (겹쳐 보기는 그대로)
+  - 단축키 (연습 화면에서만, 바꿀 수 없음, 버튼 위에 마우스를 올리면 보임): 1 Rough, 2 Line, 3 Red Pen, E Eraser, Ctrl+Z(Mac은 Cmd+Z) Undo, Space Start·Pause·Resume
   - 일시정지 중과 시간이 끝난 뒤에는 그릴 수 없음
   - Skip: Start를 누르기 전에만 보임. 그리기 싫은 자료는 겹쳐 보기 없이 다음 장으로 넘김
   - Grid: 3×4칸 격자(한 칸 200px)를 자료 틀과 그리기 판에 같이 표시. 비율을 맞춰 보기 쉽게 함 (기본 꺼짐)
 - 겹쳐 보기
   - 위 막대: 왼쪽 진행 표시와 기록(예: "2026-12-09 18:50 · 1:24 / 2:00" = 그린 날짜·시각 · 실제로 그린 시간 / 정한 시간), 오른쪽 [Next] (마지막 장은 [Finish])·[Quit]. 양쪽 끝을 틀+패널에 맞춤
     - 실제로 그린 시간은 일시정지한 시간을 빼고, Done으로 일찍 끝내면 그때까지. 기록은 이번 연습 동안만 남음
-  - 틀 오른쪽 세로 패널: 도구 줄(Move 아이콘·Red Pen(빨간 연필 아이콘)으로 마우스 역할 전환, 오른쪽 끝에 Clear Red(빨간 휴지통 아이콘)) → 구분선 → Fade Photo·Size(50~150%)·Rotate(−45°~45°) 슬라이더(이름·슬라이더·값 줄 맞춤) → 패널 너비 Reset 아이콘 → Grid 아이콘 (연습 화면과 켜짐/꺼짐이 같음)
+  - 틀 오른쪽 세로 패널: 도구 줄(Move 아이콘·Red Pen(빨간 연필 아이콘)으로 마우스 역할 전환, 오른쪽 끝에 Clear Red(빨간 휴지통 아이콘)) → 구분선 → Fade Photo·Size(50~150%)·Rotate(−45°~45°) 슬라이더(이름·슬라이더·값 줄 맞춤) → 패널 너비 Reset 아이콘 → Grid 아이콘 (연습 화면과 켜짐/꺼짐이 같음) → 구분선 → [Save PNG]
   - 원본 위에 내 그림을 겹쳐 표시. Fade Photo로 사진만 흐리게, 내 그림은 드래그로 옮김
+  - [Save PNG]: 내 그림만 흰 바탕 PNG(600×840)로 저장. 아래 띠에 기록과 "croquis-room"을 작게 새김. 사진과 붉은 펜 표시는 넣지 않음. 파일 이름 예: croquis-2026-12-09-1850-03.png (끝은 장 번호)
+- 결과 (마지막 장 Finish나 중간 Quit 때, 그린 장이 있으면)
+  - 위 막대: "이번 연습 결과 · 5장 · 총 6:40"과 "새로고침하면 사라져요", 오른쪽 [Save All]·[New Session]
+  - 카드 격자 (카드 400px, 1080p에서 3열): 내 그림(240×320) + 원본 사진(120×160, 화면에만 보여 주고 합치지 않음) + "3/5 · 기록" + 저장 버튼(다운로드 아이콘) + 저작자·라이선스
+  - 그리다 Quit한 장도 획이 있으면 그때까지 그린 시간으로 카드에 들어가고, 기록 끝에 "(중단)"이 붙음 (PNG 띠에도). Skip한 장은 없음
+  - 저장 PNG는 겹쳐 보기 [Save PNG]와 같은 형식. [Save All]은 그린 장을 순서대로 0.3초 간격으로 하나씩 받음 (Chrome이 "여러 파일 다운로드"를 처음 한 번 물어보면 허용)
+  - [New Session]: 자료 고르기로 (고른 목록 유지). 결과는 메모리에만 있어 새로고침하거나 새 연습을 시작하면 사라짐
 
 ## 사용법
 
 1. 자료 고르기: 검색어(영어가 결과가 많습니다. 예: dancer, ballet)를 넣고 검색한 뒤 썸네일을 눌러 고릅니다. Unsplash 키를 저장했다면 검색창 왼쪽에서 [Openverse]나 [Unsplash]를 고를 수 있습니다. 오른쪽 LOCAL FILES의 [My Photos]로 내 사진을 올리거나(버튼 위로 끌어다 놓아도 됩니다) [My Folder]로 폴더째 넣어도 됩니다. 폴더를 고르면 브라우저가 "업로드하시겠습니까?"라고 묻는데, 사진은 서버로 보내지 않고 브라우저 안에서만 씁니다. 아래 막대에서 고른 자료를 확인하고 [Next]를 누릅니다.
-2. 연습: 필요하면 자료 틀 위 [Grayscale]·Contrast로 자료를 조절하고, 시간을 고른 뒤 바로 그리기 시작하면 첫 획에서 시간이 시작됩니다. Start(▶)를 눌러 시작해도 됩니다. 시간 안에 그립니다. 잠깐 멈출 땐 Pause, 다시 하려면 Restart, 일찍 끝났으면 Done을 누릅니다.
-3. 겹쳐 보기: 시간이 끝나거나 Done을 누르면 넘어갑니다. 위 막대에서 그린 시각과 실제로 그린 시간을 볼 수 있습니다. 내 그림을 옮기거나 돌려서 원본과 비교하고, [Red Pen]으로 표시합니다.
-4. [Next]를 누르면 다음 자료로 2~3을 반복합니다. 연습 화면에서 Start 전에 Skip을 누르면 그 자료는 그리지 않고 다음 장으로 넘어갑니다. 마지막 장에서 [Finish]를 누르거나 중간에 [Quit]을 누르면 자료 고르기 화면으로 돌아갑니다. 고른 목록은 그대로 남아 있습니다.
+2. 연습: 필요하면 자료 틀 위 [Grayscale]·Contrast로 자료를 조절하고, 시간을 고른 뒤 바로 그리기 시작하면 첫 획에서 시간이 시작됩니다. Start(▶)를 눌러 시작해도 됩니다. 시간 안에 그립니다. 단축키(1·2·3·E, Ctrl+Z, Space)를 쓰면 손을 덜 움직입니다. 잠깐 멈출 땐 Pause, 다시 하려면 Restart, 일찍 끝났으면 Done을 누릅니다.
+3. 겹쳐 보기: 시간이 끝나거나 Done을 누르면 넘어갑니다. 위 막대에서 그린 시각과 실제로 그린 시간을 볼 수 있습니다. 내 그림을 옮기거나 돌려서 원본과 비교하고, [Red Pen]으로 표시합니다. 남기고 싶으면 [Save PNG]로 내 그림을 내려받습니다.
+4. [Next]를 누르면 다음 자료로 2~3을 반복합니다. 연습 화면에서 Start 전에 Skip을 누르면 그 자료는 그리지 않고 다음 장으로 넘어갑니다. 마지막 장에서 [Finish]를 누르거나 중간에 [Quit]을 누르면, 그린 장이 있을 때 결과 화면이 나옵니다. 여기서 [Save All]이나 카드마다 저장 버튼으로 그림을 내려받고, [New Session]으로 자료 고르기 화면에 돌아갑니다. 그린 장이 없으면 바로 자료 고르기 화면으로 갑니다. 고른 목록은 그대로 남아 있습니다.
 
 ## 실행 방법
 
@@ -102,11 +112,13 @@
 | `js/openverse.js` | Openverse 검색 요청 |
 | `js/unsplash.js` | Unsplash 검색 요청, 다운로드 집계, 키 저장 (localStorage) |
 | `js/adjust.js` | 흑백·대비 (CSS filter) |
-| `js/drawing.js` | 그리기 판: 펜 3종, 지우개, 되돌리기, 잠금 |
+| `js/drawing.js` | 그리기 판: 펜 3종, 지우개(S·M·L), 되돌리기, 잠금 |
 | `js/timer.js` | 연습 시간 타이머 (일시정지·이어하기) |
 | `js/record.js` | 장마다 기록: 그린 날짜·시각, 실제로 그린 시간 |
 | `js/session.js` | 연속 연습: 자료 순서와 진행 표시 |
 | `js/overlay.js` | 겹쳐 보기: 이동·크기·회전, 사진 흐리게, 붉은 펜 |
+| `js/save.js` | 내 그림 PNG 저장 (아래 띠에 기록) |
+| `js/results.js` | 결과 화면: 그린 장 카드, 개별 저장, Save All |
 | `js/grid.js` | 그리드: 3×4칸 격자 (SVG) |
 | `lib/atrament/` | Atrament 5.1.0 원본 파일과 라이선스 (고치지 않음) |
 | `CHANGELOG.md` | 버전별 변경 기록 |
@@ -119,11 +131,11 @@
 | [Atrament](https://github.com/jakubfiala/atrament) 5.1.0 | 그리기 판과 겹쳐 보기의 붉은 펜 (선 그리기, 지우개, 그리기 막기) | MIT (Copyright 2024 Jakub Fiala) |
 | [Openverse](https://github.com/WordPress/openverse) API | 자료 사진 검색 `GET https://api.openverse.org/v1/images/` | 코드 MIT (Copyright 2021 Openverse), 이미지는 사진마다 다름 |
 | [Unsplash API](https://unsplash.com/documentation) | 자료 사진 검색 `GET https://api.unsplash.com/search/photos` (키는 각자) | [API 이용약관](https://unsplash.com/api-terms) 준수, 사진은 [Unsplash License](https://unsplash.com/license) |
-| [Tabler Icons](https://github.com/tabler/tabler-icons) 3.56.0 | 아이콘 버튼 15개: 그리기 도구 (pencil, eraser, arrow-back-up, trash), 자료 고르기 (photo, folder, search), 연습·겹쳐 보기 (player-play, player-pause, refresh, player-skip-forward, check, grid-4x4, arrows-move, restore) | MIT (Copyright (c) 2020-2026 Paweł Kuna) |
+| [Tabler Icons](https://github.com/tabler/tabler-icons) 3.56.0 | 아이콘 버튼 17개: 그리기 도구 (pencil, eraser, arrow-back-up, trash), 자료 고르기 (photo, folder, search), 연습·겹쳐 보기 (player-play, player-pause, refresh, player-skip-forward, check, grid-4x4, arrows-move, restore, arrows-left-right, download) | MIT (Copyright (c) 2020-2026 Paweł Kuna) |
 | [SpeedSketch](https://github.com/AvaLovelace1/speed-sketch) | 그리드. `src/lib/components/Gridlines.svelte`의 SVG 격자 방식을 바닐라 JS로 옮김 | MIT (Copyright (c) 2025 Ava Pun) |
 
 - Atrament는 `lib/atrament/`에 원본 `dist/esm/index.js`를 고치지 않고 복사했고, 라이선스 파일을 함께 두었습니다. 코드에서 Atrament를 쓴 부분은 주석에 `[레퍼런스]`로 표시했습니다.
-- Tabler Icons는 CDN을 쓰지 않고, 필요한 아이콘 15개의 SVG 경로만 `index.html`에 그대로 넣었습니다. 넣은 곳에 `[레퍼런스]` 주석과 저작권을 적었습니다.
+- Tabler Icons는 CDN을 쓰지 않고, 필요한 아이콘 17개의 SVG 경로만 `index.html`에 그대로 넣었습니다. 넣은 곳에 `[레퍼런스]` 주석과 저작권을 적었습니다.
 - SpeedSketch는 Svelte로 만든 프로그램이라 파일을 복사하지 않고, 격자를 그리는 방식(칸 수로 잡은 SVG 좌표, 선 굵기 유지)만 `js/grid.js`에 옮겼습니다. 그 부분은 주석에 `[레퍼런스]`와 저작권을 적었습니다.
 - Openverse로 찾은 사진은 CC 라이선스나 퍼블릭 도메인이고 사진마다 조건이 다릅니다. 그래서 썸네일과 연습 화면에 제목·저작자·라이선스(링크)를 표시했습니다.
 - Unsplash는 [API 가이드라인](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)을 따랐습니다.

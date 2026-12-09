@@ -4,7 +4,7 @@
 import Atrament, { MODE_DRAW, MODE_ERASE, MODE_DISABLED } from '../lib/atrament/atrament.js';
 
 const PEN_WEIGHT = 2;                // 펜 굵기
-const ERASER_WEIGHT = 10;            // 지우개 굵기
+const ERASER_SIZES = { S: 10, M: 20, L: 40 };   // 지우개 굵기 S·M·L
 const LINE_COLOR = '#000000';        // 선화 펜
 const RED_COLOR = '#FF0000';         // 붉은 펜
 const ROUGH_ALPHA = 0.1;             // 러프 펜 진하기
@@ -22,6 +22,8 @@ const roughPad = new Atrament(roughCanvas, { color: '#000000', weight: PEN_WEIGH
 
 let locked = true;        // 잠금 여부
 let tool = 'rough';
+let eraserWeight = ERASER_SIZES.S;
+let drawn = false;        // 이 장에 획을 그었는지 (그리다 Quit할 때 기록 여부)
 const history = [];       // 되돌리기용 판 모습
 
 // 지금 판 모습 저장
@@ -49,6 +51,7 @@ export function onStrokeStart(fn) {
 function handleStrokeStart() {
   if (locked) return;
   saveState();
+  drawn = true;
   if (strokeStartListener) strokeStartListener();
 }
 
@@ -69,12 +72,18 @@ export function setTool(name) {
   roughCanvas.classList.toggle('on', name === 'rough');
 
   if (name === 'eraser') {
-    mainPad.weight = ERASER_WEIGHT;
+    mainPad.weight = eraserWeight;
   } else {
     mainPad.weight = PEN_WEIGHT;
     mainPad.color = name === 'red' ? RED_COLOR : LINE_COLOR;
   }
   applyMode();
+}
+
+// 지우개 크기 바꾸기 ('S' / 'M' / 'L')
+export function setEraserSize(size) {
+  eraserWeight = ERASER_SIZES[size];
+  if (tool === 'eraser') mainPad.weight = eraserWeight;
 }
 
 // 잠금·도구에 맞게 모드 정하기
@@ -119,11 +128,17 @@ export function getDrawing() {
   return mainCanvas.toDataURL();
 }
 
+// 이 장에 획을 그었는지 (지우개 획도 셈)
+export function hasDrawn() {
+  return drawn;
+}
+
 // 판과 되돌리기 기록 비우기
 export function reset() {
   mainPad.clear();
   roughPad.clear();
   history.length = 0;
+  drawn = false;
 }
 
 setTool('rough');

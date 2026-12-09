@@ -1,5 +1,5 @@
-// 기록: 장마다 그린 날짜·시각, 실제로 그린 시간, 정한 시간
-// 이번 연습 동안 메모리에만 둠 (새로고침·새 연습이면 지워짐). v1.7에서 PNG에 새길 때 꺼내 씀
+// 기록: 장마다 그린 날짜·시각, 실제로 그린 시간, 정한 시간 (+ 결과 화면용 내 그림·원본)
+// 이번 연습 동안 메모리에만 둠 (새로고침·새 연습이면 지워짐). PNG 띠와 결과 화면에서 꺼내 씀
 import { formatTime } from './timer.js';
 
 let records = [];     // 이번 연습의 기록 (끝난 장만)
@@ -16,12 +16,18 @@ export function startRecord(limitSec) {
   current = { startedAt: new Date(), drawnSec: 0, limitSec };
 }
 
-// 그린 시간이 정해지면 (시간 끝 또는 Done)
-export function endRecord(drawnSec) {
+// 그린 시간이 정해지면 (시간 끝, Done, 그리다 Quit)
+// extra: 결과 화면용 { stopped 중단 여부, drawing 내 그림, photoSrc 원본 주소, item 자료, sheetNo 장 번호, sheetText "3/5" }
+export function endRecord(drawnSec, extra) {
   if (!current) return null;
-  current.drawnSec = drawnSec;
+  Object.assign(current, extra, { drawnSec });
   records.push(current);
   return current;
+}
+
+// 이번 연습에서 그린 시간 합계(초)
+export function totalSeconds() {
+  return records.reduce((sum, r) => sum + r.drawnSec, 0);
 }
 
 // 기록 버리기 (Restart, 새 장)
@@ -39,11 +45,26 @@ export function getRecords() {
   return records.slice();
 }
 
-// 기록 → "2026-12-09 18:50 · 1:24 / 2:00"
+// 두 자리 숫자 (9 → "09")
+function two(n) {
+  return String(n).padStart(2, '0');
+}
+
+// 날짜 "2026-12-09"
+function dateText(d) {
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
+// 기록 → "2026-12-09 18:50 · 1:24 / 2:00" (그리다 Quit한 장은 끝에 " (중단)")
 export function formatRecord(record) {
   const d = record.startedAt;
-  const two = (n) => String(n).padStart(2, '0');
-  const date = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
   const time = `${two(d.getHours())}:${two(d.getMinutes())}`;
-  return `${date} ${time} · ${formatTime(record.drawnSec)} / ${formatTime(record.limitSec)}`;
+  const stopped = record.stopped ? ' (중단)' : '';
+  return `${dateText(d)} ${time} · ${formatTime(record.drawnSec)} / ${formatTime(record.limitSec)}${stopped}`;
+}
+
+// PNG 파일 이름 → "croquis-2026-12-09-1850-03.png" (끝은 장 번호)
+export function recordFileName(record, sheetNo) {
+  const d = record.startedAt;
+  return `croquis-${dateText(d)}-${two(d.getHours())}${two(d.getMinutes())}-${two(sheetNo)}.png`;
 }

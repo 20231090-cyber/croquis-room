@@ -21,6 +21,11 @@ export function goNext() {
   index += 1;
 }
 
+// 지금 장 번호 (1부터)
+export function sheetNumber() {
+  return index + 1;
+}
+
 // 진행 표시 (3/20)
 export function progressText() {
   return `${index + 1}/${list.length}`;
