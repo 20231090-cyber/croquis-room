@@ -469,6 +469,9 @@ main {
   height: 20px;
 }
 
+/* 아이콘 + 글자 버튼 (Redraw) */
+.icon-btn.text-icon { gap: 6px; }
+
 /* 펜 아이콘 색 = 실제 선 색 */
 .pen-rough { color: #aaa; }
 .pen-line { color: #000; }

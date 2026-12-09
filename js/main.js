@@ -40,6 +40,7 @@ const nextButton = document.getElementById('next');
 
 let seconds = 30;        // 연습 시간(초)
 let state = 'ready';     // 'ready' 시작 전 / 'running' 그리는 중 / 'paused' 일시정지
+let attempt = 1;         // 지금 장을 몇 번째 그리는지 (Redraw마다 +1)
 
 // localStorage에 저장하는 설정
 let swapped = localStorage.getItem('swap') === 'on';           // 좌우 바꾸기 (기본 끔)
@@ -96,6 +97,7 @@ function showSheet() {
   setAdjust(item);
   reset();
   cancelRecord();
+  attempt = 1;
   clock.textContent = formatTime(seconds);
   progress.textContent = progressText();
   showState('ready');
@@ -140,6 +142,7 @@ function saveRecord(drawnSec, stopped) {
     item: current(),
     sheetNo: sheetNumber(),
     sheetText: progressText(),
+    attempt,
   });
 }
 
@@ -295,6 +298,20 @@ function nextOrEnd() {
 
 nextButton.addEventListener('click', nextOrEnd);
 
+// Redraw: 같은 사진으로 연습 화면에 돌아가 시작 전 상태로
+// 앞 회차 기록은 이미 기록 목록에 들어가 있어 그대로 남음 (cancelRecord는 지금 장 표시만 지움)
+// 흑백·대비·반전·회전은 setAdjust를 부르지 않아 그대로, 격자·Swap·진행 표시도 그대로
+function redraw() {
+  attempt += 1;
+  cancelRecord();
+  reset();                                   // 판·되돌리기 기록 비움
+  clock.textContent = formatTime(seconds);   // 그 장에서 고른 시간으로
+  showState('ready');
+  showScreen(practiceScreen);
+}
+
+document.getElementById('redraw').addEventListener('click', redraw);
+
 // 건너뛰기: 겹쳐 보기 없이 다음 장 (목록에서 빼지 않음, 기록 없음)
 skipButton.addEventListener('click', nextOrEnd);
 
@@ -324,12 +341,25 @@ document.getElementById('save-png').addEventListener('click', () => {
 // 글자는 e.code로 봄 (한글 입력 상태에서도 동작)
 const TOOL_KEYS = { Digit1: 'rough', Digit2: 'line', Digit3: 'red', KeyE: 'eraser' };
 
+// 입력칸에 글자를 치는 중인지
+function isTyping(target) {
+  return target instanceof Element && target.matches('textarea, input[type="text"], input[type="search"], input[type="password"]');
+}
+
+// 겹쳐 보기 단축키: R Redraw (입력칸·창·조합 키·꾹 누름은 무시)
+document.addEventListener('keydown', (e) => {
+  if (overlayScreen.hidden) return;
+  if (document.querySelector('dialog[open]')) return;
+  if (isTyping(e.target)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.code === 'KeyR') redraw();
+});
+
 document.addEventListener('keydown', (e) => {
   if (practiceScreen.hidden) return;
   if (document.querySelector('dialog[open]')) return;   // 주의사항 창이 열려 있으면 단축키 안 씀
   // 입력칸에 글자를 칠 때는 무시
-  const target = e.target;
-  if (target instanceof Element && target.matches('textarea, input[type="text"], input[type="search"], input[type="password"]')) return;
+  if (isTyping(e.target)) return;
 
   // Ctrl+Z (Mac은 Cmd+Z)
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.code === 'KeyZ') {

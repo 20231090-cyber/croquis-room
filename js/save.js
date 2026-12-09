@@ -19,7 +19,15 @@ const MAX_COLS = 5;
 const LOGO_W = 32;
 const LOGO_H = 24;
 const LOGO_ALPHA = 0.6;
-const LOGO_SOURCES = ['assets/logo.svg', 'assets/logo.png'];  // SVG로 못 그리면 PNG, 그것도 안 되면 글자만
+const LOGO_GAP = 6;       // 로고와 글자 사이
+const BRAND = 'croquis-room';
+
+// 띠가 좁을 때 줄바꿈
+const SIDE = 12;          // 띠 좌우 여백
+const MIN_GAP = 16;       // 왼쪽 글과 로고·이름 사이 최소 여백
+const LINE_H = 20;        // 여러 줄일 때 한 줄 높이
+const PAD_Y = 10;         // 여러 줄일 때 위아래 여백
+const LOGO_SOURCES =['assets/logo.svg', 'assets/logo.png'];  // SVG로 못 그리면 PNG, 그것도 안 되면 글자만
 let logoPromise = null;
 
 // 이미지 불러오기
@@ -69,22 +77,67 @@ function whiteCanvas(width, height) {
   return { canvas, ctx };
 }
 
-// 띠: 연한 선 + 왼쪽 글, 오른쪽 로고 + croquis-room (회색 13px). lineY: 연한 선 위치, textY: 글 가운데
-// logo가 null이면 글자만
-function drawBand(ctx, width, lineY, textY, text, logo) {
+// 글을 " · " 마디로 나눠 폭 안에 들어가게 여러 줄로 (글자 크기는 그대로)
+// 한 마디가 그래도 길면 글자 단위로 자름
+function wrapText(ctx, text, maxWidth) {
+  const lines = [];
+  let line = '';
+  text.split(' · ').forEach((part) => {
+    const joined = line ? `${line} · ${part}` : part;
+    if (ctx.measureText(joined).width <= maxWidth) {
+      line = joined;
+      return;
+    }
+    if (line) lines.push(line);
+    line = '';
+    for (const ch of part) {
+      if (line && ctx.measureText(line + ch).width > maxWidth) {
+        lines.push(line);
+        line = '';
+      }
+      line += ch;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+// 띠 배치 정하기: 넓으면 한 줄(왼쪽 글 + 오른쪽 로고·이름, 높이 40)
+// 사이가 16px보다 좁아지면 로고·이름을 아래 줄 오른쪽으로 내리고, 왼쪽 글도 길면 여러 줄로 → 띠 높이가 늘어남
+function layoutBand(width, text, logo) {
+  const ctx = document.createElement('canvas').getContext('2d');   // 폭 재기용
+  ctx.font = FONT;
+  const inner = width - SIDE * 2;
+  const brandW = ctx.measureText(BRAND).width + (logo ? LOGO_GAP + LOGO_W : 0);
+  if (ctx.measureText(text).width + MIN_GAP + brandW <= inner) {
+    return { lines: [text], ownLine: false, height: BAND };
+  }
+  const lines = wrapText(ctx, text, inner);
+  return { lines, ownLine: true, height: (lines.length + 1) * LINE_H + PAD_Y * 2 };
+}
+
+// 띠 그리기: 연한 선 + 왼쪽 글, 오른쪽 로고 + croquis-room (회색 13px)
+// top: 띠 위쪽, lineY: 연한 선 위치, logo가 null이면 글자만
+function drawBand(ctx, width, top, lineY, band, logo) {
   ctx.fillStyle = '#ddd';
   ctx.fillRect(0, lineY, width, 1);
   ctx.fillStyle = '#666';
   ctx.font = FONT;
   ctx.textBaseline = 'middle';
+
+  // 한 줄이면 띠 가운데, 여러 줄이면 위에서부터 20px씩
+  const rowY = (i) => (band.ownLine ? top + PAD_Y + LINE_H * (i + 0.5) : top + BAND / 2);
   ctx.textAlign = 'left';
-  ctx.fillText(text, 12, textY);
+  band.lines.forEach((line, i) => ctx.fillText(line, SIDE, rowY(i)));
+
+  // 로고·이름: 한 줄이면 같은 줄, 아니면 맨 아래 줄 오른쪽
+  const brandY = rowY(band.ownLine ? band.lines.length : 0);
   ctx.textAlign = 'right';
-  ctx.fillText('croquis-room', width - 12, textY);
+  ctx.fillText(BRAND, width - SIDE, brandY);
   if (logo) {
-    const x = width - 12 - ctx.measureText('croquis-room').width - 6 - LOGO_W;   // 글자 왼쪽에 6px 띄움
+    const x = width - SIDE - ctx.measureText(BRAND).width - LOGO_GAP - LOGO_W;   // 글자 왼쪽에 6px 띄움
     ctx.globalAlpha = LOGO_ALPHA;
-    ctx.drawImage(logo, x, textY - LOGO_H / 2, LOGO_W, LOGO_H);
+    ctx.drawImage(logo, x, brandY - LOGO_H / 2, LOGO_W, LOGO_H);
     ctx.globalAlpha = 1;
   }
 }
@@ -100,9 +153,10 @@ function download(canvas, fileName) {
 // 기록 한 장을 PNG로: 600×840 = 내 그림 + 아래 띠 (겹쳐 보기 Save PNG, 결과 카드 저장 버튼)
 export async function saveRecordPng(record) {
   const [image, logo] = await Promise.all([loadImage(record.drawing), getLogo()]);
-  const { canvas, ctx } = whiteCanvas(WIDTH, HEIGHT + BAND);
+  const band = layoutBand(WIDTH, formatRecord(record), logo);
+  const { canvas, ctx } = whiteCanvas(WIDTH, HEIGHT + band.height);
   ctx.drawImage(image, 0, 0);
-  drawBand(ctx, WIDTH, HEIGHT, HEIGHT + BAND / 2, formatRecord(record), logo);
+  drawBand(ctx, WIDTH, HEIGHT, HEIGHT, band, logo);
   download(canvas, recordFileName(record, record.sheetNo));
 }
 
@@ -113,15 +167,17 @@ export async function saveSheet(list) {
   const cols = Math.min(MAX_COLS, list.length);       // 4장 이하면 장 수만큼
   const rows = Math.ceil(list.length / cols);
   const width = GAP + cols * (CELL_W + GAP);
-  const height = BAND + GAP + rows * (CELL_H + LABEL + GAP);
+  const band = layoutBand(width, formatSession(list), logo);   // 좁으면 띠가 높아짐
+  const top = band.height + GAP;                               // 그림 격자 시작
+  const height = top + rows * (CELL_H + LABEL + GAP);
   const { canvas, ctx } = whiteCanvas(width, height);
 
-  drawBand(ctx, width, BAND - 1, BAND / 2, formatSession(list), logo);
+  drawBand(ctx, width, 0, band.height - 1, band, logo);
 
   ctx.imageSmoothingQuality = 'high';                 // 줄일 때 선이 덜 깨지게
   images.forEach((image, i) => {
     const x = GAP + (i % cols) * (CELL_W + GAP);
-    const y = BAND + GAP + Math.floor(i / cols) * (CELL_H + LABEL + GAP);
+    const y = top + Math.floor(i / cols) * (CELL_H + LABEL + GAP);
     ctx.drawImage(image, x, y, CELL_W, CELL_H);
     // 흰 그림끼리 구분되게 연한 테두리
     ctx.strokeStyle = '#ddd';

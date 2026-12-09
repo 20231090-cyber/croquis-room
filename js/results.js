@@ -1,6 +1,6 @@
 // 결과 화면: 이번 연습에서 그린 장을 카드로 모아 보기 + 저장
 // 원본 사진은 <img>로만 보여 주고 캔버스에 합치지 않음
-import { getRecords, formatRecord, totalSeconds } from './record.js';
+import { getRecords, formatRecord, totalSeconds, countText } from './record.js';
 import { formatTime } from './timer.js';
 import { makeCredit } from './materials.js';
 import { saveRecordPng, saveSheet } from './save.js';
@@ -49,7 +49,7 @@ function makeCard(record) {
 // 결과 화면 채우기
 export function showResults() {
   const records = getRecords();
-  title.textContent = `이번 연습 결과 · ${records.length}장 · 총 ${formatTime(totalSeconds())}`;
+  title.textContent = `이번 연습 결과 · ${countText(records)} · 총 ${formatTime(totalSeconds())}`;
   list.replaceChildren(...records.map(makeCard));
 }
 

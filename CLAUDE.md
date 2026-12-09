@@ -32,8 +32,8 @@
   - `GET https://api.unsplash.com/search/photos?query=검색어&orientation=portrait&per_page=20&page=N`, 헤더 `Authorization: Client-ID 키`. CORS 허용
   - 가이드라인 https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines 를 지킨다: 핫링크(urls 그대로, ixid 등 유지, 다운로드·저장 안 함), 고를 때 links.download_location 한 번 호출, "Photo by 이름 on Unsplash"(둘 다 링크, `?utm_source=croquis-room&utm_medium=referral`)
   - API 키는 코드·저장소에 절대 넣지 않는다 (공개 저장소·배포 페이지는 누구나 소스를 볼 수 있어서 남이 한도를 쓰거나 키가 차단될 수 있음). 쓰는 사람이 화면에서 넣고 localStorage에만 저장
-- Tabler Icons 3.56.0 (MIT, Copyright (c) 2020-2026 Paweł Kuna, https://github.com/tabler/tabler-icons): 아이콘 버튼. v1.4 추가, v1.6에 8개, v1.7에 2개, v1.8에 4개, v1.9에 1개 더
-  - 그리기 판 위, 연습 위 막대(Start·Skip·Pause/Resume·Done·Restart·Swap), 자료 틀 위·겹쳐 보기 패널(Flip, Rotate 90°, Grid, Move, Reset, Red Pen·Clear Red, Save PNG), 자료 고르기([My Photos]·[My Folder]·검색·Random 버튼, 아래 막대 Shuffle), 세 화면의 [?](Help)·Unsplash 키 입력칸 옆 [?](Key Help)에 씀. outline 아이콘 pencil, eraser, arrow-back-up, trash, photo, folder, search, player-play, player-pause, refresh, player-skip-forward, check, grid-4x4, arrows-move, restore, arrows-left-right, download, dice-5, arrows-shuffle, flip-horizontal, rotate-rectangle, help-circle 22개의 SVG 경로만 `index.html`에 `<symbol>`로 직접 넣음 (CDN 안 씀). 원본: `C:\Unix_Project\references\tabler-icons`
+- Tabler Icons 3.56.0 (MIT, Copyright (c) 2020-2026 Paweł Kuna, https://github.com/tabler/tabler-icons): 아이콘 버튼. v1.4 추가, v1.6에 8개, v1.7에 2개, v1.8에 4개, v1.9에 1개, v1.9.1에 1개 더
+  - 그리기 판 위, 연습 위 막대(Start·Skip·Pause/Resume·Done·Restart·Swap), 자료 틀 위·겹쳐 보기 패널(Flip, Rotate 90°, Grid, Move, Reset, Red Pen·Clear Red, Save PNG), 겹쳐 보기 위 막대 Redraw, 자료 고르기([My Photos]·[My Folder]·검색·Random 버튼, 아래 막대 Shuffle), 세 화면의 [?](Help)·Unsplash 키 입력칸 옆 [?](Key Help)에 씀. outline 아이콘 pencil, eraser, arrow-back-up, trash, photo, folder, search, player-play, player-pause, refresh, player-skip-forward, check, grid-4x4, arrows-move, restore, arrows-left-right, download, dice-5, arrows-shuffle, flip-horizontal, rotate-rectangle, help-circle, repeat 23개의 SVG 경로만 `index.html`에 `<symbol>`로 직접 넣음 (CDN 안 씀). 원본: `C:\Unix_Project\references\tabler-icons`
 - 제외: MediaPipe(전신 사진에서 손발이 잘림, 12/3 결정), imgly 배경 제거(AGPL), intro.js(AGPL, 튜토리얼은 직접 만듦), DoodleNet·ml5.js, Excalidraw
 
 ## 정해진 값
@@ -66,10 +66,10 @@
   - Tabler `flip-vertical`은 위아래 뒤집기 그림이라 좌우반전에는 `flip-horizontal`을 씀
 - 화면 배치·라벨 (v1.4 결정)
   - 버튼·짧은 라벨은 영어, 안내·오류·튜토리얼 문장과 저작자 표시, "변경 금지" 배지는 한국어. 문장은 "~습니다/~니다"(명령은 "~하십시오"), 버튼 이름·짧은 명사형 설명은 그대로 (v1.9)
-  - 아이콘 버튼 (v1.6, Tabler Icons, title·aria-label에 영어 이름): Start=player-play, Pause/Resume=player-pause↔player-play(한 버튼에서 아이콘·이름만 바뀜), Done=check, Restart=refresh, Skip=player-skip-forward, Grid(두 곳)=grid-4x4, Move=arrows-move, Reset=restore, Swap=arrows-left-right(v1.7), Save PNG=download+글자(v1.7), Random=dice-5·Shuffle=arrows-shuffle·Flip=flip-horizontal·Rotate 90°=rotate-rectangle(v1.8). 글자로 남김: Next/Finish, Quit, 시간 버튼, Grayscale, 출처 버튼, My Photos/My Folder, Save/Remove, Expand, 슬라이더 이름
+  - 아이콘 버튼 (v1.6, Tabler Icons, title·aria-label에 영어 이름): Start=player-play, Pause/Resume=player-pause↔player-play(한 버튼에서 아이콘·이름만 바뀜), Done=check, Restart=refresh, Skip=player-skip-forward, Grid(두 곳)=grid-4x4, Move=arrows-move, Reset=restore, Swap=arrows-left-right(v1.7), Save PNG=download+글자(v1.7), Random=dice-5·Shuffle=arrows-shuffle·Flip=flip-horizontal·Rotate 90°=rotate-rectangle(v1.8), Redraw=repeat+글자(v1.9.1). 글자로 남김: Next/Finish, Quit, 시간 버튼, Grayscale, 출처 버튼, My Photos/My Folder, Save/Remove, Expand, 슬라이더 이름
   - 연습: 위 막대(왼쪽 진행·30s/1m/2m/5m·Swap, 가운데 큰 시계 32px 굵게, 오른쪽 상태별 버튼(시작 전 [Start]·[Skip], 그리는 중·일시정지 [Pause/Resume]·[Done]·[Restart]) + [Quit] 맨 오른쪽, 위 막대 버튼 높이 35px, 양쪽 끝을 두 틀 바깥 끝에 맞춤) + 자료 틀 위([Grayscale], Contrast, 오른쪽에 [Flip]·[Rotate 90°]·[Grid]) + 그리기 판 위(아이콘 버튼). 두 작은 막대 높이 32px로 같게 해서 두 틀 위쪽을 맞춤. 1080p(북마크 막대 있음, 안쪽 913px)에서 틀 아래·저작자 줄까지 스크롤 없이 보이게 위 막대 위아래 여백 4px, 틀과 막대·저작자 줄 사이 4px
   - 그리기 판 위 아이콘 버튼: Rough·Line·Red Pen(같은 pencil 아이콘에 선 색: 연회색 #aaa, 검정, 빨강), Eraser, Undo는 왼쪽, Clear All은 오른쪽 끝에 따로 (v1.5). v1.7: Eraser 뒤에 [S][M][L](지우개일 때만 보이고 자리는 늘 비워 둠), Undo 뒤에 [Undo] 체크박스. 버튼 높이 30px로 통일. title·aria-label에 영어 이름. 고른 도구는 밝은 바탕 + 검은 테두리
-  - 겹쳐 보기: 위 막대(왼쪽 진행, 오른쪽 [Next]/[Finish]·[Quit], 양쪽 끝을 틀+패널 924px에 맞춤) + 틀 오른쪽 세로 패널 300px(위쪽을 틀 위쪽과 맞춤, 틀+패널은 화면 가운데). 패널 순서: 도구 줄(Move·Red Pen 왼쪽, Clear Red 오른쪽 끝, 높이 32px) → 구분선 → Fade Photo, Size, Rotate 한 줄에 하나씩(이름 90px·슬라이더·값 오른쪽 정렬) → 패널 너비 Reset → Grid (v1.5) → 구분선 → 패널 너비 [Save PNG] (v1.7). Red Pen·Clear Red는 빨간 pencil·trash 아이콘, Move·Reset·Grid도 아이콘 (v1.6). 위 막대 왼쪽 진행 표시 옆에 기록(회색 13px)
+  - 겹쳐 보기: 위 막대(왼쪽 진행, 오른쪽 [Redraw](v1.9.1)·[Next]/[Finish]·[Quit], 양쪽 끝을 틀+패널 924px에 맞춤) + 틀 오른쪽 세로 패널 300px(위쪽을 틀 위쪽과 맞춤, 틀+패널은 화면 가운데). 패널 순서: 도구 줄(Move·Red Pen 왼쪽, Clear Red 오른쪽 끝, 높이 32px) → 구분선 → Fade Photo, Size, Rotate 한 줄에 하나씩(이름 90px·슬라이더·값 오른쪽 정렬) → 패널 너비 Reset → Grid (v1.5) → 구분선 → 패널 너비 [Save PNG] (v1.7). Red Pen·Clear Red는 빨간 pencil·trash 아이콘, Move·Reset·Grid도 아이콘 (v1.6). 위 막대 왼쪽 진행 표시 옆에 기록(회색 13px)
   - 자료 고르기: 두 구역. 왼쪽 "ONLINE SEARCH" 첫 줄 붙은 두 버튼 [Openverse|Unsplash](고른 쪽 표시) + 검색창("검색어 입력 (예: dancer, pose)", 오른쪽 끝 안쪽에 테두리 없는 돋보기 아이콘 버튼, title·aria-label "Search", 테두리는 검색창과 한 덩어리. Enter로도 검색) + 검색창 오른쪽 [Random](dice-5, v1.8), 둘째 줄 Access Key 입력칸 + [?](help-circle, title "Key Help", v1.9) + [Save]/[Remove]·"Key saved"([Unsplash]를 골랐을 때나 키가 없어 [Unsplash]가 막혔을 때만 보임). 가운데 세로 구분선. 오른쪽 "LOCAL FILES" [My Photos](title로 끌어다 놓기 안내)·[My Folder]를 위아래로, 점선 테두리, 앞에 photo·folder 아이콘. 그 아래 [Next](id go-top, 사진을 1장 이상 골랐을 때만 보임, 아래 막대 [Next]와 같은 함수 startPractice, v1.5). 검색 결과가 없으면 두 구역 묶음이 화면 가운데, 있으면 위쪽 (CSS `:has()`). 결과 위 "추천: 검색어"(회색 13px, 자동 검색 때만, v1.8). [Load More], 막대 "Search 3/20 · Mine 57", [Expand]/[Collapse], [Shuffle](v1.8), [Next]
 - 연속 연습 흐름 (12/9 결정)
   - 진행 표시는 "현재/고른 장수" (5장이면 1/5). 시작할 때 고른 목록을 복사해서 씀
@@ -77,6 +77,11 @@
   - 마지막 장에서는 [Next]가 [Finish]. [Quit]·[Finish] → 그린 장이 있으면 결과 화면, 없으면 자료 고르기 화면 (고른 목록 유지, v1.7). 중단 확인 창 없음
   - 연습 시간과 흑백·대비는 장마다 바꿀 수 있음 (새 장마다 흑백·대비는 기본값)
   - [Skip] (v1.2): [Start] 옆, 시작 전에만 보임. 겹쳐 보기 없이 다음 장, 마지막 장이면 끝내기와 같음. 건너뛴 사진은 목록에서 빼지 않음
+  - [Redraw] (v1.9.1): 겹쳐 보기 위 막대 [Next] 왼쪽 (repeat 아이콘 + 글자, title "Redraw (R)"), 단축키 R(겹쳐 보기에서만, 입력칸·창·Ctrl/Alt 조합·꾹 누름 무시)
+    - 같은 사진으로 연습 화면 시작 전 상태로: 판·되돌리기 기록 비움, 시계는 그 장에서 고른 시간. 흑백·대비·반전·회전·격자·Swap·진행 표시 그대로
+    - 앞 회차 그림은 기록에 남음(`cancelRecord()`는 지금 장 표시만 지움) → 결과 화면·Save All에 시도 순서대로. 기록에 `attempt`(회차)
+    - 2회차부터 표시: 기록 문장 "2026-12-10 14:05 · 1장 · 2회차 · 0:58 / 1:00", Save All 칸 아래 "1/2 · 2회차 · 0:58 / 1:00", 파일 이름 끝 "-01-2"
+    - 장수는 사진 장수로 셈(`countText()`): 다시 그린 그림이 있으면 "1장 · 그림 2개", 없으면 "N장" (결과 화면 제목, Save All 띠)
 - 연습 흐름 (v1.6 결정, 피드백2)
   - 상태 3개: 시작 전 / 그리는 중 / 일시정지. 시간 버튼은 시작 전에만 바꿀 수 있음
   - [Pause]: 남은 시간 멈춤 + 그리기 잠금(그리던 러프 획은 판에 옮김), 안내 "일시정지". [Resume]: 남은 시간부터 이어서
@@ -105,6 +110,7 @@
     - 원본 사진은 넣지 않음 (v1.7과 같은 이유: CORS, nd 합성 금지)
     - 파일 이름 `croquis-sheet-YYYY-MM-DD-HHMM.png` (첫 장 시작 시각)
   - 겹쳐 보기 Save PNG와 카드별 저장은 그대로
+  - PNG 띠 줄바꿈 (v1.9.1, `layoutBand()`): 한 장 PNG·Save All 모두. measureText로 왼쪽 글과 로고·이름 사이가 16px 이상이면 한 줄(40px, 위 모양 그대로). 아니면 로고·이름을 아래 줄 오른쪽으로 내리고, 왼쪽 글도 폭을 넘으면 " · " 마디에서 여러 줄(글자 크기 그대로). 띠 높이 = (줄 수 + 1) × 20 + 20, 늘어난 만큼 한 장 PNG는 캔버스가 길어지고 Save All은 격자를 내림
 - 랜덤 검색어·처음 자동 검색 (v1.8, 피드백 12)
   - 목록 5개: dancer, ballet, contemporary dance, figure skating, gymnast (`js/materials.js`의 `RANDOM_TERMS`). Openverse 사진+세로 조건으로 결과 수 200 이상·첫 20장이 대부분 사람·동작인 것만 (hip hop dance 83개, acrobat은 사람이 작아 제외)
   - [Random]: 바로 앞 검색어는 빼고 하나 골라 검색창에 넣고 지금 출처로 바로 검색
@@ -146,7 +152,7 @@
   - 화면 전체 SVG(검정 60%) + `<mask>` 구멍(버튼보다 4px 넓게, 둥근 모서리 8, 흰 테두리). 구멍 옆 흰 번호 동그라미 22px + 흰 글씨 15px(진한 바탕) + 흰 화살표 2px. 아래 가운데 "아무 곳이나 누르거나 Esc로 닫기"
   - 위치는 getBoundingClientRect로 매 프레임 계산 (Swap·창 크기·스크롤에 맞음). 안 보이는 버튼 단계는 빼고 번호 다시 매김
   - 아무 데나 클릭·Esc로 닫기. 열린 동안 아래 화면 클릭·모든 키 막음
-  - 문구: 자료 고르기 ① 검색하거나 🎲로 추천 사진 ② 내 사진·폴더 넣기 ③ 눌러서 고르기 ④ Next로 연습 시작 / 연습 ① 시간 고르기 ② 그리면 바로 시작 (▶도 됩니다) ③ 펜·지우개 (1·2·3·E) ④ 흑백·대비·반전·회전·격자 ⑤ 좌우 바꾸기 / 겹쳐 보기 ① 드래그로 옮기고 크기·회전 맞추기 ② 사진 흐리게 ③ 틀린 곳 표시 ④ 저장 ⑤ 다음 장
+  - 문구: 자료 고르기 ① 검색하거나 🎲로 추천 사진 ② 내 사진·폴더 넣기 ③ 눌러서 고르기 ④ Next로 연습 시작 / 연습 ① 시간 고르기 ② 그리면 바로 시작 (▶도 됩니다) ③ 펜·지우개 (1·2·3·E) ④ 흑백·대비·반전·회전·격자 ⑤ 좌우 바꾸기 / 겹쳐 보기 ① 드래그로 옮기고 크기·회전 맞추기 ② 사진 흐리게 ③ 틀린 곳 표시 ④ 저장 ⑤ 같은 사진 다시 그리기 (v1.9.1) ⑥ 다음 장
   - [?](help-circle, title "Help"): 자료 고르기 로고 줄 오른쪽 끝, 연습 위 막대 Swap 옆, 겹쳐 보기 위 막대 기록 옆. 연습에서 그리는 중이면 자동 Pause 후 보여 주고, 닫아도 일시정지 그대로
 - 주의사항 (v1.9)
   - 자료 고르기 튜토리얼 화면 가운데 아래 상자(진한 바탕, 흰 13px)에 3가지: "사진은 공개 이미지 검색 결과입니다. 거르기를 하고 있지만 의도하지 않은 사진이나 보기 불편할 수 있는 사진(벌레 등)이 섞일 수 있습니다." / "내 사진과 폴더는 서버로 보내지 않고 브라우저 안에서만 씁니다." / "연습 결과는 새로고침하면 사라지니 Save로 저장하십시오."
@@ -159,8 +165,8 @@
 1. 자료 고르기 — 맨 위 로고·이름·[?](v1.9, 처음 들어가면 튜토리얼). 처음 열 때 랜덤 검색어로 자동 검색("추천: 검색어"). 왼쪽 ONLINE SEARCH(출처 버튼, 검색창, [Random], 키 줄) | 오른쪽 LOCAL FILES([My Photos](파일 선택·끌어다 놓기, 브라우저 밖으로 보내지 않음), [My Folder]), 결과 썸네일(결과가 있을 때만 화면 최대 1250px, 칸 최소 180px·열 수 자동), 고른 자료 목록(검색 최대 20장, 내 사진 제한 없음, [Shuffle])
 2. ~~자료 다듬기~~ — 따로 만들지 않음. 다듬기 화면 대신 연습 화면에 넣음 (12/9 결정)
 3. 연습 — (처음 들어가면 튜토리얼, 위 막대 [?]) (창 높이 900px 미만이면 맨 위에 축소 안내 한 줄) 왼쪽 자료(틀 위 [Grayscale]·Contrast·[Flip]·[Rotate 90°]·[Grid]), 오른쪽 캔버스(같은 크기, 위에 아이콘 버튼·지우개 S/M/L·Undo 켜기/끄기), [Swap]으로 좌우 바꿈, 단축키, 위 막대에 진행 표시·시간·[Swap]·큰 시계·[Start]·[Skip](시작 전) / [Pause·Resume]·[Done]·[Restart](그리는 중·일시정지)·[Quit]
-4. 겹쳐 보기 — (처음 들어가면 튜토리얼, 위 막대 [?]) 원본(연습 때 흑백·대비·반전·회전 그대로) 위에 내 선(흰 레이어로 사진 흐리게), 내 그림 드래그·Size·Rotate, [Reset], [Red Pen] 표시, 패널에 [Grid]·[Save PNG](내 그림만 + 기록 띠), 위 막대에 진행·기록(날짜·시각 · 그린 시간 / 정한 시간)·[Next]·[Quit]
-5. 결과 (v1.7) — Finish·Quit 때 그린 장이 있으면. 위 막대들(연습·겹쳐 보기·결과) 왼쪽 끝에 작은 로고(v1.9). 위 막대에 "이번 연습 결과 · N장 · 총 그린 시간"·"새로고침하면 사라집니다"·[Save All](v1.8부터 내 그림 격자 PNG 한 장)·[New Session], 카드 격자(내 그림 + 원본 작게 + 기록 + 저장 버튼 + 저작자)
+4. 겹쳐 보기 — (처음 들어가면 튜토리얼, 위 막대 [?]) 원본(연습 때 흑백·대비·반전·회전 그대로) 위에 내 선(흰 레이어로 사진 흐리게), 내 그림 드래그·Size·Rotate, [Reset], [Red Pen] 표시, 패널에 [Grid]·[Save PNG](내 그림만 + 기록 띠), 위 막대에 진행·기록(날짜·시각 · 그린 시간 / 정한 시간)·[Redraw](v1.9.1)·[Next]·[Quit]
+5. 결과 (v1.7) — Finish·Quit 때 그린 장이 있으면. 위 막대들(연습·겹쳐 보기·결과) 왼쪽 끝에 작은 로고(v1.9). 위 막대에 "이번 연습 결과 · N장(다시 그린 그림이 있으면 · 그림 N개) · 총 그린 시간"·"새로고침하면 사라집니다"·[Save All](v1.8부터 내 그림 격자 PNG 한 장)·[New Session], 카드 격자(내 그림 + 원본 작게 + 기록 + 저장 버튼 + 저작자)
 
 ## 개발 단계
 | 버전 | 목표 | 완료 조건 |
@@ -180,6 +186,7 @@
 | v1.7 | 피드백2 반영 (도구) | Swap(좌우 바꾸기), 고정 단축키(1·2·3·E·Ctrl/Cmd+Z·Space), Undo 켜기/끄기, 지우개 S·M·L, Save PNG(내 그림 + 기록 띠), 결과 화면(그린 장 모아 보기·Save All·그리다 Quit한 장 "(중단)"), 아이콘 2개 추가 |
 | v1.8 | 피드백3 반영 | 랜덤 검색어(🎲)·처음 열 때 자동 검색("추천: 검색어"), 순서 섞기(Shuffle), 자료 좌우반전·90도 회전(nd 막음, 겹쳐 보기 원본도), 작은 화면 축소 안내, 결과 [Save All]을 PNG 한 장으로, 아이콘 4개 추가 |
 | v1.9 | 로고·튜토리얼·주의사항 | 직접 그린 로고: 자료 고르기 맨 위 로고·이름, 연습·겹쳐 보기·결과 위 막대에 작은 로고, PNG 띠에 로고 + croquis-room(못 불러오면 PNG, 그다음 글자만), 파비콘·apple-touch-icon. 튜토리얼(처음 들어갈 때 화면마다 한 번, 구멍 뚫린 레이어 + 번호·설명·화살표, [?]로 다시 보기, 라이브러리 없이). Openverse 금지어 거르기, 주의사항(튜토리얼 상자·전체 보기 창·좁은 화면 띠), 문장 말투 "~습니다/~니다"로 통일. 기능은 그대로 |
+| v1.9.1 | 고침·다시 그리기 | 저장 PNG 띠가 좁을 때 로고·이름을 아래 줄로(왼쪽 글도 길면 두 줄), 겹쳐 보기 [Redraw](R, 같은 사진 다시 그리기, 앞 회차 기록 유지, "1장 · 2회차"·"1장 · 그림 2개" 표시, 튜토리얼 ⑤), 아이콘 1개 추가 |
 
 ## 실행·테스트
 - VS Code Live Server로 `index.html` 열기 (ES 모듈이라 file:// 로는 동작 안 함)

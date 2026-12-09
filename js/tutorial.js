@@ -24,6 +24,7 @@ const TOURS = {
     { sel: 'label:has(#ov-fade)', text: '사진 흐리게', side: 'right', gap: 40, shift: 29 },
     { sel: '#mode-red', text: '틀린 곳 표시', side: 'right', gap: 250, shift: 44 },
     { sel: '#save-png', text: '저장', side: 'right', gap: 40 },
+    { sel: '#redraw', text: '같은 사진 다시 그리기', side: 'left', gap: 60 },
     { sel: '#next', text: '다음 장', side: 'bottom', gap: 15, shift: 167 },
   ],
 };
