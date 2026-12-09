@@ -38,9 +38,22 @@ function drawImageOnMain(image, alpha) {
   mainCtx.restore();
 }
 
-// 획 시작 전 저장
-mainPad.addEventListener('strokestart', () => { if (!locked) saveState(); });
-roughPad.addEventListener('strokestart', () => { if (!locked) saveState(); });
+let strokeStartListener = null;   // 획 시작 알림 받을 함수 (첫 획에 타이머 시작용)
+
+// 획 시작을 알려 줄 함수 정하기
+export function onStrokeStart(fn) {
+  strokeStartListener = fn;
+}
+
+// 획 시작: 되돌리기용 저장 + 알림 (잠겨 있으면 아무것도 안 함)
+function handleStrokeStart() {
+  if (locked) return;
+  saveState();
+  if (strokeStartListener) strokeStartListener();
+}
+
+mainPad.addEventListener('strokestart', handleStrokeStart);
+roughPad.addEventListener('strokestart', handleStrokeStart);
 
 // 러프 획이 끝나면 연하게 main 판으로 옮김 (겹친 곳만 진해지게)
 roughPad.addEventListener('strokeend', () => {

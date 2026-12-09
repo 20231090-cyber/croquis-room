@@ -2,6 +2,46 @@
 
 버전마다 바뀐 점을 적습니다. 최신 버전이 위에 옵니다.
 
+## v1.6 — 2026-12-09
+
+피드백2 반영 (연습 흐름). 기존 기능은 그대로, 단축키는 v1.7
+
+### 피드백 2 — 일시정지
+- 그리는 중에 [Start] 자리에 Pause 버튼. 누르면 남은 시간이 멈추고 그리기 잠금(그리던 러프 획은 판에 옮김), 안내 "일시정지"
+- 같은 버튼이 Resume으로 바뀌고(아이콘 player-pause ↔ player-play, title·aria-label도 바뀜), 누르면 남은 시간부터 이어서
+- `js/timer.js`에 `pauseTimer()`, `resumeTimer()`, `leftSeconds()` 추가 (남은 시간을 기억했다가 다시 돌림)
+
+### 피드백 3 — 바로 완성
+- 그리는 중·일시정지 중에 Done 버튼. 누르면 시간이 남아도 끝난 것처럼 잠그고 겹쳐 보기로
+
+### 피드백 4 — 기록
+- 새 파일 `js/record.js`: 장마다 { 시작 시각, 그린 초, 정한 초 }
+  - 시작 시각 = 타이머가 시작된 때 (Start를 누른 때 또는 첫 획을 그은 때)
+  - 그린 초 = 정한 초 − 멈춘 순간 화면 시계의 남은 초. 일시정지 시간은 빠지고, Done이면 누른 때까지, 시간이 다 되면 정한 초
+  - [Skip]한 장은 기록 없음. 기록은 이번 연습 동안 메모리에만 (새로고침·새 연습이면 지워짐)
+- 겹쳐 보기 위 막대 진행 표시 옆에 "2026-12-09 18:50 · 1:24 / 2:00" 형식으로 표시
+- v1.7 PNG용으로 함수로 꺼내 씀: `startRecord`, `endRecord`, `cancelRecord`, `currentRecord`, `getRecords`, `formatRecord`
+
+### 피드백 5 — 그으면 시작, 재시작
+- 그으면 시작: 시작 전에도 그릴 수 있고, 첫 획(펜·지우개 모두)을 긋거나 Start를 누르면 타이머 시작 (먼저 하는 쪽). 첫 획으로 시작하면 판을 비우지 않아 첫 획이 남음. 안내 "그리거나 ▶를 누르면 시작돼요"
+  - 처음에는 [Auto start] 켜기/끄기 버튼(localStorage `autoStart`)으로 만들었다가, 늘 켜진 것처럼 동작하게 바꾸고 버튼·저장 코드를 지움 (버튼 하나 줄이고, 고를 필요가 없어서)
+  - 획 시작은 Atrament의 `strokestart`로 알아냄 (`js/drawing.js`에 `onStrokeStart()` 추가, Atrament 파일은 그대로)
+- Restart: 그리는 중·일시정지 중에 보임. 판·되돌리기 기록·그 장의 기록을 비우고 시계를 고른 시간으로, 같은 사진의 시작 전 상태로 (흑백·대비 그대로, 확인 창 없음)
+- 타이머가 시작되면 Skip은 지금처럼 숨김
+
+### 위 막대 배치·아이콘
+- 연습 위 막대: 왼쪽 진행·시간, 가운데 시계, 오른쪽은 상태별 (시작 전 Start·Skip / 그리는 중·일시정지 Pause·Done·Restart) + [Quit] 맨 오른쪽. 한꺼번에 보이는 버튼이 많아야 4개라 한 줄, 막대 높이 44px 그대로 (1080p 안쪽 913px에서 틀·저작자 줄까지 스크롤 없음)
+- 위 막대 버튼 높이를 35px로 통일 (글자·아이콘 버튼)
+- 글자 대신 Tabler Icons 아이콘 (title·aria-label에 영어 이름): Start=player-play, Pause/Resume=player-pause↔player-play, Done=check, Restart=refresh, Skip=player-skip-forward, Grid(두 곳)=grid-4x4, Move=arrows-move, Reset=restore
+  - Restart는 rotate 대신 refresh (겹쳐 보기 Rotate 슬라이더와 헷갈리지 않게), Grid는 grid-dots 대신 grid-4x4 (실제 선 격자와 모양이 같게)
+- 글자로 남김: Next/Finish, Quit, 시간 버튼, Grayscale, 출처 버튼, My Photos/My Folder, Save/Remove, Expand, 슬라이더 이름
+
+### 레퍼런스
+- Tabler Icons 3.56.0 (MIT): player-play, player-pause, refresh, player-skip-forward, check, grid-4x4, arrows-move, restore 8개 추가 (모두 15개). 지금처럼 `index.html` `<symbol>`에 SVG 경로를 그대로 넣음, CDN 안 씀
+
+### 확인
+- 헤드리스 Chrome에서 실제 페이지로 흐름 자동 확인: 시작 전 기다려도 시계 그대로 → 첫 획에 시작(첫 획 남음) → Restart(판 비움·시계 0:30) → ▶로 시작 → Pause(시계 멈춤·그리기 막힘) → Resume → Done(기록 "· 0:03 / 0:30", 일시정지 3초 빠짐) → 다음 장 Line 펜 첫 획에 시작 → 시간 끝(기록 "· 0:30 / 0:30") → Finish. 예전 localStorage `autoStart` 값이 남아 있어도 영향 없음
+
 ## v1.5 — 2026-12-09
 
 배치 보완 (기능·색·아이콘은 그대로, 지인 피드백 지시서 기준)

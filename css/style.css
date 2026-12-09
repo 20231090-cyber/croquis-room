@@ -73,6 +73,22 @@ button:disabled {
 
 .bar-right { justify-self: end; }
 
+/* 위 막대 버튼 높이 통일 (글자·아이콘 버튼 모두 35px) */
+.toolbar button { height: 35px; }
+
+.toolbar .icon-btn {
+  justify-content: center;
+  padding: 0 10px;
+}
+
+/* 겹쳐 보기 기록: "2026-12-09 18:50 · 1:24 / 2:00" */
+.record {
+  margin-left: 12px;
+  color: #666;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 큰 시계 (줄 높이 1로 막대 높이는 그대로) */
 #clock {
   font-size: 32px;
@@ -580,7 +596,10 @@ body.grid-on .grid-lines { display: block; }
 }
 
 /* Reset: 슬라이더 영역과 같은 너비 */
-.side-panel .wide { width: 100%; }
+.side-panel .wide {
+  width: 100%;
+  justify-content: center;      /* 아이콘을 가운데 */
+}
 
 /* 자료 틀 아래 저작자·라이선스 */
 .credit {
