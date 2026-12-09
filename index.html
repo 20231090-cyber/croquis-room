@@ -13,7 +13,7 @@
   <!-- [레퍼런스] Tabler Icons 3.56.0 (MIT, Copyright (c) 2020-2026 Paweł Kuna, https://github.com/tabler/tabler-icons)
        outline 아이콘 pencil, eraser, arrow-back-up, trash, photo, folder, search,
        player-play, player-pause, refresh, player-skip-forward, check, grid-4x4, arrows-move, restore,
-       arrows-left-right, download, dice-5, arrows-shuffle, flip-horizontal, rotate-rectangle 의 SVG 경로를 그대로 옮김. <use>로 불러 씀 -->
+       arrows-left-right, download, dice-5, arrows-shuffle, flip-horizontal, rotate-rectangle, help-circle 의 SVG 경로를 그대로 옮김. <use>로 불러 씀 -->
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
     <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
@@ -122,6 +122,11 @@
       <path d="M10.09 4.01l.496 -.495a2 2 0 0 1 2.828 0l7.071 7.07a2 2 0 0 1 0 2.83l-7.07 7.07a2 2 0 0 1 -2.83 0l-7.07 -7.07a2 2 0 0 1 0 -2.83l3.535 -3.535h-3.988" />
       <path d="M7.05 11.038v-3.988" />
     </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+      <path d="M12 16v.01" />
+      <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" />
+    </symbol>
   </svg>
 
   <!-- 화면 1. 자료 고르기 -->
@@ -130,6 +135,8 @@
     <header class="brand">
       <img src="assets/logo.svg" alt="" class="brand-logo">
       <h1 class="brand-name">그림 연습실</h1>
+      <!-- 이 화면 사용법 다시 보기 -->
+      <button id="help-pick" class="icon-btn help" title="Help" aria-label="Help"><svg class="icon"><use href="#i-help" /></svg></button>
     </header>
     <!-- 두 구역 묶음: 검색 전에는 화면 가운데, 결과가 나오면 위쪽 -->
     <div class="pick-top">
@@ -165,6 +172,7 @@
           <label>Access Key
             <input id="unsplash-key" type="password" autocomplete="off">
           </label>
+          <button id="key-help" class="icon-btn key-help" type="button" title="Key Help" aria-label="Key Help"><svg class="icon"><use href="#i-help" /></svg></button>
           <button id="key-save" type="button">Save</button>
           <button id="key-clear" type="button">Remove</button>
           <span id="key-status" class="key-status"></span>
@@ -219,7 +227,7 @@
   <!-- 화면 3. 연습 (고른 자료를 한 장씩) -->
   <section id="practice-screen" hidden>
     <!-- 창 안쪽 높이가 900px보다 작을 때만 보임 (CSS) -->
-    <p class="small-hint">Ctrl(⌘) + − 로 브라우저를 줄이면 한 화면에 들어와요</p>
+    <p class="small-hint">Ctrl(⌘) + − 로 브라우저를 줄이면 한 화면에 들어옵니다</p>
     <!-- 위 막대: 진행·시간·시작 등 연습 전체 -->
     <header class="toolbar practice-bar">
       <!-- 왼쪽: 진행 + 연습 시간 (data-sec 값이 초) -->
@@ -236,6 +244,8 @@
         <button id="swap" class="icon-btn swap" title="Swap" aria-label="Swap">
           <svg class="icon"><use href="#i-swap" /></svg>
         </button>
+        <!-- 이 화면 사용법 다시 보기 (그리는 중이면 일시정지 후) -->
+        <button id="help-practice" class="icon-btn" title="Help" aria-label="Help"><svg class="icon"><use href="#i-help" /></svg></button>
       </div>
 
       <!-- 가운데: 큰 시계 -->
@@ -294,7 +304,7 @@
         <!-- 저작자 줄 옆에 nd 안내 -->
         <div class="credit-row">
           <p id="ref-credit" class="credit"></p>
-          <p id="adjust-msg" class="adjust-msg" hidden>변경 금지 자료라 흑백·대비·반전·회전을 쓸 수 없어요</p>
+          <p id="adjust-msg" class="adjust-msg" hidden>변경 금지 자료라 흑백·대비·반전·회전을 쓸 수 없습니다</p>
         </div>
       </div>
 
@@ -342,7 +352,7 @@
           <canvas id="main" width="600" height="800"></canvas>
           <canvas id="rough" width="600" height="800"></canvas>
         </div>
-        <p id="notice">그리거나 ▶를 누르면 시작돼요</p>
+        <p id="notice">그리거나 ▶를 누르면 시작됩니다</p>
       </div>
     </main>
   </section>
@@ -356,6 +366,8 @@
         <span id="ov-progress" class="progress">1/1</span>
         <!-- 기록: 그린 날짜·시각 · 실제로 그린 시간 / 정한 시간 -->
         <span id="ov-record" class="record"></span>
+        <!-- 이 화면 사용법 다시 보기 -->
+        <button id="help-overlay" class="icon-btn" title="Help" aria-label="Help"><svg class="icon"><use href="#i-help" /></svg></button>
       </div>
 
       <div class="group">
@@ -434,7 +446,7 @@
         <img src="assets/logo.svg" alt="그림 연습실" class="bar-logo">
         <!-- "이번 연습 결과 · 5장 · 총 6:40" -->
         <span id="result-title" class="result-title"></span>
-        <span class="record">새로고침하면 사라져요</span>
+        <span class="record">새로고침하면 사라집니다</span>
       </div>
       <div class="group">
         <button id="save-all" class="primary" title="Save all as one PNG">Save All</button>
@@ -445,6 +457,48 @@
     <!-- 카드 격자: 카드마다 내 그림 + 원본(작게) + 기록 + 저장 버튼 -->
     <div id="result-list" class="result-list"></div>
   </section>
+
+  <!-- 좁은 화면 안내 띠 (창 폭 900px 미만일 때, 닫으면 다시 안 보임) -->
+  <div id="narrow-note" class="narrow-note" hidden>
+    <p>이 사이트는 PC 화면(1080p 이상)에 맞춰 만들었습니다. PC에서 이용해 주십시오.</p>
+    <button id="narrow-close" class="narrow-close" title="Close" aria-label="Close">×</button>
+  </div>
+
+  <!-- 주의사항 전체 보기 ([?]로 연 튜토리얼 맨 아래 버튼). 닫기 버튼, Esc -->
+  <dialog id="notices" class="notices" aria-labelledby="notices-title">
+    <h2 id="notices-title">주의사항</h2>
+    <ol>
+      <li>사진은 공개 이미지 검색 결과입니다. 거르기를 하고 있지만 의도하지 않은 사진이나 보기 불편할 수 있는 사진(벌레 등)이 섞일 수 있습니다.</li>
+      <li>사진의 저작권은 각 저작자에게 있으며, 이 사이트에서는 연습 참고용으로만 씁니다. 저장하는 PNG에는 내 그림만 들어갑니다. 사진을 따로 쓰려면 화면에 표시된 라이선스를 확인하십시오.</li>
+      <li>내 사진과 폴더는 서버로 보내지 않고 브라우저 안에서만 씁니다. 폴더를 고를 때 나오는 "업로드" 창은 브라우저 문구일 뿐이며 실제로 올리지 않습니다.</li>
+      <li>연습 결과와 기록은 새로고침하면 사라집니다. 남기려면 Save로 저장하십시오.</li>
+      <li>Unsplash 키는 이 브라우저에만 저장됩니다. 공용 PC에서는 다 쓴 뒤 Remove를 누르십시오. Unsplash 검색에는 시간당 요청 한도가 있습니다.</li>
+      <li>검색어는 Openverse·Unsplash 서버로 전송됩니다. 서비스 상태에 따라 검색이 되지 않을 수 있습니다.</li>
+      <li>PC 화면(1080p 이상)에 맞춰 만들었습니다. 화면이 작으면 Ctrl(⌘) + − 로 브라우저를 줄이십시오. 휴대폰은 지원하지 않습니다.</li>
+    </ol>
+    <button id="notices-close" class="primary">Close</button>
+  </dialog>
+
+  <!-- Unsplash 키 받는 법 (키 입력칸 옆 [?]를 누를 때만). 주의사항 창과 같은 모양·닫기 방식 -->
+  <dialog id="key-guide" class="notices" aria-labelledby="key-guide-title">
+    <h2 id="key-guide-title">Unsplash 키 받는 법</h2>
+    <p>Unsplash 사진을 검색하려면 개인 Access Key가 필요합니다. 무료이며 한 번만 받으면 됩니다. 키가 없어도 Openverse 검색과 내 사진·내 폴더는 쓸 수 있습니다.</p>
+    <ol>
+      <li><a href="https://unsplash.com/developers" target="_blank" rel="noopener">unsplash.com/developers</a> 에 들어가 개발자로 가입하거나 로그인합니다.</li>
+      <li>위쪽의 Your apps 에서 New Application 을 누릅니다.</li>
+      <li>이용 규칙 체크박스를 모두 체크하고 동의합니다.</li>
+      <li>앱 이름과 설명을 적고 만듭니다. (예: croquis practice)</li>
+      <li>만들어진 앱 페이지의 Keys 항목에서 Access Key 를 복사합니다. Secret Key 는 필요 없습니다.</li>
+      <li>이 사이트의 키 입력칸에 붙여 넣으면 됩니다.</li>
+    </ol>
+    <h3>주의</h3>
+    <ul>
+      <li>키는 이 브라우저에만 저장되고, 이 사이트의 서버로 보내지 않습니다.</li>
+      <li>다른 사람에게 키를 공유하지 마십시오.</li>
+      <li>무료 상태에서는 시간당 검색 횟수가 50번 정도로 제한되어, 많이 검색하면 잠시 결과가 나오지 않을 수 있습니다.</li>
+    </ul>
+    <button id="key-guide-close" class="primary" autofocus>Close</button>
+  </dialog>
 
   <script type="module" src="js/main.js"></script>
 </body>

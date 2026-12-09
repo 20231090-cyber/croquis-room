@@ -786,3 +786,181 @@ body.grid-on .grid-lines { display: block; }
   height: 28px;
   display: block;
 }
+
+/* v1.9 튜토리얼 (js/tutorial.js) */
+/* 자료 고르기 [?]: 로고 줄 오른쪽 끝 */
+.brand .help { margin-left: auto; }
+
+/* 화면 전체를 덮어 아래 화면이 눌리지 않게 */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.tour-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 반투명 회색 판 (구멍은 mask로) */
+.tour-shade { fill: rgba(0, 0, 0, 0.6); }
+
+/* 구멍 테두리와 화살표: 흰색 */
+.tour-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 1.5;
+}
+
+.tour-line {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+/* 번호 + 짧은 설명: 흰 글씨 (사진 위에서도 읽히게 진한 바탕) */
+.tour-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.tour-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tour-tip {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 튜토리얼 아래: 주의사항 상자 → 주의사항 전체 보기 → 닫는 방법 (화면 가운데 아래) */
+.tour-foot {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(560px, calc(100% - 32px));
+}
+
+.tour-notes {
+  margin: 0;
+  padding: 10px 14px 10px 30px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tour-more {
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* 주의사항 전체 보기 창 */
+.notices {
+  max-width: 560px;
+  padding: 20px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.notices::backdrop { background: rgba(0, 0, 0, 0.5); }
+
+.notices h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.notices ol {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.notices li + li { margin-top: 6px; }
+
+.notices p { margin: 0 0 12px; }
+
+.notices h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.notices ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.notices a { color: inherit; }
+
+.notices > .primary {
+  display: block;
+  margin-left: auto;
+}
+
+/* 좁은 화면 안내 띠: 화면 맨 위 (튜토리얼보다 위) */
+.narrow-note {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+}
+
+.narrow-note p {
+  flex: 1;
+  margin: 0;
+}
+
+.narrow-close {
+  padding: 0 8px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Unsplash 키 받는 법 [?]: 키 줄 버튼 높이에 맞춰 작게 */
+.key-help {
+  align-self: stretch;   /* 키 줄 버튼(Save) 높이에 맞춤 */
+  padding: 0 6px;
+}
+.key-help .icon {
+  width: 16px;
+  height: 16px;
+}

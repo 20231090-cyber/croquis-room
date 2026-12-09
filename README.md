@@ -13,6 +13,7 @@
 **1) 자료 고르기**
 - Openverse·Unsplash에서 세로 사진 검색. 처음 열면 추천 검색어로 한 번 자동 검색, 🎲로 랜덤 검색어
 - 썸네일 아래 제목·저작자·라이선스 표시, 변경 금지(nd) 자료는 "변경 금지" 배지
+- Openverse 결과는 제목·태그에 금지어(sexy, nude, bikini 등 24개)가 있으면 빼고 보여 줌
 - [My Photos]·[My Folder]로 내 사진을 낱장이나 폴더째 추가 (서버로 보내지 않음)
 - 검색 자료는 최대 20장, 내 사진은 제한 없음. Shuffle을 켜면 연습 순서를 섞음
 
@@ -32,6 +33,10 @@
 - 카드마다 저장, [Save All]은 모든 그림을 PNG 한 장으로
 - 기록은 메모리에만 있어서 새로고침하면 사라짐
 
+**5) 튜토리얼**
+- 각 화면에 처음 들어가면 설명할 버튼만 밝게 남기고 번호·짧은 설명·화살표로 사용법을 보여 줌. 화면마다 [?]로 다시 보기
+- 자료 고르기 튜토리얼 아래에 주의사항 3가지, [?]로 연 튜토리얼에서 주의사항 전체 보기. 창 폭이 900px보다 좁으면 PC 이용 안내 띠
+
 ## 3. 프로젝트 구조
 
 - `index.html` — 화면 뼈대 (자료 고르기, 연습, 겹쳐 보기, 결과)
@@ -49,6 +54,7 @@
 - `js/results.js` — 결과 화면 카드
 - `js/save.js` — PNG 저장 (한 장, 모아 찍기)
 - `js/grid.js` — 3×4 격자 (SVG)
+- `js/tutorial.js` — 튜토리얼 (반투명 레이어에 구멍, 라이브러리 없이)
 - `lib/atrament/` — Atrament 원본 파일과 라이선스 (수정하지 않음)
 - `assets/` — 로고, 파비콘
 - `CHANGELOG.md` — 버전별 변경 내역 / `CLAUDE.md` — Claude Code 작업 규칙
@@ -57,7 +63,7 @@
 
 - 배포 주소에서 바로 사용: https://20231090-cyber.github.io/croquis-room/
 - 로컬: `git clone https://github.com/20231090-cyber/croquis-room.git` → VS Code에서 `index.html`을 Live Server로 열기
-- Unsplash(선택): [unsplash.com/developers](https://unsplash.com/developers)에서 Access Key를 받아 자료 고르기 화면에 넣고 [Save]. 키는 내 브라우저 localStorage에만 저장 (공개 저장소라 코드에 넣지 않음). 키가 없으면 Openverse만 사용
+- Unsplash(선택): [unsplash.com/developers](https://unsplash.com/developers)에서 Access Key를 받아 자료 고르기 화면에 넣고 [Save] (받는 법은 입력칸 옆 [?]). 키는 내 브라우저 localStorage에만 저장 (공개 저장소라 코드에 넣지 않음). 키가 없으면 Openverse만 사용
 
 ## 5. 참고 오픈소스와 개선점
 
@@ -66,7 +72,7 @@
 - [Openverse API](https://github.com/WordPress/openverse) — 사진 검색
 - [Unsplash API](https://unsplash.com/documentation) — 사진 검색 ([가이드라인](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)에 맞춰 핫링크·다운로드 집계·저작자 표시)
 - [SpeedSketch](https://github.com/AvaLovelace1/speed-sketch) — 격자 그리는 방식 (`Gridlines.svelte`)
-- [Tabler Icons](https://github.com/tabler/tabler-icons) 3.56.0 — 아이콘 21개 (SVG 경로만 `index.html`에 넣음)
+- [Tabler Icons](https://github.com/tabler/tabler-icons) 3.56.0 — 아이콘 22개 (SVG 경로만 `index.html`에 넣음)
 
 **[개선점]**
 - Atrament에 러프 펜(옅게 겹쳐 그리는 연필), 지우개 크기, 일시정지 중 그리기 잠금을 더함
@@ -81,7 +87,17 @@
 - 연습 화면 아래가 잘림: 창 높이가 900px보다 작으면 Ctrl(⌘) + − 로 브라우저를 줄이면 한 화면에 들어옴
 - [My Folder]에서 "업로드하시겠습니까?" 창이 뜸: 브라우저 기본 확인 창이고, 실제로는 서버로 보내지 않음
 
-## 7. 라이선스·AI 사용
+## 7. 주의사항
+
+1. 사진은 공개 이미지 검색 결과입니다. 거르기를 하고 있지만 의도하지 않은 사진이나 보기 불편할 수 있는 사진(벌레 등)이 섞일 수 있습니다.
+2. 사진의 저작권은 각 저작자에게 있으며 연습 참고용으로만 씁니다. 저장 PNG에는 내 그림만 들어가며, 사진을 따로 쓰려면 표시된 라이선스를 확인하십시오.
+3. 내 사진과 폴더는 서버로 보내지 않고 브라우저 안에서만 씁니다. 폴더를 고를 때 나오는 "업로드" 창은 브라우저 문구일 뿐입니다.
+4. 연습 결과와 기록은 새로고침하면 사라집니다. 남기려면 Save로 저장하십시오.
+5. Unsplash 키는 이 브라우저에만 저장됩니다. 공용 PC에서는 Remove를 누르십시오. 시간당 요청 한도가 있습니다.
+6. 검색어는 Openverse·Unsplash 서버로 전송되며, 서비스 상태에 따라 검색이 되지 않을 수 있습니다.
+7. PC 화면(1080p 이상) 기준입니다. 화면이 작으면 Ctrl(⌘) + − 로 줄이십시오. 휴대폰은 지원하지 않습니다.
+
+## 8. 라이선스·AI 사용
 
 - Atrament: MIT (Copyright 2024 Jakub Fiala)
 - Openverse: 코드 MIT, 사진은 사진마다 CC 라이선스·퍼블릭 도메인 (화면에 저작자·라이선스 표시)

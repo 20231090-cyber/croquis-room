@@ -237,10 +237,10 @@ function addCard(item) {
 
 // 오류 안내 문구
 function errorText(status) {
-  if (searchSource === 'unsplash' && status === '401') return 'Unsplash 키가 맞지 않아요. 키를 확인해 주세요';
-  if (searchSource === 'unsplash' && status === '403') return 'Unsplash 시간당 요청 한도를 넘었어요. 잠시 후 다시 하거나 Openverse로 검색하세요';
-  if (status === '429') return '요청이 너무 많아요. 잠시 후 다시 검색하세요';
-  return '검색하지 못했어요. 잠시 후 다시 시도하세요';
+  if (searchSource === 'unsplash' && status === '401') return 'Unsplash 키가 맞지 않습니다. 키를 확인해 주십시오';
+  if (searchSource === 'unsplash' && status === '403') return 'Unsplash 시간당 요청 한도를 넘었습니다. 잠시 후 다시 하거나 Openverse로 검색하십시오';
+  if (status === '429') return '요청이 너무 많습니다. 잠시 후 다시 검색하십시오';
+  return '검색하지 못했습니다. 잠시 후 다시 시도하십시오';
 }
 
 // 다음 쪽 불러오기 (지금 결과의 출처로)
@@ -255,7 +255,7 @@ async function loadNextPage(quiet = false) {
     pageCount = data.pageCount;
     data.results.forEach((r) => addCard(isUnsplash ? fromUnsplash(r) : fromOpenverse(r)));
     renderPicked();      // 고름 표시
-    message.textContent = cards.size === 0 && !quiet ? '결과가 없어요' : '';
+    message.textContent = cards.size === 0 && !quiet ? '결과가 없습니다' : '';
   } catch (error) {
     message.textContent = quiet ? '' : errorText(error.message);
   }
@@ -273,7 +273,7 @@ function startSearch(text, quiet = false) {
   resultsBox.replaceChildren();
   suggestLine.hidden = !quiet;        // "추천: 검색어"는 자동 검색 때만
   suggestLine.textContent = `추천: ${text}`;
-  loadNextPage(quiet);
+  return loadNextPage(quiet);         // 끝날 때를 알 수 있게 Promise를 돌려줌
 }
 
 form.addEventListener('submit', (event) => {
@@ -335,12 +335,17 @@ document.getElementById('key-clear').addEventListener('click', () => {
   updateKeyState();
 });
 
+// 키 받는 법 창: [?]를 누를 때만 (주의사항 창과 같은 dialog, Close·Esc로 닫힘)
+const keyGuide = document.getElementById('key-guide');
+document.getElementById('key-help').addEventListener('click', () => keyGuide.showModal());
+document.getElementById('key-guide-close').addEventListener('click', () => keyGuide.close());
+
 updateKeyState();
 
 // 처음 열 때 한 번만: 랜덤 검색어로 자동 검색 (키가 있으면 Unsplash, 없으면 Openverse = 위에서 정한 출처)
 // 이 파일은 페이지를 열 때 한 번만 실행되므로 New Session·Quit으로 돌아와도 다시 검색하지 않음
 queryInput.value = randomTerm(FIRST_TERMS);
-startSearch(queryInput.value, true);
+export const firstSearch = startSearch(queryInput.value, true);   // 끝나면 자료 고르기 튜토리얼 (main.js)
 
 // 내 사진 추가 (읽힌 순서 그대로). 추가한 장수를 돌려줌
 function addFiles(files) {
@@ -361,7 +366,7 @@ fileInput.addEventListener('change', () => {
 
 // 폴더 넣기 (하위 폴더 포함)
 folderInput.addEventListener('change', () => {
-  if (addFiles(folderInput.files) === 0) showToast('이미지가 없는 폴더예요');
+  if (addFiles(folderInput.files) === 0) showToast('이미지가 없는 폴더입니다');
   folderInput.value = '';
 });
 

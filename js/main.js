@@ -1,13 +1,14 @@
 // 화면 흐름과 버튼 연결
 import { setTool, setEraserSize, setLocked, undo, clearAll, reset, getDrawing, hasDrawn, onStrokeStart } from './drawing.js';
 import { startTimer, stopTimer, pauseTimer, resumeTimer, leftSeconds, formatTime } from './timer.js';
-import { getPicked, showInFrame, makeCredit } from './materials.js';
+import { getPicked, showInFrame, makeCredit, firstSearch } from './materials.js';
 import { setAdjust, currentView } from './adjust.js';
 import { startSession, current, hasNext, goNext, progressText, sheetNumber } from './session.js';
 import { openOverlay } from './overlay.js';
 import { clearRecords, startRecord, endRecord, cancelRecord, currentRecord, getRecords, formatRecord } from './record.js';
 import { saveRecordPng } from './save.js';
 import { showResults } from './results.js';
+import { showTutorial, tutorialOnce } from './tutorial.js';
 import './grid.js';
 
 const pickScreen = document.getElementById('pick-screen');
@@ -82,7 +83,7 @@ function showState(name) {
   setLocked(paused);
 
   if (ready) {
-    notice.textContent = '그리거나 ▶를 누르면 시작돼요';
+    notice.textContent = '그리거나 ▶를 누르면 시작됩니다';
   } else {
     notice.textContent = paused ? '일시정지' : '그리는 중';
   }
@@ -99,6 +100,7 @@ function showSheet() {
   progress.textContent = progressText();
   showState('ready');
   showScreen(practiceScreen);
+  tutorialOnce('practice');      // 처음 들어갈 때 한 번만
 }
 
 // 시간 종료·Done → 겹쳐 보기
@@ -111,6 +113,7 @@ function showOverlay() {
   overlayRecord.textContent = formatRecord(record);
   nextButton.textContent = hasNext() ? 'Next' : 'Finish';
   showScreen(overlayScreen);
+  tutorialOnce('overlay');       // 처음 들어갈 때 한 번만
 }
 
 // 중단·끝 → 그린 장이 있으면 결과 화면, 없으면 자료 고르기 (고른 목록 유지)
@@ -323,6 +326,7 @@ const TOOL_KEYS = { Digit1: 'rough', Digit2: 'line', Digit3: 'red', KeyE: 'erase
 
 document.addEventListener('keydown', (e) => {
   if (practiceScreen.hidden) return;
+  if (document.querySelector('dialog[open]')) return;   // 주의사항 창이 열려 있으면 단축키 안 씀
   // 입력칸에 글자를 칠 때는 무시
   const target = e.target;
   if (target instanceof Element && target.matches('textarea, input[type="text"], input[type="search"], input[type="password"]')) return;
@@ -347,4 +351,30 @@ document.addEventListener('keydown', (e) => {
 
   const tool = TOOL_KEYS[e.code];
   if (tool) document.querySelector(`#tools [data-tool="${tool}"]`).click();
+});
+
+// 튜토리얼 [?]: 그 화면 사용법 다시 보기
+document.getElementById('help-pick').addEventListener('click', () => showTutorial('pick', true));
+document.getElementById('help-overlay').addEventListener('click', () => showTutorial('overlay', true));
+
+// 연습 화면 [?]: 그리는 중이면 먼저 일시정지 (닫아도 일시정지 그대로)
+document.getElementById('help-practice').addEventListener('click', () => {
+  if (state === 'running') pauseButton.click();
+  showTutorial('practice', true);
+});
+
+// 자료 고르기 튜토리얼: 처음 자동 검색이 끝난 뒤 (최대 3초 기다림, 그 전에 보이면 결과가 나올 때 버튼 자리가 바뀜)
+// 그사이 다른 화면으로 갔으면 보이지 않음
+const FIRST_WAIT = 3000;
+Promise.race([firstSearch, new Promise((resolve) => setTimeout(resolve, FIRST_WAIT))]).then(() => {
+  if (!pickScreen.hidden) tutorialOnce('pick');
+});
+
+// 좁은 화면 안내 띠: 창 폭이 900px보다 좁으면 처음 들어올 때 보여 줌. 닫으면 기억해서 다시 안 보임
+const NARROW_WIDTH = 900;
+const narrowNote = document.getElementById('narrow-note');
+narrowNote.hidden = window.innerWidth >= NARROW_WIDTH || localStorage.getItem('narrowNote') === 'closed';
+document.getElementById('narrow-close').addEventListener('click', () => {
+  narrowNote.hidden = true;
+  localStorage.setItem('narrowNote', 'closed');
 });
