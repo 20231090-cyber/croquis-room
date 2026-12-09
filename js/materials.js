@@ -1,0 +1,264 @@
+// 자료 고르기: 검색 결과, 내 사진 올리기, 고른 자료 목록
+import { searchImages } from './openverse.js';
+
+const MAX_PICK = 20;                          // 최대 장수
+const ND_LICENSES = ['by-nd', 'by-nc-nd'];    // 변경 금지 라이선스
+
+const form = document.getElementById('search-form');
+const queryInput = document.getElementById('query');
+const resultsBox = document.getElementById('results');
+const moreButton = document.getElementById('more');
+const message = document.getElementById('pick-msg');
+const dropZone = document.getElementById('drop');
+const fileInput = document.getElementById('file');
+const pickedBox = document.getElementById('picked');
+const pickedCount = document.getElementById('picked-count');
+const goButton = document.getElementById('go');
+const limitMessage = document.getElementById('limit-msg');
+let limitTimer = null;
+
+const picked = [];         // 고른 자료 (연습 순서)
+const cards = new Map();   // id → 썸네일 카드
+
+let query = '';            // 검색어
+let page = 0;              // 불러온 쪽 수
+let pageCount = 0;         // 전체 쪽 수
+let myPhotoNumber = 0;     // 내 사진 번호
+
+// 라이선스 이름 (by-nd 2.0 → "CC BY-ND 2.0")
+function licenseName(license, version) {
+  if (license === 'cc0') return 'CC0';
+  if (license === 'pdm') return '퍼블릭 도메인';
+  return `CC ${license.toUpperCase()} ${version || ''}`.trim();
+}
+
+// Openverse 결과 → 자료
+function fromOpenverse(r) {
+  return {
+    id: r.id,
+    src: r.url,                 // 원본
+    thumb: r.thumbnail,         // 썸네일
+    title: r.title || '제목 없음',
+    creator: r.creator || '저작자 미상',
+    license: licenseName(r.license, r.license_version),
+    licenseUrl: r.license_url,
+    nd: ND_LICENSES.includes(r.license),
+  };
+}
+
+// 내 사진 → 자료 (브라우저 안에서만 쓰는 주소)
+function fromFile(file) {
+  const url = URL.createObjectURL(file);
+  myPhotoNumber += 1;
+  return {
+    id: `my-${myPhotoNumber}`,
+    src: url,
+    thumb: url,
+    title: file.name,
+    creator: '내 사진',
+    license: null,
+    licenseUrl: null,
+    nd: false,                  // 내 사진은 항상 허용
+  };
+}
+
+// "제목 · 저작자 · 라이선스" 한 줄 (글자로만 넣음)
+export function makeCredit(item) {
+  const line = document.createElement('span');
+  line.append(`${item.title} · ${item.creator}`);
+  if (item.license) {
+    const link = document.createElement('a');
+    link.textContent = item.license;
+    link.href = item.licenseUrl;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    line.append(' · ', link);
+  }
+  return line;
+}
+
+function isPicked(id) {
+  return picked.some((item) => item.id === id);
+}
+
+// 막대 위에 2.5초 알림
+function showLimit() {
+  limitMessage.textContent = `최대 ${MAX_PICK}장까지 고를 수 있습니다.`;
+  limitMessage.hidden = false;
+  clearTimeout(limitTimer);
+  limitTimer = setTimeout(() => { limitMessage.hidden = true; }, 2500);
+}
+
+// 고르기. 20장이 차면 false
+function pick(item) {
+  if (picked.length >= MAX_PICK) {
+    showLimit();
+    return false;
+  }
+  picked.push(item);
+  message.textContent = '';
+  return true;
+}
+
+// 빼기
+function unpick(id) {
+  const index = picked.findIndex((item) => item.id === id);
+  if (index === -1) return;
+  const [item] = picked.splice(index, 1);
+  if (item.id.startsWith('my-')) URL.revokeObjectURL(item.src);   // 내 사진 주소 정리
+  message.textContent = '';
+}
+
+// 고른 목록과 고름 표시 다시 그리기
+function renderPicked() {
+  pickedBox.replaceChildren();
+  picked.forEach((item) => {
+    const box = document.createElement('div');
+    box.className = 'mini';
+
+    const img = document.createElement('img');
+    img.src = item.thumb;
+    img.alt = item.title;
+
+    const remove = document.createElement('button');
+    remove.textContent = '×';
+    remove.title = '빼기';
+    remove.addEventListener('click', () => {
+      unpick(item.id);
+      renderPicked();
+    });
+
+    box.append(img, remove);
+    pickedBox.append(box);
+  });
+
+  pickedCount.textContent = `${picked.length}/${MAX_PICK}`;
+  goButton.disabled = picked.length === 0;
+  cards.forEach((card, id) => card.classList.toggle('picked', isPicked(id)));
+}
+
+// 썸네일 카드 만들기
+function addCard(item) {
+  const card = document.createElement('figure');
+  card.className = 'card';
+
+  const img = document.createElement('img');
+  img.src = item.thumb;
+  img.alt = item.title;
+  img.loading = 'lazy';
+  // 썸네일 실패 시 카드 빼기
+  img.onerror = () => {
+    card.remove();
+    cards.delete(item.id);
+    if (isPicked(item.id)) {
+      unpick(item.id);
+      renderPicked();
+    }
+  };
+  card.append(img);
+
+  if (item.nd) {
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = '변경 금지';
+    card.append(badge);
+  }
+
+  const caption = document.createElement('figcaption');
+  caption.append(makeCredit(item));
+  card.append(caption);
+
+  card.addEventListener('click', (event) => {
+    if (event.target.closest('a')) return;    // 링크 클릭은 무시
+    if (isPicked(item.id)) unpick(item.id);
+    else pick(item);
+    renderPicked();
+  });
+
+  cards.set(item.id, card);
+  resultsBox.append(card);
+}
+
+// 다음 쪽 불러오기
+async function loadNextPage() {
+  moreButton.hidden = true;
+  message.textContent = '불러오는 중…';
+  try {
+    const data = await searchImages(query, page + 1);
+    page += 1;
+    pageCount = data.pageCount;
+    data.results.forEach((r) => addCard(fromOpenverse(r)));
+    renderPicked();      // 고름 표시
+    message.textContent = cards.size === 0 ? '결과가 없어요' : '';
+  } catch (error) {
+    message.textContent = error.message === '429'
+      ? '요청이 너무 많아요. 잠시 후 다시 검색하세요'
+      : '검색하지 못했어요. 잠시 후 다시 시도하세요';
+  }
+  moreButton.hidden = page === 0 || page >= pageCount;
+}
+
+// 새 검색 (고른 자료는 유지)
+form.addEventListener('submit', (event) => {
+  event.preventDefault();               // 새로고침 막기
+  const text = queryInput.value.trim();
+  if (!text) return;
+  query = text;
+  page = 0;
+  pageCount = 0;
+  cards.clear();
+  resultsBox.replaceChildren();
+  loadNextPage();
+});
+
+moreButton.addEventListener('click', loadNextPage);
+
+// 내 사진 추가
+function addFiles(files) {
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;   // 이미지만
+    const item = fromFile(file);
+    if (!pick(item)) {
+      URL.revokeObjectURL(item.src);
+      break;
+    }
+  }
+  renderPicked();
+}
+
+fileInput.addEventListener('change', () => {
+  addFiles(fileInput.files);
+  fileInput.value = '';                 // 같은 파일 다시 고르기 허용
+});
+
+dropZone.addEventListener('dragover', (event) => {
+  event.preventDefault();               // drop 허용
+  dropZone.classList.add('over');
+});
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
+dropZone.addEventListener('drop', (event) => {
+  event.preventDefault();
+  dropZone.classList.remove('over');
+  addFiles(event.dataTransfer.files);
+});
+
+// 밖에 놓아도 파일이 열리지 않게
+window.addEventListener('dragover', (event) => event.preventDefault());
+window.addEventListener('drop', (event) => event.preventDefault());
+
+export function getPicked() {
+  return picked;
+}
+
+// 자료를 틀에 표시. 원본 실패 시 썸네일로
+export function showInFrame(item, img, creditBox) {
+  img.onerror = () => {
+    img.onerror = null;                 // 한 번만 바꿈
+    img.src = item.thumb;
+  };
+  img.src = item.src;
+  img.alt = item.title;
+  creditBox.replaceChildren(makeCredit(item));
+}
+
+renderPicked();

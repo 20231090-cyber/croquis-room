@@ -7,45 +7,88 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- 위쪽 도구 막대 -->
-  <header class="toolbar">
-    <!-- 그리기 도구: data-tool 값으로 어떤 도구인지 구분한다 -->
-    <div class="group" id="tools">
-      <button data-tool="rough" class="active">러프</button>
-      <button data-tool="line">선화</button>
-      <button data-tool="red">붉은 펜</button>
-      <button data-tool="eraser">지우개</button>
+  <!-- 화면 1. 자료 고르기 -->
+  <section id="pick-screen" class="pick">
+    <div class="pick-top">
+      <form id="search-form">
+        <input id="query" type="search" placeholder="검색어 (예: dancer, pose)" autocomplete="off">
+        <button type="submit">검색</button>
+      </form>
+
+      <!-- 내 사진: 눌러서 고르거나 끌어다 놓는다 (파일은 브라우저 밖으로 보내지 않음) -->
+      <label id="drop" class="drop">
+        내 사진 올리기 · 끌어다 놓기
+        <input id="file" type="file" accept="image/*" multiple hidden>
+      </label>
     </div>
 
-    <div class="group">
-      <button id="undo">되돌리기</button>
-      <button id="clear">전체 지우기</button>
-    </div>
+    <p id="pick-msg" class="msg"></p>
 
-    <!-- 타이머: data-sec 값이 연습 시간(초) -->
-    <div class="group" id="times">
-      <button data-sec="30" class="active">30초</button>
-      <button data-sec="60">1분</button>
-      <button data-sec="120">2분</button>
-      <button data-sec="300">5분</button>
-    </div>
+    <!-- 검색 결과 썸네일 (누르면 고르기 / 한 번 더 누르면 빼기) -->
+    <div id="results" class="grid"></div>
+    <button id="more" hidden>더 보기</button>
 
-    <div class="group">
-      <span id="clock">0:30</span>
-      <button id="start" class="primary">시작</button>
+    <!-- 고른 자료 목록: 고른 순서 = 연습 순서 -->
+    <div class="picked-bar">
+      <p id="limit-msg" class="toast" hidden></p>
+      <span id="picked-count">0/20</span>
+      <div id="picked" class="strip"></div>
+      <button id="go" class="primary" disabled>다음</button>
     </div>
-  </header>
+  </section>
 
-  <!-- 캔버스 2장을 겹쳐 둔다.
-       main: 선화·붉은 펜·지우개가 그리는 판
-       rough: 러프 펜 한 획을 잠깐 그리는 판 (획이 끝나면 main으로 옮기고 비운다) -->
-  <main>
-    <div class="board">
-      <canvas id="main" width="600" height="800"></canvas>
-      <canvas id="rough" width="600" height="800"></canvas>
-    </div>
-  </main>
-  <p id="notice">시간을 고르고 시작을 누르세요</p>
+  <!-- 화면 3. 연습 (v0.3에서는 고른 자료 중 첫 장만 보여 준다) -->
+  <section id="practice-screen" hidden>
+    <!-- 위쪽 도구 막대 -->
+    <header class="toolbar">
+      <!-- 그리기 도구: data-tool 값으로 어떤 도구인지 구분한다 -->
+      <div class="group" id="tools">
+        <button data-tool="rough" class="active">러프</button>
+        <button data-tool="line">선화</button>
+        <button data-tool="red">붉은 펜</button>
+        <button data-tool="eraser">지우개</button>
+      </div>
+
+      <div class="group">
+        <button id="undo">되돌리기</button>
+        <button id="clear">전체 지우기</button>
+      </div>
+
+      <!-- 타이머: data-sec 값이 연습 시간(초) -->
+      <div class="group" id="times">
+        <button data-sec="30" class="active">30초</button>
+        <button data-sec="60">1분</button>
+        <button data-sec="120">2분</button>
+        <button data-sec="300">5분</button>
+      </div>
+
+      <div class="group">
+        <span id="clock">0:30</span>
+        <button id="start" class="primary">시작</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 왼쪽: 자료 틀 600×800 (비율을 유지해 틀 안에 맞춘다) -->
+      <div class="col">
+        <div class="frame">
+          <img id="ref" alt="자료">
+        </div>
+        <p id="ref-credit" class="credit"></p>
+      </div>
+
+      <!-- 오른쪽: 캔버스 2장을 겹쳐 둔다.
+           main: 선화·붉은 펜·지우개가 그리는 판
+           rough: 러프 펜 한 획을 잠깐 그리는 판 (획이 끝나면 main으로 옮기고 비운다) -->
+      <div class="col">
+        <div class="board">
+          <canvas id="main" width="600" height="800"></canvas>
+          <canvas id="rough" width="600" height="800"></canvas>
+        </div>
+        <p id="notice">시간을 고르고 시작을 누르세요</p>
+      </div>
+    </main>
+  </section>
 
   <script type="module" src="js/main.js"></script>
 </body>
