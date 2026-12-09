@@ -283,6 +283,63 @@ main {
   object-fit: contain;
 }
 
+/* 진행 표시 (3/20) */
+.progress {
+  font-variant-numeric: tabular-nums;
+  color: #666;
+}
+
+/* 겹쳐 보기: 원본과 내 그림을 같은 자리에 겹친다 */
+.overlay-box {
+  position: relative;
+  overflow: hidden;      /* 옮긴 그림이 틀 밖으로 안 나가게 */
+  touch-action: none;
+}
+
+.overlay-box img {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* 원본 위 흰 레이어: 불투명도로 사진을 흐리게 */
+.fade {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+}
+
+/* 내 그림: 항상 100%, 드래그로 옮김 */
+.mine {
+  cursor: move;
+  user-select: none;
+}
+
+/* 붉은 펜 판: 붉은 펜일 때만 마우스를 받음 */
+#ov-red {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 600px;
+  height: 800px;
+  pointer-events: none;
+}
+
+#ov-red.on { pointer-events: auto; }
+
+/* 슬라이더 옆 값 */
+.sliders label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.sliders .value {
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 자료 틀 아래 저작자·라이선스 */
 .credit {
   max-width: 600px;

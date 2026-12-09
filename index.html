@@ -37,7 +37,7 @@
     </div>
   </section>
 
-  <!-- 화면 3. 연습 (v0.3에서는 고른 자료 중 첫 장만 보여 준다) -->
+  <!-- 화면 3. 연습 (고른 자료를 한 장씩) -->
   <section id="practice-screen" hidden>
     <!-- 위쪽 도구 막대 -->
     <header class="toolbar">
@@ -73,8 +73,13 @@
       </div>
 
       <div class="group">
+        <span id="progress" class="progress">1/1</span>
         <span id="clock">0:30</span>
         <button id="start" class="primary">시작</button>
+      </div>
+
+      <div class="group">
+        <button id="stop">중단</button>
       </div>
     </header>
 
@@ -96,6 +101,57 @@
           <canvas id="rough" width="600" height="800"></canvas>
         </div>
         <p id="notice">시간을 고르고 시작을 누르세요</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- 화면 4. 겹쳐 보기 (원본 위에 내 선 반투명) -->
+  <section id="overlay-screen" hidden>
+    <header class="toolbar">
+      <div class="group">
+        <span id="ov-progress" class="progress">1/1</span>
+      </div>
+
+      <!-- 마우스 역할: 내 그림 이동 / 붉은 펜 -->
+      <div class="group">
+        <button id="mode-move" class="active">이동</button>
+        <button id="mode-red">붉은 펜</button>
+        <button id="red-clear">붉은 펜 지우기</button>
+      </div>
+
+      <!-- 사진 흐리게, 내 그림 크기·회전 -->
+      <div class="group sliders">
+        <label>사진 흐리게
+          <input id="ov-fade" type="range" min="0" max="90" step="10" value="50">
+          <span id="ov-fade-value" class="value">50%</span>
+        </label>
+        <label>크기
+          <input id="ov-scale" type="range" min="50" max="150" step="5" value="100">
+          <span id="ov-scale-value" class="value">100%</span>
+        </label>
+        <label>회전
+          <input id="ov-rotate" type="range" min="-45" max="45" step="1" value="0">
+          <span id="ov-rotate-value" class="value">0°</span>
+        </label>
+        <button id="ov-reset">원위치</button>
+      </div>
+
+      <div class="group">
+        <button id="next" class="primary">다음</button>
+        <button id="ov-stop">중단</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="col">
+        <!-- 아래부터: 원본 / 흰 레이어(사진 흐리게) / 내 그림 / 붉은 펜 판 -->
+        <div id="ov-box" class="frame overlay-box">
+          <img id="ov-ref" alt="자료">
+          <div id="ov-fade-layer" class="fade"></div>
+          <img id="ov-mine" class="mine" alt="내 그림" draggable="false">
+          <canvas id="ov-red" width="600" height="800"></canvas>
+        </div>
+        <p id="ov-credit" class="credit"></p>
       </div>
     </main>
   </section>

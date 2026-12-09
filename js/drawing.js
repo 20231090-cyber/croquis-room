@@ -76,6 +76,11 @@ function applyMode() {
 }
 
 export function setLocked(value) {
+  // 잠그기 직전, 그리던 러프 획을 main 판으로
+  if (value && !locked) {
+    drawImageOnMain(roughCanvas, ROUGH_ALPHA);
+    roughPad.clear();
+  }
   locked = value;
   applyMode();
 }
@@ -94,6 +99,11 @@ export function clearAll() {
   if (locked) return;
   saveState();          // 되돌릴 수 있게
   mainPad.clear();
+}
+
+// 내 그림을 PNG 주소로
+export function getDrawing() {
+  return mainCanvas.toDataURL();
 }
 
 // 판과 되돌리기 기록 비우기
