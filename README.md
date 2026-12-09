@@ -4,7 +4,7 @@
 
 - 유닉스시스템프로그래밍 기말 프로젝트 (2026-2)
 - 배포 주소: https://20231090-cyber.github.io/croquis-room/
-- 버전: v1.4
+- 버전: v1.5
 
 ## 소개
 
@@ -30,27 +30,28 @@
 ## 기능
 
 - 자료 고르기
-  - 두 구역: 왼쪽 ONLINE SEARCH(첫 줄 붙은 두 버튼 [Openverse|Unsplash] + 검색창(오른쪽 끝 안쪽 돋보기 아이콘 버튼, 마우스를 올리면 "Search". Enter로도 검색), 둘째 줄 Access Key 입력칸·[Save]·[Remove]는 [Unsplash]를 골랐을 때나 키가 없을 때만 보임) / 가운데 세로 구분선 / 오른쪽 LOCAL FILES([My Photos]·[My Folder]를 위아래로, 사진·폴더 아이콘). 검색 전에는 화면 가운데, 결과가 나오면 위쪽에 두고 그 아래에 결과
+  - 두 구역: 왼쪽 ONLINE SEARCH(첫 줄 붙은 두 버튼 [Openverse|Unsplash] + 검색창(오른쪽 끝 안쪽 돋보기 아이콘 버튼, 마우스를 올리면 "Search". Enter로도 검색), 둘째 줄 Access Key 입력칸·[Save]·[Remove]는 [Unsplash]를 골랐을 때나 키가 없을 때만 보임) / 가운데 세로 구분선 / 오른쪽 LOCAL FILES([My Photos]·[My Folder]를 위아래로, 사진·폴더 아이콘. 사진을 1장 이상 고르면 그 아래에 [Next]도 보임). 검색 전에는 화면 가운데, 결과가 나오면 위쪽에 두고 그 아래에 결과
   - Openverse 사진 검색 (세로 사진만, 20장씩, [Load More]로 최대 240장)
   - Unsplash 사진 검색 (세로 사진만, 20장씩, [Load More]). 내 Unsplash Access Key를 넣었을 때만 쓸 수 있고, [Openverse]/[Unsplash]로 출처를 고름 (키가 있으면 Unsplash가 기본)
   - 썸네일 아래 제목·저작자·라이선스 표시, 변경 금지(nd) 라이선스는 "변경 금지" 표시. Unsplash 사진은 "Photo by 이름 on Unsplash · Unsplash License"
   - [My Photos]: 내 사진 올리기 (눌러서 파일 선택, 또는 버튼 위로 끌어다 놓기). 파일은 브라우저 밖으로 보내지 않습니다
   - [My Folder]: 폴더(하위 폴더 포함) 안의 이미지 파일만 골라서 넣음. 순서는 브라우저가 읽은 순서 그대로
   - 검색 자료는 최대 20장, 내 사진은 장수 제한 없음. 고른 순서대로 연습
-  - 아래 막대에 "Search 3/20 · Mine 57"처럼 표시. [Expand]로 고른 목록을 여러 줄로 펼쳐서 볼 수 있음
+  - 검색 결과가 나오면 화면을 넓게(최대 1250px) 쓰고, 썸네일은 칸 최소 180px로 화면 폭에 맞춰 열 수가 바뀜
+  - 아래 막대에 "Search 3/20 · Mine 57"처럼 표시. [Expand]로 고른 목록을 여러 줄로 펼쳐서 볼 수 있음 (펼쳐도 마지막 결과와 [Load More]가 가리지 않음)
 - 연습
   - 왼쪽 자료 틀, 오른쪽 그리기 판 (둘 다 600×800)
   - 위 막대: 왼쪽 진행 표시(예: 3/20)와 연습 시간 [30s] [1m] [2m] [5m], 가운데 큰 시계, 오른쪽 [Start] [Skip] [Quit]
   - 자료 틀 위: [Grayscale] 켜기/끄기, Contrast 100~200% (변경 금지 자료에는 쓸 수 없고, 저작자 줄 옆에 안내가 나옴), [Grid]
   - 그리기 판 위 아이콘 버튼 (마우스를 올리면 이름이 보임)
     - 펜 3종 Rough·Line·Red Pen: 같은 연필 아이콘에 실제 선 색(연회색, 검정, 빨강). 굵기 2px
-    - Eraser, Undo, Clear All
+    - Eraser, Undo. Clear All은 실수로 누르지 않게 오른쪽 끝에 따로
   - 시작 전과 시간이 끝난 뒤에는 그릴 수 없음
   - [Skip]: [Start]를 누르기 전에만 보임. 그리기 싫은 자료는 겹쳐 보기 없이 다음 장으로 넘김
   - [Grid]: 3×4칸 격자(한 칸 200px)를 자료 틀과 그리기 판에 같이 표시. 비율을 맞춰 보기 쉽게 함 (기본 꺼짐)
 - 겹쳐 보기
-  - 위 막대: 진행 표시, [Grid] (연습 화면과 켜짐/꺼짐이 같음), [Next] (마지막 장은 [Finish]), [Quit]
-  - 틀 오른쪽 세로 패널: [Move]·Red Pen(빨간 연필 아이콘)으로 마우스 역할 전환, Clear Red(빨간 휴지통 아이콘) → Fade Photo·Size(50~150%)·Rotate(−45°~45°) 슬라이더 → [Reset]
+  - 위 막대: 왼쪽 진행 표시, 오른쪽 [Next] (마지막 장은 [Finish])·[Quit]. 양쪽 끝을 틀+패널에 맞춤
+  - 틀 오른쪽 세로 패널: 도구 줄([Move]·Red Pen(빨간 연필 아이콘)으로 마우스 역할 전환, 오른쪽 끝에 Clear Red(빨간 휴지통 아이콘)) → 구분선 → Fade Photo·Size(50~150%)·Rotate(−45°~45°) 슬라이더(이름·슬라이더·값 줄 맞춤) → 패널 너비 [Reset] → [Grid] (연습 화면과 켜짐/꺼짐이 같음)
   - 원본 위에 내 그림을 겹쳐 표시. Fade Photo로 사진만 흐리게, 내 그림은 드래그로 옮김
 
 ## 사용법

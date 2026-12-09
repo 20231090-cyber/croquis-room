@@ -98,6 +98,9 @@
           My Folder
           <input id="folder" type="file" webkitdirectory hidden>
         </label>
+
+        <!-- 연습 시작 (아래 막대 Next와 같은 동작). 사진을 1장 이상 골랐을 때만 보임 -->
+        <button id="go-top" class="primary go-top" type="button">Next</button>
       </div>
     </div>
 
@@ -188,14 +191,14 @@
             </button>
           </div>
 
-          <div class="group">
-            <button id="undo" class="icon-btn" title="Undo" aria-label="Undo">
-              <svg class="icon"><use href="#i-undo" /></svg>
-            </button>
-            <button id="clear" class="icon-btn" title="Clear All" aria-label="Clear All">
-              <svg class="icon"><use href="#i-trash" /></svg>
-            </button>
-          </div>
+          <button id="undo" class="icon-btn" title="Undo" aria-label="Undo">
+            <svg class="icon"><use href="#i-undo" /></svg>
+          </button>
+
+          <!-- 전체 지우기는 실수로 누르지 않게 오른쪽 끝에 따로 -->
+          <button id="clear" class="icon-btn bar-end" title="Clear All" aria-label="Clear All">
+            <svg class="icon"><use href="#i-trash" /></svg>
+          </button>
         </div>
         <div class="board">
           <canvas id="main" width="600" height="800"></canvas>
@@ -208,15 +211,10 @@
 
   <!-- 화면 4. 겹쳐 보기 (원본 위에 내 선 반투명) -->
   <section id="overlay-screen" hidden>
-    <!-- 위 막대: 진행·격자·다음·나가기 -->
-    <header class="toolbar">
+    <!-- 위 막대: 왼쪽 진행, 오른쪽 다음·나가기 (양 끝을 틀+패널에 맞춤) -->
+    <header class="toolbar overlay-bar">
       <div class="group">
         <span id="ov-progress" class="progress">1/1</span>
-      </div>
-
-      <!-- 격자 켜기/끄기 (연습 화면 버튼과 같은 상태) -->
-      <div class="group">
-        <button class="grid-toggle">Grid</button>
       </div>
 
       <div class="group">
@@ -237,14 +235,15 @@
         <p id="ov-credit" class="credit"></p>
       </div>
 
-      <!-- 틀 오른쪽 세로 패널: 마우스 역할 → 슬라이더 → Reset -->
+      <!-- 틀 오른쪽 세로 패널: 마우스 역할 → 슬라이더 → Reset → Grid -->
       <aside class="side-panel">
-        <div class="group">
+        <!-- 도구 줄: 왼쪽 Move·붉은 펜, 오른쪽 끝 붉은 펜 지우기 (아래 구분선) -->
+        <div class="group panel-tools">
           <button id="mode-move" class="active">Move</button>
           <button id="mode-red" class="icon-btn" title="Red Pen" aria-label="Red Pen">
             <svg class="icon pen-red"><use href="#i-pencil" /></svg>
           </button>
-          <button id="red-clear" class="icon-btn" title="Clear Red" aria-label="Clear Red">
+          <button id="red-clear" class="icon-btn bar-end" title="Clear Red" aria-label="Clear Red">
             <svg class="icon pen-red"><use href="#i-trash" /></svg>
           </button>
         </div>
@@ -262,8 +261,12 @@
           <span id="ov-rotate-value" class="value">0°</span>
         </label>
 
+        <!-- 슬라이더 영역과 같은 너비 -->
+        <button id="ov-reset" class="wide">Reset</button>
+
+        <!-- 격자 켜기/끄기 (연습 화면 버튼과 같은 상태) -->
         <div>
-          <button id="ov-reset">Reset</button>
+          <button class="grid-toggle">Grid</button>
         </div>
       </aside>
     </main>

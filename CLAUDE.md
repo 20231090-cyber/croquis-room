@@ -60,9 +60,9 @@
 - 화면 배치·라벨 (v1.4 결정)
   - 버튼·짧은 라벨은 영어, 안내·오류 문장과 저작자 표시, "변경 금지" 배지는 한국어
   - 연습: 위 막대(왼쪽 진행·30s/1m/2m/5m, 가운데 큰 시계 32px 굵게, 오른쪽 [Start]·[Skip]·[Quit], 양쪽 끝을 두 틀 바깥 끝에 맞춤) + 자료 틀 위([Grayscale], Contrast, [Grid] 오른쪽 끝) + 그리기 판 위(아이콘 버튼). 두 작은 막대 높이 32px로 같게 해서 두 틀 위쪽을 맞춤. 1080p(북마크 막대 있음, 안쪽 913px)에서 틀 아래·저작자 줄까지 스크롤 없이 보이게 위 막대 위아래 여백 4px, 틀과 막대·저작자 줄 사이 4px
-  - 그리기 판 위 아이콘 버튼: Rough·Line·Red Pen(같은 pencil 아이콘에 선 색: 연회색 #aaa, 검정, 빨강), Eraser, Undo, Clear All. title·aria-label에 영어 이름. 고른 도구는 밝은 바탕 + 검은 테두리
-  - 겹쳐 보기: 위 막대(진행, [Grid], [Next]/[Finish], [Quit]) + 틀 오른쪽 세로 패널(위쪽을 틀 위쪽과 맞춤, 틀+패널은 화면 가운데). 패널 순서: [Move]·Red Pen·Clear Red 한 줄 → Fade Photo, Size, Rotate 한 줄에 하나씩 → [Reset]. Red Pen·Clear Red는 빨간 pencil·trash 아이콘(title·aria-label), Move는 글자
-  - 자료 고르기: 두 구역. 왼쪽 "ONLINE SEARCH" 첫 줄 붙은 두 버튼 [Openverse|Unsplash](고른 쪽 표시) + 검색창("검색어 입력 (예: dancer, pose)", 오른쪽 끝 안쪽에 테두리 없는 돋보기 아이콘 버튼, title·aria-label "Search", 테두리는 검색창과 한 덩어리. Enter로도 검색), 둘째 줄 Access Key 입력칸 + [Save]/[Remove]·"Key saved"([Unsplash]를 골랐을 때나 키가 없어 [Unsplash]가 막혔을 때만 보임). 가운데 세로 구분선. 오른쪽 "LOCAL FILES" [My Photos](title로 끌어다 놓기 안내)·[My Folder]를 위아래로, 점선 테두리, 앞에 photo·folder 아이콘. 검색 결과가 없으면 두 구역 묶음이 화면 가운데, 있으면 위쪽 (CSS `:has()`). [Load More], 막대 "Search 3/20 · Mine 57", [Expand]/[Collapse], [Next]
+  - 그리기 판 위 아이콘 버튼: Rough·Line·Red Pen(같은 pencil 아이콘에 선 색: 연회색 #aaa, 검정, 빨강), Eraser, Undo는 왼쪽, Clear All은 오른쪽 끝에 따로 (v1.5). 버튼 높이 30px로 통일. title·aria-label에 영어 이름. 고른 도구는 밝은 바탕 + 검은 테두리
+  - 겹쳐 보기: 위 막대(왼쪽 진행, 오른쪽 [Next]/[Finish]·[Quit], 양쪽 끝을 틀+패널 924px에 맞춤) + 틀 오른쪽 세로 패널 300px(위쪽을 틀 위쪽과 맞춤, 틀+패널은 화면 가운데). 패널 순서: 도구 줄([Move]·Red Pen 왼쪽, Clear Red 오른쪽 끝, 높이 32px) → 구분선 → Fade Photo, Size, Rotate 한 줄에 하나씩(이름 90px·슬라이더·값 오른쪽 정렬) → 패널 너비 [Reset] → [Grid] (v1.5). Red Pen·Clear Red는 빨간 pencil·trash 아이콘(title·aria-label), Move는 글자
+  - 자료 고르기: 두 구역. 왼쪽 "ONLINE SEARCH" 첫 줄 붙은 두 버튼 [Openverse|Unsplash](고른 쪽 표시) + 검색창("검색어 입력 (예: dancer, pose)", 오른쪽 끝 안쪽에 테두리 없는 돋보기 아이콘 버튼, title·aria-label "Search", 테두리는 검색창과 한 덩어리. Enter로도 검색), 둘째 줄 Access Key 입력칸 + [Save]/[Remove]·"Key saved"([Unsplash]를 골랐을 때나 키가 없어 [Unsplash]가 막혔을 때만 보임). 가운데 세로 구분선. 오른쪽 "LOCAL FILES" [My Photos](title로 끌어다 놓기 안내)·[My Folder]를 위아래로, 점선 테두리, 앞에 photo·folder 아이콘. 그 아래 [Next](id go-top, 사진을 1장 이상 골랐을 때만 보임, 아래 막대 [Next]와 같은 함수 startPractice, v1.5). 검색 결과가 없으면 두 구역 묶음이 화면 가운데, 있으면 위쪽 (CSS `:has()`). [Load More], 막대 "Search 3/20 · Mine 57", [Expand]/[Collapse], [Next]
 - 연속 연습 흐름 (12/9 결정)
   - 진행 표시는 "현재/고른 장수" (5장이면 1/5). 시작할 때 고른 목록을 복사해서 씀
   - 시간이 끝나면 바로 겹쳐 보기로. [Next]를 누르면 다음 장, 타이머는 [Start]를 눌러야 시작
@@ -81,7 +81,7 @@
   - 순서는 브라우저가 읽은 순서 그대로, 섞기 없음
   - 이미지가 없는 폴더면 "이미지가 없는 폴더예요" 알림 (막대 위 2.5초)
   - 막대 개수 표시 "Search 3/20 · Mine 57". 검색 21장째는 "검색 자료는 최대 20장까지 고를 수 있습니다."
-  - 고른 목록 막대: [Expand]/[Collapse]로 여러 줄 격자, 높이는 화면의 40%까지(넘치면 세로 스크롤). 작은 썸네일은 loading="lazy"
+  - 고른 목록 막대: [Expand]/[Collapse]로 여러 줄 격자, 높이는 화면의 40%까지(넘치면 세로 스크롤). 작은 썸네일은 loading="lazy". 펼쳤을 때만 자료 고르기 화면 아래 여백을 40vh+40px로 늘려 결과·[Load More]가 가리지 않게 (v1.5)
 - Unsplash 검색 (v1.3, Unsplash 앱 이름 croquis-room)
   - 자료 고르기 화면에 Access Key 입력칸(가림)·[Save]·[Remove]·"Key saved". localStorage 이름 `unsplashKey`
   - 검색창 왼쪽 [Openverse|Unsplash] 붙은 출처 버튼. 키가 있으면 Unsplash 기본, 없으면 Unsplash 버튼 막힘. [Load More]는 마지막 검색의 출처로
@@ -92,15 +92,15 @@
 - 그리드 (12/9 결정)
   - 3×4칸 (한 칸 200px), 안쪽 선만 (세로 2, 가로 3). 선 1px, `rgba(0,0,0,0.25)`, pointer-events: none
   - 자료 틀(사진 위)·그리기 판(캔버스 아래)·겹쳐 보기(내 그림 아래)에 같은 격자
-  - [Grid] 버튼을 연습(자료 틀 위 막대)·겹쳐 보기(위 막대) 양쪽에, 상태 공유. 기본 꺼짐
+  - [Grid] 버튼을 연습(자료 틀 위 막대)·겹쳐 보기(오른쪽 패널 Reset 아래) 양쪽에, 상태 공유. 기본 꺼짐
 - 점수·판정 기능 없음 (크로키 목적은 동세·비율·생략이지 트레이싱 정확도가 아님)
 - 디자인: 심플+모던, 흑백 위주, 글은 짧게. 직접 그릴 에셋 없음
 
 ## 화면
-1. 자료 고르기 — 왼쪽 ONLINE SEARCH(출처 버튼, 검색창, 키 줄) | 오른쪽 LOCAL FILES([My Photos](파일 선택·끌어다 놓기, 브라우저 밖으로 보내지 않음), [My Folder]), 결과 썸네일, 고른 자료 목록(검색 최대 20장, 내 사진 제한 없음)
+1. 자료 고르기 — 왼쪽 ONLINE SEARCH(출처 버튼, 검색창, 키 줄) | 오른쪽 LOCAL FILES([My Photos](파일 선택·끌어다 놓기, 브라우저 밖으로 보내지 않음), [My Folder]), 결과 썸네일(결과가 있을 때만 화면 최대 1250px, 칸 최소 180px·열 수 자동), 고른 자료 목록(검색 최대 20장, 내 사진 제한 없음)
 2. ~~자료 다듬기~~ — 따로 만들지 않음. 다듬기 화면 대신 연습 화면에 넣음 (12/9 결정)
 3. 연습 — 왼쪽 자료(틀 위 [Grayscale]·Contrast·[Grid]), 오른쪽 캔버스(같은 크기, 위에 아이콘 버튼), 위 막대에 진행 표시·시간·큰 시계·[Start]·[Skip]·[Quit]
-4. 겹쳐 보기 — 원본 위에 내 선(흰 레이어로 사진 흐리게), 내 그림 드래그·Size·Rotate, [Reset], [Red Pen] 표시, [Next]·[Quit]
+4. 겹쳐 보기 — 원본 위에 내 선(흰 레이어로 사진 흐리게), 내 그림 드래그·Size·Rotate, [Reset], [Red Pen] 표시, 패널에 [Grid], 위 막대에 진행·[Next]·[Quit]
 
 ## 개발 단계
 | 버전 | 목표 | 완료 조건 |
@@ -115,6 +115,7 @@
 | v1.2 | 폴더 넣기 | [My Folder]로 폴더 안 이미지 추가, 내 사진 장수 제한 없음, 고른 목록 펼치기, 건너뛰기 |
 | v1.3 | 자료 검색 다듬기 (Unsplash) | 키 입력·저장(localStorage), Openverse/Unsplash 출처 고르기, Unsplash 가이드라인(핫링크·다운로드 집계·저작자 표시), 401·403 안내 |
 | v1.4 | UI 정리 | 버튼 영어 라벨, 연습·겹쳐 보기 막대를 위 막대 + 틀 위 막대로 나눔, 그리기 도구 아이콘(Tabler Icons). 기능은 그대로 |
+| v1.5 | 배치 보완 | 검색 결과 넓게(1250px)·썸네일 180px, 연습 Clear All 오른쪽 끝, 겹쳐 보기 위 막대 좌우 정렬·Grid 패널로·패널 정렬·Reset 너비, 펼친 목록 가림 해결. 작은 화면 축소는 보류 |
 
 ## 실행·테스트
 - VS Code Live Server로 `index.html` 열기 (ES 모듈이라 file:// 로는 동작 안 함)

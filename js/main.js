@@ -77,11 +77,15 @@ function endSession() {
 }
 
 // 자료 고르기 → 첫 장
-document.getElementById('go').addEventListener('click', () => {
+// 연습 시작: 아래 막대 Next와 검색 영역 Next가 같이 씀
+function startPractice() {
   if (getPicked().length === 0) return;
   startSession(getPicked());
   showSheet();
-});
+}
+
+document.getElementById('go').addEventListener('click', startPractice);
+document.getElementById('go-top').addEventListener('click', startPractice);
 
 // 도구 버튼
 toolButtons.forEach((button) => {
