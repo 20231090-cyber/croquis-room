@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>그림 연습실</title>
+  <!-- 파비콘: 직접 그린 로고를 작은 크기용으로 선을 굵힌 아이콘 -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -123,6 +126,11 @@
 
   <!-- 화면 1. 자료 고르기 -->
   <section id="pick-screen" class="pick">
+    <!-- 맨 위: 로고 + 사이트 이름 -->
+    <header class="brand">
+      <img src="assets/logo.svg" alt="" class="brand-logo">
+      <h1 class="brand-name">그림 연습실</h1>
+    </header>
     <!-- 두 구역 묶음: 검색 전에는 화면 가운데, 결과가 나오면 위쪽 -->
     <div class="pick-top">
       <!-- 왼쪽: 온라인 검색 -->
@@ -216,6 +224,7 @@
     <header class="toolbar practice-bar">
       <!-- 왼쪽: 진행 + 연습 시간 (data-sec 값이 초) -->
       <div class="group">
+        <img src="assets/logo.svg" alt="그림 연습실" class="bar-logo">
         <span id="progress" class="progress">1/1</span>
         <div class="group" id="times">
           <button data-sec="30" class="active">30s</button>
@@ -343,6 +352,7 @@
     <!-- 위 막대: 왼쪽 진행, 오른쪽 다음·나가기 (양 끝을 틀+패널에 맞춤) -->
     <header class="toolbar overlay-bar">
       <div class="group">
+        <img src="assets/logo.svg" alt="그림 연습실" class="bar-logo">
         <span id="ov-progress" class="progress">1/1</span>
         <!-- 기록: 그린 날짜·시각 · 실제로 그린 시간 / 정한 시간 -->
         <span id="ov-record" class="record"></span>
@@ -421,6 +431,7 @@
     <!-- 위 막대: 왼쪽 제목·안내, 오른쪽 저장·새 연습 (양 끝을 카드 격자에 맞춤) -->
     <header class="toolbar result-bar">
       <div class="group">
+        <img src="assets/logo.svg" alt="그림 연습실" class="bar-logo">
         <!-- "이번 연습 결과 · 5장 · 총 6:40" -->
         <span id="result-title" class="result-title"></span>
         <span class="record">새로고침하면 사라져요</span>
