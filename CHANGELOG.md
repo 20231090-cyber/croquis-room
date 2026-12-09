@@ -2,6 +2,29 @@
 
 버전마다 바뀐 점을 적습니다. 최신 버전이 위에 옵니다.
 
+## v1.3 — 2026-12-09
+
+자료 검색 다듬기: Unsplash API 추가
+
+### 추가
+- `js/unsplash.js`: Unsplash 검색 `GET https://api.unsplash.com/search/photos?query=…&orientation=portrait&per_page=20&page=N`, 헤더 `Authorization: Client-ID 키`. 더 보기는 page를 늘려서 `total_pages`까지
+- Unsplash Access Key 입력칸(가림)과 [저장]·[지우기], "키 저장됨" 표시. 키는 브라우저 localStorage(`unsplashKey`)에만 저장
+- 검색 버튼 옆 [Openverse]/[Unsplash] 출처 버튼. 키가 있으면 Unsplash 기본, 키가 없으면 Unsplash 버튼이 막히고 지금처럼 Openverse
+- 401(키 틀림), 403(시간당 한도 초과) 안내 문구
+
+### Unsplash API 가이드라인 (https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)
+- 핫링크: 썸네일 `urls.small`, 연습 틀·겹쳐 보기 `urls.regular`를 API가 준 주소 그대로 씀 (ixid 등 파라미터 유지, 다운로드·저장 안 함)
+- 다운로드 집계: 사진을 고른 목록에 넣을 때 `links.download_location`을 한 번 호출. 같은 사진을 다시 골라도 한 번만
+- 저작자 표시: "Photo by 이름 on Unsplash · Unsplash License". 이름은 작가 프로필, Unsplash는 unsplash.com 링크, 둘 다 `?utm_source=croquis-room&utm_medium=referral`
+- Unsplash License는 변경 금지가 아니라 흑백·대비 가능. 검색 자료 20장 제한은 Openverse와 합쳐서 셈
+
+### 바뀜
+- `js/materials.js`: 저작자 표시 줄을 만드는 `makeCredit()`가 Unsplash 형식도 만듦. 링크 만드는 부분은 `makeLink()`로 묶음
+
+### 정한 값 (12/9)
+- API 키를 코드·저장소에 넣지 않음: 공개 저장소와 배포 페이지는 누구나 소스를 볼 수 있어서, 키를 넣으면 남이 내 한도를 쓰거나 키가 차단될 수 있음. 쓰는 사람이 자기 키를 자기 브라우저에만 넣음
+- 출처 고르기는 B안(출처 버튼, 키가 있으면 Unsplash 기본). Unsplash 사진은 제목 없이 표시, 썸네일 small·틀 regular, 더 보기 상한 없음
+
 ## v1.2 — 2026-12-09
 
 폴더 넣기

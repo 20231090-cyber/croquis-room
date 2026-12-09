@@ -4,7 +4,7 @@
 
 - 유닉스시스템프로그래밍 기말 프로젝트 (2026-2)
 - 배포 주소: https://20231090-cyber.github.io/croquis-room/
-- 버전: v1.2
+- 버전: v1.3
 
 ## 소개
 
@@ -31,7 +31,8 @@
 
 - 자료 고르기
   - Openverse 사진 검색 (세로 사진만, 20장씩, "더 보기"로 최대 240장)
-  - 썸네일 아래 제목·저작자·라이선스 표시, 변경 금지(nd) 라이선스는 "변경 금지" 표시
+  - Unsplash 사진 검색 (세로 사진만, 20장씩, "더 보기"). 내 Unsplash Access Key를 넣었을 때만 쓸 수 있고, 검색 버튼 옆 [Openverse]/[Unsplash]로 출처를 고름 (키가 있으면 Unsplash가 기본)
+  - 썸네일 아래 제목·저작자·라이선스 표시, 변경 금지(nd) 라이선스는 "변경 금지" 표시. Unsplash 사진은 "Photo by 이름 on Unsplash · Unsplash License"
   - 내 사진 올리기 (파일 선택, 끌어다 놓기). 파일은 브라우저 밖으로 보내지 않습니다
   - 폴더 넣기: 폴더(하위 폴더 포함) 안의 이미지 파일만 골라서 넣음. 순서는 브라우저가 읽은 순서 그대로
   - 검색 자료는 최대 20장, 내 사진은 장수 제한 없음. 고른 순서대로 연습
@@ -54,7 +55,7 @@
 
 ## 사용법
 
-1. 자료 고르기: 검색어(영어가 결과가 많습니다. 예: dancer, ballet)를 넣고 검색한 뒤 썸네일을 눌러 고릅니다. 내 사진을 올리거나 [폴더 넣기]로 폴더째 넣어도 됩니다. 폴더를 고르면 브라우저가 "업로드하시겠습니까?"라고 묻는데, 사진은 서버로 보내지 않고 브라우저 안에서만 씁니다. 아래 막대에서 고른 자료를 확인하고 "다음"을 누릅니다.
+1. 자료 고르기: 검색어(영어가 결과가 많습니다. 예: dancer, ballet)를 넣고 검색한 뒤 썸네일을 눌러 고릅니다. Unsplash 키를 저장했다면 검색 버튼 옆에서 [Openverse]나 [Unsplash]를 고를 수 있습니다. 내 사진을 올리거나 [폴더 넣기]로 폴더째 넣어도 됩니다. 폴더를 고르면 브라우저가 "업로드하시겠습니까?"라고 묻는데, 사진은 서버로 보내지 않고 브라우저 안에서만 씁니다. 아래 막대에서 고른 자료를 확인하고 "다음"을 누릅니다.
 2. 연습: 필요하면 흑백·대비를 조절하고, 시간을 고른 뒤 "시작"을 누릅니다. 시간 안에 그립니다.
 3. 겹쳐 보기: 시간이 끝나면 자동으로 넘어갑니다. 내 그림을 옮기거나 돌려서 원본과 비교하고, 붉은 펜으로 표시합니다.
 4. "다음"을 누르면 다음 자료로 2~3을 반복합니다. 연습 화면에서 [시작] 전에 [건너뛰기]를 누르면 그 자료는 그리지 않고 다음 장으로 넘어갑니다. 마지막 장에서 "끝내기"를 누르거나 중간에 "중단"을 누르면 자료 고르기 화면으로 돌아갑니다. 고른 목록은 그대로 남아 있습니다.
@@ -70,6 +71,18 @@
    - 자바스크립트 모듈(`type="module"`)을 쓰기 때문에 파일을 더블클릭해서 열면(file://) 동작하지 않습니다.
 3. 자료 검색은 인터넷 연결이 필요합니다.
 
+### Unsplash 검색 쓰기 (선택)
+
+키가 없어도 Openverse로 검색할 수 있습니다. Unsplash 사진도 쓰려면 각자 키를 받아서 넣어야 합니다.
+
+1. https://unsplash.com/developers 에서 가입하고 앱을 만들어 Access Key를 받습니다. (Secret Key는 쓰지 않습니다)
+2. 자료 고르기 화면의 "Unsplash Access Key" 칸에 붙여 넣고 [저장]을 누릅니다. "키 저장됨"이 보이면 됩니다.
+3. 키는 이 브라우저의 localStorage에만 저장됩니다. [지우기]를 누르면 지워집니다.
+
+키를 코드나 저장소에 넣지 않은 이유: 이 저장소와 배포 페이지는 누구나 소스를 볼 수 있어서, 키를 넣으면 다른 사람이 내 요청 한도를 쓰거나 키가 차단될 수 있습니다. 그래서 쓰는 사람이 자기 키를 자기 브라우저에만 넣게 했습니다.
+
+처음 받은 키(Demo)는 시간당 요청 50번까지입니다. 검색 한 쪽과, Unsplash 사진을 고를 때 하는 다운로드 집계 한 번이 각각 요청 1번입니다. 한도를 넘으면 안내 문구가 나오고, 그동안 Openverse로 검색하면 됩니다.
+
 ## 파일 구성
 
 | 파일 | 하는 일 |
@@ -79,6 +92,7 @@
 | `js/main.js` | 화면 흐름과 버튼 연결 |
 | `js/materials.js` | 자료 고르기: 검색 결과, 내 사진 올리기, 폴더 넣기, 고른 목록 |
 | `js/openverse.js` | Openverse 검색 요청 |
+| `js/unsplash.js` | Unsplash 검색 요청, 다운로드 집계, 키 저장 (localStorage) |
 | `js/adjust.js` | 흑백·대비 (CSS filter) |
 | `js/drawing.js` | 그리기 판: 펜 3종, 지우개, 되돌리기, 잠금 |
 | `js/timer.js` | 연습 시간 타이머 |
@@ -95,11 +109,17 @@
 | --- | --- | --- |
 | [Atrament](https://github.com/jakubfiala/atrament) 5.1.0 | 그리기 판과 겹쳐 보기의 붉은 펜 (선 그리기, 지우개, 그리기 막기) | MIT (Copyright 2024 Jakub Fiala) |
 | [Openverse](https://github.com/WordPress/openverse) API | 자료 사진 검색 `GET https://api.openverse.org/v1/images/` | 코드 MIT (Copyright 2021 Openverse), 이미지는 사진마다 다름 |
+| [Unsplash API](https://unsplash.com/documentation) | 자료 사진 검색 `GET https://api.unsplash.com/search/photos` (키는 각자) | [API 이용약관](https://unsplash.com/api-terms) 준수, 사진은 [Unsplash License](https://unsplash.com/license) |
 | [SpeedSketch](https://github.com/AvaLovelace1/speed-sketch) | 그리드. `src/lib/components/Gridlines.svelte`의 SVG 격자 방식을 바닐라 JS로 옮김 | MIT (Copyright (c) 2025 Ava Pun) |
 
 - Atrament는 `lib/atrament/`에 원본 `dist/esm/index.js`를 고치지 않고 복사했고, 라이선스 파일을 함께 두었습니다. 코드에서 Atrament를 쓴 부분은 주석에 `[레퍼런스]`로 표시했습니다.
 - SpeedSketch는 Svelte로 만든 프로그램이라 파일을 복사하지 않고, 격자를 그리는 방식(칸 수로 잡은 SVG 좌표, 선 굵기 유지)만 `js/grid.js`에 옮겼습니다. 그 부분은 주석에 `[레퍼런스]`와 저작권을 적었습니다.
 - Openverse로 찾은 사진은 CC 라이선스나 퍼블릭 도메인이고 사진마다 조건이 다릅니다. 그래서 썸네일과 연습 화면에 제목·저작자·라이선스(링크)를 표시했습니다.
+- Unsplash는 [API 가이드라인](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)을 따랐습니다.
+  - [핫링크](https://help.unsplash.com/en/articles/2511271-guideline-hotlinking-images): API가 준 사진 주소(`urls.small`, `urls.regular`)를 고치지 않고 그대로 씁니다. 사진을 내려받아 저장하지 않습니다.
+  - [다운로드 집계](https://help.unsplash.com/en/articles/2511258-guideline-triggering-a-download): 사진을 연습 자료로 고를 때 `links.download_location`을 한 번 호출합니다.
+  - [저작자 표시](https://help.unsplash.com/en/articles/2511315-guideline-attribution): "Photo by 이름 on Unsplash". 이름은 작가 프로필, Unsplash는 unsplash.com으로 연결하고 둘 다 `?utm_source=croquis-room&utm_medium=referral`을 붙였습니다.
+  - Unsplash License는 변경을 막지 않아서 흑백·대비를 쓸 수 있습니다.
 - 변경 금지(by-nd, by-nc-nd) 사진은 흑백·대비를 막았습니다. 겹쳐 보기는 원본을 바꾸지 않고 위에 층을 얹는 방식이라 모든 사진에 허용했습니다.
 - 흑백·대비는 CSS filter로 했습니다. 다른 사이트의 이미지를 캔버스에서 픽셀 단위로 읽으면 CORS 때문에 막힐 수 있기 때문입니다.
 

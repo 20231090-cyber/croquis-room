@@ -28,6 +28,10 @@
   - 결과마다 title, url, thumbnail, creator, license, license_url, attribution 있음 → 화면에 저작자·라이선스 표시
 - SpeedSketch (MIT, Copyright (c) 2025 Ava Pun, https://github.com/AvaLovelace1/speed-sketch): 격자. 12/9 추가
   - `src/lib/components/Gridlines.svelte`의 SVG 격자 방식만 `js/grid.js`에 바닐라 JS로 옮김 (파일 복사 아님). 원본 클론: `C:\Unix_Project\references\speed-sketch`
+- Unsplash API (https://unsplash.com/documentation, API 이용약관 https://unsplash.com/api-terms, 사진은 Unsplash License): 자료 검색. v1.3 추가
+  - `GET https://api.unsplash.com/search/photos?query=검색어&orientation=portrait&per_page=20&page=N`, 헤더 `Authorization: Client-ID 키`. CORS 허용
+  - 가이드라인 https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines 를 지킨다: 핫링크(urls 그대로, ixid 등 유지, 다운로드·저장 안 함), 고를 때 links.download_location 한 번 호출, "Photo by 이름 on Unsplash"(둘 다 링크, `?utm_source=croquis-room&utm_medium=referral`)
+  - API 키는 코드·저장소에 절대 넣지 않는다 (공개 저장소·배포 페이지는 누구나 소스를 볼 수 있어서 남이 한도를 쓰거나 키가 차단될 수 있음). 쓰는 사람이 화면에서 넣고 localStorage에만 저장
 - 제외: MediaPipe(전신 사진에서 손발이 잘림, 12/3 결정), imgly 배경 제거(AGPL), DoodleNet·ml5.js, Excalidraw
 
 ## 정해진 값
@@ -70,6 +74,13 @@
   - 이미지가 없는 폴더면 "이미지가 없는 폴더예요" 알림 (막대 위 2.5초)
   - 막대 개수 표시 "검색 3/20 · 내 사진 57". 검색 21장째는 "검색 자료는 최대 20장까지 고를 수 있습니다."
   - 고른 목록 막대: [펼치기]로 여러 줄 격자, 높이는 화면의 40%까지(넘치면 세로 스크롤). 작은 썸네일은 loading="lazy"
+- Unsplash 검색 (v1.3, Unsplash 앱 이름 croquis-room)
+  - 자료 고르기 화면에 Access Key 입력칸(가림)·[저장]·[지우기]·"키 저장됨". localStorage 이름 `unsplashKey`
+  - 검색 버튼 옆 [Openverse]/[Unsplash] 출처 버튼. 키가 있으면 Unsplash 기본, 없으면 Unsplash 버튼 막힘. 더 보기는 마지막 검색의 출처로
+  - 썸네일 `urls.small`, 연습 틀·겹쳐 보기 `urls.regular`. 더 보기 상한 없음 (`total_pages`까지)
+  - 표시: "Photo by 이름 on Unsplash · Unsplash License" (제목 없음). nd 아님 → 흑백·대비 가능. 검색 자료 20장 제한에 함께 셈
+  - 같은 사진은 다시 골라도 다운로드 집계 한 번만
+  - 401 "Unsplash 키가 맞지 않아요. 키를 확인해 주세요" / 403 "Unsplash 시간당 요청 한도를 넘었어요. 잠시 후 다시 하거나 Openverse로 검색하세요"
 - 그리드 (12/9 결정)
   - 3×4칸 (한 칸 200px), 안쪽 선만 (세로 2, 가로 3). 선 1px, `rgba(0,0,0,0.25)`, pointer-events: none
   - 자료 틀(사진 위)·그리기 판(캔버스 아래)·겹쳐 보기(내 그림 아래)에 같은 격자
@@ -94,7 +105,7 @@
 | v1.0 | 배포·README | GitHub Pages에서 처음부터 끝까지 동작 |
 | v1.1 | 격자 | 자료 틀·그리기 판·겹쳐 보기에 3×4칸 격자, [그리드] 켜기/끄기 |
 | v1.2 | 폴더 넣기 | [폴더 넣기]로 폴더 안 이미지 추가, 내 사진 장수 제한 없음, 고른 목록 펼치기, 건너뛰기 |
-| v1.3 | 자료 검색 다듬기 | v1.2 다음에 한다 |
+| v1.3 | 자료 검색 다듬기 (Unsplash) | 키 입력·저장(localStorage), Openverse/Unsplash 출처 고르기, Unsplash 가이드라인(핫링크·다운로드 집계·저작자 표시), 401·403 안내 |
 
 ## 실행·테스트
 - VS Code Live Server로 `index.html` 열기 (ES 모듈이라 file:// 로는 동작 안 함)

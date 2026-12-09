@@ -13,6 +13,11 @@
       <form id="search-form">
         <input id="query" type="search" placeholder="검색어 (예: dancer, pose)" autocomplete="off">
         <button type="submit">검색</button>
+        <!-- 검색 출처 (Unsplash는 키가 있을 때만) -->
+        <div class="group" id="sources">
+          <button type="button" data-source="openverse">Openverse</button>
+          <button type="button" data-source="unsplash">Unsplash</button>
+        </div>
       </form>
 
       <!-- 내 사진: 눌러서 고르거나 끌어다 놓는다 (파일은 브라우저 밖으로 보내지 않음) -->
@@ -26,6 +31,16 @@
         폴더 넣기
         <input id="folder" type="file" webkitdirectory hidden>
       </label>
+    </div>
+
+    <!-- Unsplash 키: 이 브라우저(localStorage)에만 저장, 코드·저장소에는 없음 -->
+    <div class="key-row">
+      <label>Unsplash Access Key
+        <input id="unsplash-key" type="password" autocomplete="off">
+      </label>
+      <button id="key-save" type="button">저장</button>
+      <button id="key-clear" type="button">지우기</button>
+      <span id="key-status" class="key-status"></span>
     </div>
 
     <p id="pick-msg" class="msg"></p>

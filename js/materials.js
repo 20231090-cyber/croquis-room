@@ -1,5 +1,6 @@
 // 자료 고르기: 검색 결과, 내 사진 올리기, 고른 자료 목록
 import { searchImages } from './openverse.js';
+import { searchUnsplash, trackDownload, getKey, saveKey, clearKey, UTM } from './unsplash.js';
 
 const MAX_PICK = 20;                          // 검색 자료 최대 장수 (내 사진은 제한 없음)
 const ND_LICENSES = ['by-nd', 'by-nc-nd'];    // 변경 금지 라이선스
@@ -19,6 +20,10 @@ const pickedCount = document.getElementById('picked-count');
 const goButton = document.getElementById('go');
 const limitMessage = document.getElementById('limit-msg');
 let limitTimer = null;
+const sourceButtons = document.querySelectorAll('#sources button');
+const unsplashButton = document.querySelector('#sources [data-source="unsplash"]');
+const keyInput = document.getElementById('unsplash-key');
+const keyStatus = document.getElementById('key-status');
 
 const picked = [];         // 고른 자료 (연습 순서)
 const cards = new Map();   // id → 썸네일 카드
@@ -27,6 +32,9 @@ let query = '';            // 검색어
 let page = 0;              // 불러온 쪽 수
 let pageCount = 0;         // 전체 쪽 수
 let myPhotoNumber = 0;     // 내 사진 번호
+let source = 'openverse';        // 고른 출처
+let searchSource = 'openverse';  // 지금 결과의 출처 (더 보기용)
+const tracked = new Set();       // 다운로드 집계한 Unsplash 사진
 
 // 라이선스 이름 (by-nd 2.0 → "CC BY-ND 2.0")
 function licenseName(license, version) {
@@ -49,6 +57,23 @@ function fromOpenverse(r) {
   };
 }
 
+// Unsplash 결과 → 자료 (urls 그대로 핫링크)
+function fromUnsplash(r) {
+  return {
+    id: `unsplash-${r.id}`,
+    src: r.urls.regular,
+    thumb: r.urls.small,
+    title: r.alt_description || 'Unsplash 사진',   // alt용 (화면에는 안 씀)
+    creator: r.user.name,
+    creatorUrl: r.user.links.html + UTM,
+    unsplash: true,
+    downloadLocation: r.links.download_location,
+    license: 'Unsplash License',
+    licenseUrl: 'https://unsplash.com/license',
+    nd: false,
+  };
+}
+
 // 내 사진 → 자료 (브라우저 안에서만 쓰는 주소)
 function fromFile(file) {
   const url = URL.createObjectURL(file);
@@ -65,18 +90,29 @@ function fromFile(file) {
   };
 }
 
-// "제목 · 저작자 · 라이선스" 한 줄 (글자로만 넣음)
+// 새 탭 링크
+function makeLink(text, href) {
+  const link = document.createElement('a');
+  link.textContent = text;
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  return link;
+}
+
+// 저작자 표시 한 줄 (글자로만 넣음)
 export function makeCredit(item) {
   const line = document.createElement('span');
-  line.append(`${item.title} · ${item.creator}`);
-  if (item.license) {
-    const link = document.createElement('a');
-    link.textContent = item.license;
-    link.href = item.licenseUrl;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    line.append(' · ', link);
+  if (item.unsplash) {
+    // Unsplash 형식: Photo by 이름 on Unsplash · Unsplash License
+    line.append('Photo by ', makeLink(item.creator, item.creatorUrl),
+      ' on ', makeLink('Unsplash', `https://unsplash.com/${UTM}`),
+      ' · ', makeLink(item.license, item.licenseUrl));
+    return line;
   }
+  // 제목 · 저작자 · 라이선스
+  line.append(`${item.title} · ${item.creator}`);
+  if (item.license) line.append(' · ', makeLink(item.license, item.licenseUrl));
   return line;
 }
 
@@ -109,6 +145,11 @@ function pick(item) {
   }
   picked.push(item);
   message.textContent = '';
+  // Unsplash: 처음 고를 때 한 번만 다운로드 집계
+  if (item.unsplash && !tracked.has(item.id)) {
+    tracked.add(item.id);
+    trackDownload(item.downloadLocation);
+  }
   return true;
 }
 
@@ -193,21 +234,28 @@ function addCard(item) {
   resultsBox.append(card);
 }
 
-// 다음 쪽 불러오기
+// 오류 안내 문구
+function errorText(status) {
+  if (searchSource === 'unsplash' && status === '401') return 'Unsplash 키가 맞지 않아요. 키를 확인해 주세요';
+  if (searchSource === 'unsplash' && status === '403') return 'Unsplash 시간당 요청 한도를 넘었어요. 잠시 후 다시 하거나 Openverse로 검색하세요';
+  if (status === '429') return '요청이 너무 많아요. 잠시 후 다시 검색하세요';
+  return '검색하지 못했어요. 잠시 후 다시 시도하세요';
+}
+
+// 다음 쪽 불러오기 (지금 결과의 출처로)
 async function loadNextPage() {
   moreButton.hidden = true;
   message.textContent = '불러오는 중…';
   try {
-    const data = await searchImages(query, page + 1);
+    const isUnsplash = searchSource === 'unsplash';
+    const data = isUnsplash ? await searchUnsplash(query, page + 1) : await searchImages(query, page + 1);
     page += 1;
     pageCount = data.pageCount;
-    data.results.forEach((r) => addCard(fromOpenverse(r)));
+    data.results.forEach((r) => addCard(isUnsplash ? fromUnsplash(r) : fromOpenverse(r)));
     renderPicked();      // 고름 표시
     message.textContent = cards.size === 0 ? '결과가 없어요' : '';
   } catch (error) {
-    message.textContent = error.message === '429'
-      ? '요청이 너무 많아요. 잠시 후 다시 검색하세요'
-      : '검색하지 못했어요. 잠시 후 다시 시도하세요';
+    message.textContent = errorText(error.message);
   }
   moreButton.hidden = page === 0 || page >= pageCount;
 }
@@ -218,6 +266,7 @@ form.addEventListener('submit', (event) => {
   const text = queryInput.value.trim();
   if (!text) return;
   query = text;
+  searchSource = source;
   page = 0;
   pageCount = 0;
   cards.clear();
@@ -226,6 +275,40 @@ form.addEventListener('submit', (event) => {
 });
 
 moreButton.addEventListener('click', loadNextPage);
+
+// 검색 출처 고르기
+function setSource(name) {
+  source = name;
+  sourceButtons.forEach((b) => b.classList.toggle('active', b.dataset.source === name));
+}
+
+sourceButtons.forEach((button) => {
+  button.addEventListener('click', () => setSource(button.dataset.source));
+});
+
+// 키가 있으면 Unsplash 기본, 없으면 Unsplash 막기
+function updateKeyState() {
+  const hasKey = getKey() !== '';
+  unsplashButton.disabled = !hasKey;
+  keyStatus.textContent = hasKey ? '키 저장됨' : '';
+  setSource(hasKey ? 'unsplash' : 'openverse');
+}
+
+document.getElementById('key-save').addEventListener('click', () => {
+  const key = keyInput.value.trim();
+  if (!key) return;
+  saveKey(key);
+  keyInput.value = '';     // 화면에 남기지 않음
+  updateKeyState();
+});
+
+document.getElementById('key-clear').addEventListener('click', () => {
+  clearKey();
+  keyInput.value = '';
+  updateKeyState();
+});
+
+updateKeyState();
 
 // 내 사진 추가 (읽힌 순서 그대로). 추가한 장수를 돌려줌
 function addFiles(files) {
