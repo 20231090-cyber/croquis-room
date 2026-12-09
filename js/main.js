@@ -2,6 +2,7 @@
 import { setTool, setLocked, undo, clearAll, reset } from './drawing.js';
 import { startTimer, formatTime } from './timer.js';
 import { getPicked, showInFrame } from './materials.js';
+import { setAdjust } from './adjust.js';
 
 // 자료 고르기 → 연습 화면 (첫 장만 표시)
 const pickScreen = document.getElementById('pick-screen');
@@ -11,6 +12,7 @@ document.getElementById('go').addEventListener('click', () => {
   const first = getPicked()[0];
   if (!first) return;
   showInFrame(first, document.getElementById('ref'), document.getElementById('ref-credit'));
+  setAdjust(first);
   pickScreen.hidden = true;
   practiceScreen.hidden = false;
 });

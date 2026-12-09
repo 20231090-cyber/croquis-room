@@ -245,6 +245,29 @@ main {
   gap: 8px;
 }
 
+/* 도구 막대 맨 왼쪽 흑백·대비 (세로줄로 그리기 도구와 구분) */
+.adjust {
+  gap: 12px;
+  padding-right: 16px;
+  border-right: 1px solid #ddd;
+}
+
+.adjust label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+#contrast-value {
+  min-width: 44px;
+  font-variant-numeric: tabular-nums;
+}
+
+.adjust-msg {
+  font-size: 12px;
+  color: #666;
+}
+
 /* 자료 틀 600×800: 자료를 비율을 유지해 틀 안에 맞춘다 (남는 곳은 흰색) */
 .frame {
   width: 600px;

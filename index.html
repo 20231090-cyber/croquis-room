@@ -41,6 +41,16 @@
   <section id="practice-screen" hidden>
     <!-- 위쪽 도구 막대 -->
     <header class="toolbar">
+      <!-- 자료 다듬기: 흑백·대비 (자료 이미지에만 적용, 맨 왼쪽) -->
+      <div class="group adjust">
+        <button id="gray">흑백</button>
+        <label>대비
+          <input id="contrast" type="range" min="100" max="200" step="10" value="100">
+          <span id="contrast-value">100%</span>
+        </label>
+        <span id="adjust-msg" class="adjust-msg" hidden>변경 금지 자료라 흑백·대비를 쓸 수 없어요</span>
+      </div>
+
       <!-- 그리기 도구: data-tool 값으로 어떤 도구인지 구분한다 -->
       <div class="group" id="tools">
         <button data-tool="rough" class="active">러프</button>
