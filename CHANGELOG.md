@@ -2,6 +2,48 @@
 
 버전마다 바뀐 점을 적습니다. 최신 버전이 위에 옵니다.
 
+## v1.4 — 2026-12-09
+
+UI 정리 (기능은 그대로)
+
+### 바뀜
+- 버튼과 짧은 라벨을 영어로. 안내·오류 문장, 저작자 표시, "변경 금지" 배지는 한국어 그대로
+
+| 화면 | 전 | 후 |
+| --- | --- | --- |
+| 자료 고르기 | 검색 / 더 보기 / 내 사진 올리기 · 끌어다 놓기 / 폴더 넣기 | Search / Load More / My Photos / My Folder |
+| 자료 고르기 | 키 저장 / 지우기 / 키 저장됨 | Save / Remove / Key saved |
+| 자료 고르기 | 검색 3/20 · 내 사진 57 / 펼치기·접기 / 다음 | Search 3/20 · Mine 57 / Expand·Collapse / Next |
+| 연습 | 30초 1분 2분 5분 / 시작 / 건너뛰기 / 그리드 / 중단 | 30s 1m 2m 5m / Start / Skip / Grid / Quit |
+| 연습 | 흑백 / 대비 | Grayscale / Contrast |
+| 연습 | 러프 / 선화 / 붉은 펜 / 지우개 / 되돌리기 / 전체 지우기 | 아이콘 버튼 (title·aria-label: Rough / Line / Red Pen / Eraser / Undo / Clear All) |
+| 겹쳐 보기 | 이동 / 붉은 펜 / 붉은 펜 지우기 | Move / 아이콘 버튼 (title·aria-label: Red Pen / Clear Red) |
+| 겹쳐 보기 | 사진 흐리게 / 크기 / 회전 / 원위치 / 다음·끝내기 / 중단 | Fade Photo / Size / Rotate / Reset / Next·Finish / Quit |
+
+- [My Photos]에 끌어다 놓기는 그대로. 마우스를 올리면 "사진을 눌러 고르거나 여기로 끌어다 놓기"가 보임(title)
+- 자료 고르기 배치
+  - 두 구역으로 나눔. 왼쪽 "ONLINE SEARCH": 첫 줄 붙은 두 버튼 [Openverse|Unsplash](고른 쪽 표시) + 검색창, 둘째 줄 Access Key 입력칸 + [Save] + [Remove]. 가운데 세로 구분선. 오른쪽 "LOCAL FILES": [My Photos]·[My Folder]를 위아래로, 점선 테두리, 앞에 사진·폴더 아이콘
+  - [Search]는 글자 대신 돋보기 아이콘. 검색창 오른쪽 끝 안쪽에 테두리 없이 넣어 검색창과 한 덩어리로 보임 (title·aria-label "Search", Enter 검색은 그대로)
+  - 검색창 안내 글자 "검색어 입력 (예: dancer, pose)"
+  - 키 줄은 [Unsplash]를 골랐을 때만 보임. 키가 없으면 [Unsplash]가 막혀 고를 수 없으니 그때도 보임 (키를 넣을 곳이 있어야 해서)
+  - 검색 전에는 두 구역 묶음이 화면 가운데, 검색 결과가 나오면 위쪽에 두고 그 아래에 결과. CSS `:has()`로 처리 (JS는 그대로)
+- 연습 화면 배치: 한 줄 도구 막대(17개)를 나눔
+  - 위 막대: 왼쪽 진행 표시·[30s][1m][2m][5m], 가운데 큰 시계(32px 굵게), 오른쪽 [Start][Skip][Quit]. 양쪽 끝을 두 틀의 바깥 끝에 맞춤
+  - 자료 틀 바로 위: [Grayscale], Contrast, [Grid](오른쪽 끝) / 그리기 판 바로 위: 그리기 아이콘 버튼. 두 막대 높이를 32px로 같게 해서 두 틀의 위쪽이 맞음
+  - nd 안내 문장은 저작자 줄 옆으로
+- 1080p 화면(북마크 막대 있음, 브라우저 안쪽 높이 913px)에서 틀 아래와 저작자 줄까지 스크롤 없이 보이게 여백을 줄임: 위 막대 위아래 10→4px, 작은 막대 40→32px(버튼 위아래 3px), 틀과 막대·저작자 줄 사이 8→4px, 화면 위 12→6px·아래 12→0px, 안내 문장 아래 16→0px. 시계는 줄 높이 1로 키워 막대 높이(44px)는 그대로. 판 크기 600×800은 그대로
+- 겹쳐 보기 배치: 위 막대(진행, [Grid], [Next]/[Finish], [Quit]) + 틀 오른쪽 세로 패널. 패널은 [Move]·Red Pen·Clear Red 한 줄 → Fade Photo, Size, Rotate 한 줄에 하나씩 → [Reset]. 패널 위쪽을 틀 위쪽과 맞추고 틀+패널을 화면 가운데에 둠 (처음엔 틀 위 두 줄 막대였는데 세로로 길어져 1080p에서 틀 아래가 잘려서 옮김)
+- 겹쳐 보기의 Red Pen·Clear Red도 아이콘 버튼: 빨간 연필(pencil)·빨간 휴지통(trash), title·aria-label에 영어 이름. Move는 맞는 아이콘이 없어서 글자 그대로
+- 그리기 도구 아이콘: 펜 3개는 같은 연필 아이콘에 실제 선 색(Rough 연회색 #aaa, Line 검정, Red Pen 빨강). 고른 도구는 아이콘 색이 보이게 밝은 바탕 + 검은 테두리로 표시 (전에는 검은 바탕이라 검정 연필이 안 보임)
+
+### 레퍼런스
+- Tabler Icons 3.56.0 (MIT, Copyright (c) 2020-2026 Paweł Kuna, https://github.com/tabler/tabler-icons): 그리기 판 위, 겹쳐 보기 패널, 자료 고르기 [My Photos]·[My Folder]·검색 버튼. outline 아이콘 pencil, eraser, arrow-back-up, trash, photo, folder, search의 SVG 경로를 `index.html` 맨 위 `<symbol>`에 그대로 넣고 `<use>`로 씀. CDN 안 씀
+
+### 정한 값 (12/9)
+- 연습은 배치 B안(위 막대 + 각 틀 위 막대), 겹쳐 보기는 위 막대 + 틀 오른쪽 세로 패널
+- 자료 고르기·연습 위 막대는 사용자 스케치대로. 연습 화면 [Grid]는 자료 틀 위로 옮김 (겹쳐 보기 [Grid]는 위 막대 그대로)
+- 단어: Clear All(Eraser와 구분), Quit(타이머 정지로 오해하지 않게), Fade Photo(무엇이 흐려지는지 분명하게), 키 Remove(Clear All과 구분), 시간 30s/1m/2m/5m
+
 ## v1.3 — 2026-12-09
 
 자료 검색 다듬기: Unsplash API 추가

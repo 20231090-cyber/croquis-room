@@ -7,124 +7,196 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- [레퍼런스] Tabler Icons 3.56.0 (MIT, Copyright (c) 2020-2026 Paweł Kuna, https://github.com/tabler/tabler-icons)
+       outline 아이콘 pencil, eraser, arrow-back-up, trash, photo, folder, search 의 SVG 경로를 그대로 옮김. <use>로 불러 씀 -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+    </symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3" />
+      <path d="M18 13.3l-6.3 -6.3" />
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 14l-4 -4l4 -4" />
+      <path d="M5 10h11a4 4 0 1 1 0 8h-1" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7l16 0" />
+      <path d="M10 11l0 6" />
+      <path d="M14 11l0 6" />
+      <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+      <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+    </symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 8h.01" />
+      <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12" />
+      <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" />
+      <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" />
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+      <path d="M21 21l-6 -6" />
+    </symbol>
+  </svg>
+
   <!-- 화면 1. 자료 고르기 -->
   <section id="pick-screen" class="pick">
+    <!-- 두 구역 묶음: 검색 전에는 화면 가운데, 결과가 나오면 위쪽 -->
     <div class="pick-top">
-      <form id="search-form">
-        <input id="query" type="search" placeholder="검색어 (예: dancer, pose)" autocomplete="off">
-        <button type="submit">검색</button>
-        <!-- 검색 출처 (Unsplash는 키가 있을 때만) -->
-        <div class="group" id="sources">
-          <button type="button" data-source="openverse">Openverse</button>
-          <button type="button" data-source="unsplash">Unsplash</button>
+      <!-- 왼쪽: 온라인 검색 -->
+      <div class="pick-online">
+        <h2 class="pick-title">ONLINE SEARCH</h2>
+
+        <!-- 첫 줄: 출처(붙은 두 버튼) + 검색창 + Search -->
+        <div class="search-row">
+          <!-- 검색 출처 (Unsplash는 키가 있을 때만) -->
+          <div class="group" id="sources">
+            <button type="button" data-source="openverse">Openverse</button>
+            <button type="button" data-source="unsplash">Unsplash</button>
+          </div>
+
+          <form id="search-form">
+            <input id="query" type="search" placeholder="검색어 입력 (예: dancer, pose)" autocomplete="off">
+            <!-- 검색창 오른쪽 끝 안쪽 돋보기 (Enter로도 검색) -->
+            <button type="submit" class="search-btn" title="Search" aria-label="Search">
+              <svg class="icon"><use href="#i-search" /></svg>
+            </button>
+          </form>
         </div>
-      </form>
 
-      <!-- 내 사진: 눌러서 고르거나 끌어다 놓는다 (파일은 브라우저 밖으로 보내지 않음) -->
-      <label id="drop" class="drop">
-        내 사진 올리기 · 끌어다 놓기
-        <input id="file" type="file" accept="image/*" multiple hidden>
-      </label>
+        <!-- 둘째 줄: Unsplash 키. 이 브라우저(localStorage)에만 저장, 코드·저장소에는 없음.
+             Unsplash를 골랐을 때(또는 키가 없어 Unsplash가 막혔을 때)만 보임 -->
+        <div class="key-row">
+          <label>Access Key
+            <input id="unsplash-key" type="password" autocomplete="off">
+          </label>
+          <button id="key-save" type="button">Save</button>
+          <button id="key-clear" type="button">Remove</button>
+          <span id="key-status" class="key-status"></span>
+        </div>
+      </div>
 
-      <!-- 폴더 넣기: 하위 폴더까지, 이미지만 (브라우저 밖으로 보내지 않음) -->
-      <label class="drop">
-        폴더 넣기
-        <input id="folder" type="file" webkitdirectory hidden>
-      </label>
-    </div>
+      <!-- 오른쪽: 내 파일 (세로 구분선은 CSS) -->
+      <div class="pick-local">
+        <h2 class="pick-title">LOCAL FILES</h2>
 
-    <!-- Unsplash 키: 이 브라우저(localStorage)에만 저장, 코드·저장소에는 없음 -->
-    <div class="key-row">
-      <label>Unsplash Access Key
-        <input id="unsplash-key" type="password" autocomplete="off">
-      </label>
-      <button id="key-save" type="button">저장</button>
-      <button id="key-clear" type="button">지우기</button>
-      <span id="key-status" class="key-status"></span>
+        <!-- 내 사진: 눌러서 고르거나 끌어다 놓는다 (파일은 브라우저 밖으로 보내지 않음) -->
+        <label id="drop" class="drop" title="사진을 눌러 고르거나 여기로 끌어다 놓기">
+          <svg class="icon"><use href="#i-photo" /></svg>
+          My Photos
+          <input id="file" type="file" accept="image/*" multiple hidden>
+        </label>
+
+        <!-- 폴더 넣기: 하위 폴더까지, 이미지만 (브라우저 밖으로 보내지 않음) -->
+        <label class="drop">
+          <svg class="icon"><use href="#i-folder" /></svg>
+          My Folder
+          <input id="folder" type="file" webkitdirectory hidden>
+        </label>
+      </div>
     </div>
 
     <p id="pick-msg" class="msg"></p>
 
     <!-- 검색 결과 썸네일 (누르면 고르기 / 한 번 더 누르면 빼기) -->
     <div id="results" class="grid"></div>
-    <button id="more" hidden>더 보기</button>
+    <button id="more" hidden>Load More</button>
 
     <!-- 고른 자료 목록: 고른 순서 = 연습 순서 -->
     <div class="picked-bar">
       <p id="limit-msg" class="toast" hidden></p>
-      <span id="picked-count">검색 0/20 · 내 사진 0</span>
+      <span id="picked-count">Search 0/20 · Mine 0</span>
       <div id="picked" class="strip"></div>
-      <button id="expand">펼치기</button>
-      <button id="go" class="primary" disabled>다음</button>
+      <button id="expand">Expand</button>
+      <button id="go" class="primary" disabled>Next</button>
     </div>
   </section>
 
   <!-- 화면 3. 연습 (고른 자료를 한 장씩) -->
   <section id="practice-screen" hidden>
-    <!-- 위쪽 도구 막대 -->
-    <header class="toolbar">
-      <!-- 자료 다듬기: 흑백·대비 (자료 이미지에만 적용, 맨 왼쪽) -->
-      <div class="group adjust">
-        <button id="gray">흑백</button>
-        <label>대비
-          <input id="contrast" type="range" min="100" max="200" step="10" value="100">
-          <span id="contrast-value">100%</span>
-        </label>
-        <span id="adjust-msg" class="adjust-msg" hidden>변경 금지 자료라 흑백·대비를 쓸 수 없어요</span>
-      </div>
-
-      <!-- 격자 켜기/끄기 (겹쳐 보기 버튼과 같은 상태) -->
-      <div class="group">
-        <button class="grid-toggle">그리드</button>
-      </div>
-
-      <!-- 그리기 도구: data-tool 값으로 어떤 도구인지 구분한다 -->
-      <div class="group" id="tools">
-        <button data-tool="rough" class="active">러프</button>
-        <button data-tool="line">선화</button>
-        <button data-tool="red">붉은 펜</button>
-        <button data-tool="eraser">지우개</button>
-      </div>
-
-      <div class="group">
-        <button id="undo">되돌리기</button>
-        <button id="clear">전체 지우기</button>
-      </div>
-
-      <!-- 타이머: data-sec 값이 연습 시간(초) -->
-      <div class="group" id="times">
-        <button data-sec="30" class="active">30초</button>
-        <button data-sec="60">1분</button>
-        <button data-sec="120">2분</button>
-        <button data-sec="300">5분</button>
-      </div>
-
+    <!-- 위 막대: 진행·시간·시작 등 연습 전체 -->
+    <header class="toolbar practice-bar">
+      <!-- 왼쪽: 진행 + 연습 시간 (data-sec 값이 초) -->
       <div class="group">
         <span id="progress" class="progress">1/1</span>
-        <span id="clock">0:30</span>
-        <button id="start" class="primary">시작</button>
-        <!-- 시작 전에만 보임 -->
-        <button id="skip">건너뛰기</button>
+        <div class="group" id="times">
+          <button data-sec="30" class="active">30s</button>
+          <button data-sec="60">1m</button>
+          <button data-sec="120">2m</button>
+          <button data-sec="300">5m</button>
+        </div>
       </div>
 
-      <div class="group">
-        <button id="stop">중단</button>
+      <!-- 가운데: 큰 시계 -->
+      <span id="clock">0:30</span>
+
+      <!-- 오른쪽: 시작·건너뛰기(시작 전에만 보임)·나가기 -->
+      <div class="group bar-right">
+        <button id="start" class="primary">Start</button>
+        <button id="skip">Skip</button>
+        <button id="stop">Quit</button>
       </div>
     </header>
 
     <main>
       <!-- 왼쪽: 자료 틀 600×800 (비율을 유지해 틀 안에 맞춘다) -->
       <div class="col">
+        <!-- 자료 틀 위: 흑백·대비 (자료 이미지에만) -->
+        <div class="col-bar">
+          <button id="gray">Grayscale</button>
+          <label>Contrast
+            <input id="contrast" type="range" min="100" max="200" step="10" value="100">
+            <span id="contrast-value">100%</span>
+          </label>
+          <!-- 격자 켜기/끄기 (겹쳐 보기 버튼과 같은 상태) -->
+          <button class="grid-toggle">Grid</button>
+        </div>
         <div class="frame">
           <img id="ref" alt="자료">
         </div>
-        <p id="ref-credit" class="credit"></p>
+        <!-- 저작자 줄 옆에 nd 안내 -->
+        <div class="credit-row">
+          <p id="ref-credit" class="credit"></p>
+          <p id="adjust-msg" class="adjust-msg" hidden>변경 금지 자료라 흑백·대비를 쓸 수 없어요</p>
+        </div>
       </div>
 
       <!-- 오른쪽: 캔버스 2장을 겹쳐 둔다.
            main: 선화·붉은 펜·지우개가 그리는 판
            rough: 러프 펜 한 획을 잠깐 그리는 판 (획이 끝나면 main으로 옮기고 비운다) -->
       <div class="col">
+        <!-- 그리기 판 위: 아이콘 버튼 (Tabler Icons) -->
+        <div class="col-bar">
+          <!-- 그리기 도구: data-tool 값으로 구분. 펜 아이콘 색 = 실제 선 색 -->
+          <div class="group" id="tools">
+            <button data-tool="rough" class="icon-btn active" title="Rough" aria-label="Rough">
+              <svg class="icon pen-rough"><use href="#i-pencil" /></svg>
+            </button>
+            <button data-tool="line" class="icon-btn" title="Line" aria-label="Line">
+              <svg class="icon pen-line"><use href="#i-pencil" /></svg>
+            </button>
+            <button data-tool="red" class="icon-btn" title="Red Pen" aria-label="Red Pen">
+              <svg class="icon pen-red"><use href="#i-pencil" /></svg>
+            </button>
+            <button data-tool="eraser" class="icon-btn" title="Eraser" aria-label="Eraser">
+              <svg class="icon"><use href="#i-eraser" /></svg>
+            </button>
+          </div>
+
+          <div class="group">
+            <button id="undo" class="icon-btn" title="Undo" aria-label="Undo">
+              <svg class="icon"><use href="#i-undo" /></svg>
+            </button>
+            <button id="clear" class="icon-btn" title="Clear All" aria-label="Clear All">
+              <svg class="icon"><use href="#i-trash" /></svg>
+            </button>
+          </div>
+        </div>
         <div class="board">
           <canvas id="main" width="600" height="800"></canvas>
           <canvas id="rough" width="600" height="800"></canvas>
@@ -136,6 +208,7 @@
 
   <!-- 화면 4. 겹쳐 보기 (원본 위에 내 선 반투명) -->
   <section id="overlay-screen" hidden>
+    <!-- 위 막대: 진행·격자·다음·나가기 -->
     <header class="toolbar">
       <div class="group">
         <span id="ov-progress" class="progress">1/1</span>
@@ -143,36 +216,12 @@
 
       <!-- 격자 켜기/끄기 (연습 화면 버튼과 같은 상태) -->
       <div class="group">
-        <button class="grid-toggle">그리드</button>
-      </div>
-
-      <!-- 마우스 역할: 내 그림 이동 / 붉은 펜 -->
-      <div class="group">
-        <button id="mode-move" class="active">이동</button>
-        <button id="mode-red">붉은 펜</button>
-        <button id="red-clear">붉은 펜 지우기</button>
-      </div>
-
-      <!-- 사진 흐리게, 내 그림 크기·회전 -->
-      <div class="group sliders">
-        <label>사진 흐리게
-          <input id="ov-fade" type="range" min="0" max="90" step="10" value="50">
-          <span id="ov-fade-value" class="value">50%</span>
-        </label>
-        <label>크기
-          <input id="ov-scale" type="range" min="50" max="150" step="5" value="100">
-          <span id="ov-scale-value" class="value">100%</span>
-        </label>
-        <label>회전
-          <input id="ov-rotate" type="range" min="-45" max="45" step="1" value="0">
-          <span id="ov-rotate-value" class="value">0°</span>
-        </label>
-        <button id="ov-reset">원위치</button>
+        <button class="grid-toggle">Grid</button>
       </div>
 
       <div class="group">
-        <button id="next" class="primary">다음</button>
-        <button id="ov-stop">중단</button>
+        <button id="next" class="primary">Next</button>
+        <button id="ov-stop">Quit</button>
       </div>
     </header>
 
@@ -187,6 +236,36 @@
         </div>
         <p id="ov-credit" class="credit"></p>
       </div>
+
+      <!-- 틀 오른쪽 세로 패널: 마우스 역할 → 슬라이더 → Reset -->
+      <aside class="side-panel">
+        <div class="group">
+          <button id="mode-move" class="active">Move</button>
+          <button id="mode-red" class="icon-btn" title="Red Pen" aria-label="Red Pen">
+            <svg class="icon pen-red"><use href="#i-pencil" /></svg>
+          </button>
+          <button id="red-clear" class="icon-btn" title="Clear Red" aria-label="Clear Red">
+            <svg class="icon pen-red"><use href="#i-trash" /></svg>
+          </button>
+        </div>
+
+        <label><span class="name">Fade Photo</span>
+          <input id="ov-fade" type="range" min="0" max="90" step="10" value="50">
+          <span id="ov-fade-value" class="value">50%</span>
+        </label>
+        <label><span class="name">Size</span>
+          <input id="ov-scale" type="range" min="50" max="150" step="5" value="100">
+          <span id="ov-scale-value" class="value">100%</span>
+        </label>
+        <label><span class="name">Rotate</span>
+          <input id="ov-rotate" type="range" min="-45" max="45" step="1" value="0">
+          <span id="ov-rotate-value" class="value">0°</span>
+        </label>
+
+        <div>
+          <button id="ov-reset">Reset</button>
+        </div>
+      </aside>
     </main>
   </section>
 

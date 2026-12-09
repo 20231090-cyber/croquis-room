@@ -4,7 +4,7 @@
 
 - 유닉스시스템프로그래밍 기말 프로젝트 (2026-2)
 - 배포 주소: https://20231090-cyber.github.io/croquis-room/
-- 버전: v1.3
+- 버전: v1.4
 
 ## 소개
 
@@ -30,35 +30,35 @@
 ## 기능
 
 - 자료 고르기
-  - Openverse 사진 검색 (세로 사진만, 20장씩, "더 보기"로 최대 240장)
-  - Unsplash 사진 검색 (세로 사진만, 20장씩, "더 보기"). 내 Unsplash Access Key를 넣었을 때만 쓸 수 있고, 검색 버튼 옆 [Openverse]/[Unsplash]로 출처를 고름 (키가 있으면 Unsplash가 기본)
+  - 두 구역: 왼쪽 ONLINE SEARCH(첫 줄 붙은 두 버튼 [Openverse|Unsplash] + 검색창(오른쪽 끝 안쪽 돋보기 아이콘 버튼, 마우스를 올리면 "Search". Enter로도 검색), 둘째 줄 Access Key 입력칸·[Save]·[Remove]는 [Unsplash]를 골랐을 때나 키가 없을 때만 보임) / 가운데 세로 구분선 / 오른쪽 LOCAL FILES([My Photos]·[My Folder]를 위아래로, 사진·폴더 아이콘). 검색 전에는 화면 가운데, 결과가 나오면 위쪽에 두고 그 아래에 결과
+  - Openverse 사진 검색 (세로 사진만, 20장씩, [Load More]로 최대 240장)
+  - Unsplash 사진 검색 (세로 사진만, 20장씩, [Load More]). 내 Unsplash Access Key를 넣었을 때만 쓸 수 있고, [Openverse]/[Unsplash]로 출처를 고름 (키가 있으면 Unsplash가 기본)
   - 썸네일 아래 제목·저작자·라이선스 표시, 변경 금지(nd) 라이선스는 "변경 금지" 표시. Unsplash 사진은 "Photo by 이름 on Unsplash · Unsplash License"
-  - 내 사진 올리기 (파일 선택, 끌어다 놓기). 파일은 브라우저 밖으로 보내지 않습니다
-  - 폴더 넣기: 폴더(하위 폴더 포함) 안의 이미지 파일만 골라서 넣음. 순서는 브라우저가 읽은 순서 그대로
+  - [My Photos]: 내 사진 올리기 (눌러서 파일 선택, 또는 버튼 위로 끌어다 놓기). 파일은 브라우저 밖으로 보내지 않습니다
+  - [My Folder]: 폴더(하위 폴더 포함) 안의 이미지 파일만 골라서 넣음. 순서는 브라우저가 읽은 순서 그대로
   - 검색 자료는 최대 20장, 내 사진은 장수 제한 없음. 고른 순서대로 연습
-  - 아래 막대에 "검색 3/20 · 내 사진 57"처럼 표시. [펼치기]로 고른 목록을 여러 줄로 펼쳐서 볼 수 있음
+  - 아래 막대에 "Search 3/20 · Mine 57"처럼 표시. [Expand]로 고른 목록을 여러 줄로 펼쳐서 볼 수 있음
 - 연습
   - 왼쪽 자료 틀, 오른쪽 그리기 판 (둘 다 600×800)
-  - 펜 3종: 러프(연한 검정), 선화(검정), 붉은 펜(빨강). 굵기 2px
-  - 지우개, 되돌리기, 전체 지우기
-  - 연습 시간 30초 / 1분 / 2분 / 5분. 시작 전과 시간이 끝난 뒤에는 그릴 수 없음
-  - 흑백 켜기/끄기, 대비 100~200% (변경 금지 자료에는 쓸 수 없음)
-  - 진행 표시 (예: 3/20), 중단
-  - 건너뛰기: [시작]을 누르기 전에만 보임. 그리기 싫은 자료는 겹쳐 보기 없이 다음 장으로 넘김
-  - 그리드: 3×4칸 격자(한 칸 200px)를 자료 틀과 그리기 판에 같이 표시. 비율을 맞춰 보기 쉽게 함 (기본 꺼짐)
+  - 위 막대: 왼쪽 진행 표시(예: 3/20)와 연습 시간 [30s] [1m] [2m] [5m], 가운데 큰 시계, 오른쪽 [Start] [Skip] [Quit]
+  - 자료 틀 위: [Grayscale] 켜기/끄기, Contrast 100~200% (변경 금지 자료에는 쓸 수 없고, 저작자 줄 옆에 안내가 나옴), [Grid]
+  - 그리기 판 위 아이콘 버튼 (마우스를 올리면 이름이 보임)
+    - 펜 3종 Rough·Line·Red Pen: 같은 연필 아이콘에 실제 선 색(연회색, 검정, 빨강). 굵기 2px
+    - Eraser, Undo, Clear All
+  - 시작 전과 시간이 끝난 뒤에는 그릴 수 없음
+  - [Skip]: [Start]를 누르기 전에만 보임. 그리기 싫은 자료는 겹쳐 보기 없이 다음 장으로 넘김
+  - [Grid]: 3×4칸 격자(한 칸 200px)를 자료 틀과 그리기 판에 같이 표시. 비율을 맞춰 보기 쉽게 함 (기본 꺼짐)
 - 겹쳐 보기
-  - 원본 위에 내 그림을 겹쳐 표시. "사진 흐리게" 슬라이더로 사진만 흐리게
-  - 내 그림 드래그 이동, 크기(50~150%), 회전(−45°~45°), 원위치
-  - 붉은 펜으로 표시, 붉은 펜 지우기
-  - 그리드 (연습 화면과 켜짐/꺼짐이 같음)
-  - 다음 장으로 넘어가기, 마지막 장에서 끝내기, 중단
+  - 위 막대: 진행 표시, [Grid] (연습 화면과 켜짐/꺼짐이 같음), [Next] (마지막 장은 [Finish]), [Quit]
+  - 틀 오른쪽 세로 패널: [Move]·Red Pen(빨간 연필 아이콘)으로 마우스 역할 전환, Clear Red(빨간 휴지통 아이콘) → Fade Photo·Size(50~150%)·Rotate(−45°~45°) 슬라이더 → [Reset]
+  - 원본 위에 내 그림을 겹쳐 표시. Fade Photo로 사진만 흐리게, 내 그림은 드래그로 옮김
 
 ## 사용법
 
-1. 자료 고르기: 검색어(영어가 결과가 많습니다. 예: dancer, ballet)를 넣고 검색한 뒤 썸네일을 눌러 고릅니다. Unsplash 키를 저장했다면 검색 버튼 옆에서 [Openverse]나 [Unsplash]를 고를 수 있습니다. 내 사진을 올리거나 [폴더 넣기]로 폴더째 넣어도 됩니다. 폴더를 고르면 브라우저가 "업로드하시겠습니까?"라고 묻는데, 사진은 서버로 보내지 않고 브라우저 안에서만 씁니다. 아래 막대에서 고른 자료를 확인하고 "다음"을 누릅니다.
-2. 연습: 필요하면 흑백·대비를 조절하고, 시간을 고른 뒤 "시작"을 누릅니다. 시간 안에 그립니다.
-3. 겹쳐 보기: 시간이 끝나면 자동으로 넘어갑니다. 내 그림을 옮기거나 돌려서 원본과 비교하고, 붉은 펜으로 표시합니다.
-4. "다음"을 누르면 다음 자료로 2~3을 반복합니다. 연습 화면에서 [시작] 전에 [건너뛰기]를 누르면 그 자료는 그리지 않고 다음 장으로 넘어갑니다. 마지막 장에서 "끝내기"를 누르거나 중간에 "중단"을 누르면 자료 고르기 화면으로 돌아갑니다. 고른 목록은 그대로 남아 있습니다.
+1. 자료 고르기: 검색어(영어가 결과가 많습니다. 예: dancer, ballet)를 넣고 검색한 뒤 썸네일을 눌러 고릅니다. Unsplash 키를 저장했다면 검색창 왼쪽에서 [Openverse]나 [Unsplash]를 고를 수 있습니다. 오른쪽 LOCAL FILES의 [My Photos]로 내 사진을 올리거나(버튼 위로 끌어다 놓아도 됩니다) [My Folder]로 폴더째 넣어도 됩니다. 폴더를 고르면 브라우저가 "업로드하시겠습니까?"라고 묻는데, 사진은 서버로 보내지 않고 브라우저 안에서만 씁니다. 아래 막대에서 고른 자료를 확인하고 [Next]를 누릅니다.
+2. 연습: 필요하면 자료 틀 위 [Grayscale]·Contrast로 자료를 조절하고, 시간을 고른 뒤 [Start]를 누릅니다. 시간 안에 그립니다.
+3. 겹쳐 보기: 시간이 끝나면 자동으로 넘어갑니다. 내 그림을 옮기거나 돌려서 원본과 비교하고, [Red Pen]으로 표시합니다.
+4. [Next]를 누르면 다음 자료로 2~3을 반복합니다. 연습 화면에서 [Start] 전에 [Skip]을 누르면 그 자료는 그리지 않고 다음 장으로 넘어갑니다. 마지막 장에서 [Finish]를 누르거나 중간에 [Quit]을 누르면 자료 고르기 화면으로 돌아갑니다. 고른 목록은 그대로 남아 있습니다.
 
 ## 실행 방법
 
@@ -76,8 +76,8 @@
 키가 없어도 Openverse로 검색할 수 있습니다. Unsplash 사진도 쓰려면 각자 키를 받아서 넣어야 합니다.
 
 1. https://unsplash.com/developers 에서 가입하고 앱을 만들어 Access Key를 받습니다. (Secret Key는 쓰지 않습니다)
-2. 자료 고르기 화면의 "Unsplash Access Key" 칸에 붙여 넣고 [저장]을 누릅니다. "키 저장됨"이 보이면 됩니다.
-3. 키는 이 브라우저의 localStorage에만 저장됩니다. [지우기]를 누르면 지워집니다.
+2. 자료 고르기 화면의 "Unsplash Access Key" 칸에 붙여 넣고 [Save]를 누릅니다. "Key saved"가 보이면 됩니다.
+3. 키는 이 브라우저의 localStorage에만 저장됩니다. [Remove]를 누르면 지워집니다.
 
 키를 코드나 저장소에 넣지 않은 이유: 이 저장소와 배포 페이지는 누구나 소스를 볼 수 있어서, 키를 넣으면 다른 사람이 내 요청 한도를 쓰거나 키가 차단될 수 있습니다. 그래서 쓰는 사람이 자기 키를 자기 브라우저에만 넣게 했습니다.
 
@@ -110,9 +110,11 @@
 | [Atrament](https://github.com/jakubfiala/atrament) 5.1.0 | 그리기 판과 겹쳐 보기의 붉은 펜 (선 그리기, 지우개, 그리기 막기) | MIT (Copyright 2024 Jakub Fiala) |
 | [Openverse](https://github.com/WordPress/openverse) API | 자료 사진 검색 `GET https://api.openverse.org/v1/images/` | 코드 MIT (Copyright 2021 Openverse), 이미지는 사진마다 다름 |
 | [Unsplash API](https://unsplash.com/documentation) | 자료 사진 검색 `GET https://api.unsplash.com/search/photos` (키는 각자) | [API 이용약관](https://unsplash.com/api-terms) 준수, 사진은 [Unsplash License](https://unsplash.com/license) |
+| [Tabler Icons](https://github.com/tabler/tabler-icons) 3.56.0 | 그리기 판 위·겹쳐 보기 패널 아이콘 버튼 (pencil, eraser, arrow-back-up, trash 4개), 자료 고르기 [My Photos]·[My Folder]·검색 아이콘 (photo, folder, search) | MIT (Copyright (c) 2020-2026 Paweł Kuna) |
 | [SpeedSketch](https://github.com/AvaLovelace1/speed-sketch) | 그리드. `src/lib/components/Gridlines.svelte`의 SVG 격자 방식을 바닐라 JS로 옮김 | MIT (Copyright (c) 2025 Ava Pun) |
 
 - Atrament는 `lib/atrament/`에 원본 `dist/esm/index.js`를 고치지 않고 복사했고, 라이선스 파일을 함께 두었습니다. 코드에서 Atrament를 쓴 부분은 주석에 `[레퍼런스]`로 표시했습니다.
+- Tabler Icons는 CDN을 쓰지 않고, 필요한 아이콘 7개의 SVG 경로만 `index.html`에 그대로 넣었습니다. 넣은 곳에 `[레퍼런스]` 주석과 저작권을 적었습니다.
 - SpeedSketch는 Svelte로 만든 프로그램이라 파일을 복사하지 않고, 격자를 그리는 방식(칸 수로 잡은 SVG 좌표, 선 굵기 유지)만 `js/grid.js`에 옮겼습니다. 그 부분은 주석에 `[레퍼런스]`와 저작권을 적었습니다.
 - Openverse로 찾은 사진은 CC 라이선스나 퍼블릭 도메인이고 사진마다 조건이 다릅니다. 그래서 썸네일과 연습 화면에 제목·저작자·라이선스(링크)를 표시했습니다.
 - Unsplash는 [API 가이드라인](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)을 따랐습니다.

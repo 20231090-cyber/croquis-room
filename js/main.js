@@ -63,7 +63,7 @@ function showOverlay() {
   openOverlay(refImage.src, refImage.style.filter, getDrawing());
   overlayCredit.replaceChildren(makeCredit(item));
   overlayProgress.textContent = progressText();
-  nextButton.textContent = hasNext() ? '다음' : '끝내기';
+  nextButton.textContent = hasNext() ? 'Next' : 'Finish';
   showScreen(overlayScreen);
 }
 

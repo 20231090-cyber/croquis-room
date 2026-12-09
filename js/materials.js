@@ -187,7 +187,7 @@ function renderPicked() {
   });
 
   const searched = searchCount();
-  pickedCount.textContent = `검색 ${searched}/${MAX_PICK} · 내 사진 ${picked.length - searched}`;
+  pickedCount.textContent = `Search ${searched}/${MAX_PICK} · Mine ${picked.length - searched}`;
   goButton.disabled = picked.length === 0;
   cards.forEach((card, id) => card.classList.toggle('picked', isPicked(id)));
 }
@@ -290,7 +290,7 @@ sourceButtons.forEach((button) => {
 function updateKeyState() {
   const hasKey = getKey() !== '';
   unsplashButton.disabled = !hasKey;
-  keyStatus.textContent = hasKey ? '키 저장됨' : '';
+  keyStatus.textContent = hasKey ? 'Key saved' : '';
   setSource(hasKey ? 'unsplash' : 'openverse');
 }
 
@@ -336,7 +336,7 @@ folderInput.addEventListener('change', () => {
 // 고른 목록 막대 펼치기/접기
 expandButton.addEventListener('click', () => {
   const open = pickedBar.classList.toggle('open');
-  expandButton.textContent = open ? '접기' : '펼치기';
+  expandButton.textContent = open ? 'Collapse' : 'Expand';
 });
 
 dropZone.addEventListener('dragover', (event) => {
