@@ -24,6 +24,7 @@ const sourceButtons = document.querySelectorAll('#sources button');
 const unsplashButton = document.querySelector('#sources [data-source="unsplash"]');
 const keyInput = document.getElementById('unsplash-key');
 const keyStatus = document.getElementById('key-status');
+const suggestLine = document.getElementById('suggest');
 
 const picked = [];         // 고른 자료 (연습 순서)
 const cards = new Map();   // id → 썸네일 카드
@@ -243,7 +244,8 @@ function errorText(status) {
 }
 
 // 다음 쪽 불러오기 (지금 결과의 출처로)
-async function loadNextPage() {
+// quiet: 처음 열 때 자동 검색. 실패·결과 없음이어도 문구 없이 빈 화면
+async function loadNextPage(quiet = false) {
   moreButton.hidden = true;
   message.textContent = '불러오는 중…';
   try {
@@ -253,28 +255,53 @@ async function loadNextPage() {
     pageCount = data.pageCount;
     data.results.forEach((r) => addCard(isUnsplash ? fromUnsplash(r) : fromOpenverse(r)));
     renderPicked();      // 고름 표시
-    message.textContent = cards.size === 0 ? '결과가 없어요' : '';
+    message.textContent = cards.size === 0 && !quiet ? '결과가 없어요' : '';
   } catch (error) {
-    message.textContent = errorText(error.message);
+    message.textContent = quiet ? '' : errorText(error.message);
   }
+  if (quiet && cards.size === 0) suggestLine.hidden = true;
   moreButton.hidden = page === 0 || page >= pageCount;
 }
 
 // 새 검색 (고른 자료는 유지)
-form.addEventListener('submit', (event) => {
-  event.preventDefault();               // 새로고침 막기
-  const text = queryInput.value.trim();
-  if (!text) return;
+function startSearch(text, quiet = false) {
   query = text;
   searchSource = source;
   page = 0;
   pageCount = 0;
   cards.clear();
   resultsBox.replaceChildren();
-  loadNextPage();
+  suggestLine.hidden = !quiet;        // "추천: 검색어"는 자동 검색 때만
+  suggestLine.textContent = `추천: ${text}`;
+  loadNextPage(quiet);
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();               // 새로고침 막기
+  const text = queryInput.value.trim();
+  if (text) startSearch(text);
 });
 
-moreButton.addEventListener('click', loadNextPage);
+moreButton.addEventListener('click', () => loadNextPage());
+
+// 랜덤 검색어 (사람 전신 동작. Openverse 사진+세로 조건으로 결과 수·첫 20장을 확인해 고름, v1.8)
+const RANDOM_TERMS = ['dancer', 'ballet', 'contemporary dance', 'figure skating', 'gymnast'];
+// 처음 자동 검색은 ballet 빼고 (Unsplash에서도 그림·신발 사진이 섞임)
+const FIRST_TERMS = RANDOM_TERMS.filter((term) => term !== 'ballet');
+let lastTerm = '';
+
+// 목록(기본 RANDOM_TERMS)에서 바로 앞 검색어는 빼고 하나 고르기
+function randomTerm(list = RANDOM_TERMS) {
+  const choices = list.filter((term) => term !== lastTerm);
+  lastTerm = choices[Math.floor(Math.random() * choices.length)];
+  return lastTerm;
+}
+
+// 🎲: 검색창에 넣고 바로 검색
+document.getElementById('random').addEventListener('click', () => {
+  queryInput.value = randomTerm();
+  startSearch(queryInput.value);
+});
 
 // 검색 출처 고르기
 function setSource(name) {
@@ -309,6 +336,11 @@ document.getElementById('key-clear').addEventListener('click', () => {
 });
 
 updateKeyState();
+
+// 처음 열 때 한 번만: 랜덤 검색어로 자동 검색 (키가 있으면 Unsplash, 없으면 Openverse = 위에서 정한 출처)
+// 이 파일은 페이지를 열 때 한 번만 실행되므로 New Session·Quit으로 돌아와도 다시 검색하지 않음
+queryInput.value = randomTerm(FIRST_TERMS);
+startSearch(queryInput.value, true);
 
 // 내 사진 추가 (읽힌 순서 그대로). 추가한 장수를 돌려줌
 function addFiles(files) {

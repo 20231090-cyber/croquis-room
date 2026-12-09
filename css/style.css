@@ -436,8 +436,17 @@ main {
 
 .col-bar:not(:has([data-tool="eraser"].active)) #eraser-sizes { visibility: hidden; }
 
-/* 자료 틀 위 Grid는 오른쪽 끝에 */
-.col-bar .grid-toggle { margin-left: auto; }
+/* 자료 틀 위: Flip·Rotate 묶음이 오른쪽(.bar-end), 그 뒤 Grid가 맨 끝 */
+
+/* 사진 90°·270° 회전: 이미지 상자를 가로 798×598로 바꿔 틀 안쪽(598×798, 테두리 1px 뺌) 가운데에 두고 돌림
+   → 돌린 모습이 틀 안쪽에 딱 맞고, object-fit: contain이 비율을 지킴 */
+.frame img.sideways {
+  position: absolute;
+  left: -100px;     /* (598 - 798) / 2 */
+  top: 100px;       /* (798 - 598) / 2 */
+  width: 798px;
+  height: 598px;
+}
 
 /* 막대 오른쪽 끝으로 따로 (Clear All, Clear Red) */
 .bar-end { margin-left: auto; }
@@ -728,3 +737,25 @@ body.grid-on .grid-lines { display: block; }
 .result-info span { flex: 1; }
 
 .result-card .credit { font-size: 11px; }
+
+/* ---------- v1.8 ---------- */
+/* 처음 열 때 자동 검색한 검색어 "추천: dancer" */
+.suggest {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #888;
+}
+
+/* 작은 화면 안내: 창 안쪽 높이가 900px보다 작을 때만 연습 화면 맨 위에 한 줄 */
+.small-hint {
+  display: none;
+  margin: 0;
+  padding: 2px 0;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+}
+
+@media (max-height: 899px) {
+  .small-hint { display: block; }
+}

@@ -2,6 +2,7 @@
 // [레퍼런스] Atrament 5.1.0 (MIT, https://github.com/jakubfiala/atrament)
 //   붉은 펜 판에 사용. 이동·크기·회전은 직접 작성 (CSS transform)
 import Atrament, { MODE_DRAW, MODE_DISABLED } from '../lib/atrament/atrament.js';
+import { applyView } from './adjust.js';
 
 const RED_COLOR = '#FF0000';
 const PEN_WEIGHT = 2;
@@ -86,9 +87,10 @@ document.getElementById('red-clear').addEventListener('click', () => redPad.clea
 document.getElementById('ov-reset').addEventListener('click', resetPosition);
 
 // 새 장마다: 그림 넣기, 붉은 펜 비우기, 원위치, 이동 모드 (사진 흐리게 값은 유지)
-export function openOverlay(refSrc, refFilter, drawingSrc) {
+export function openOverlay(refSrc, refFilter, drawingSrc, refView) {
   refImg.src = refSrc;
   refImg.style.filter = refFilter;   // 연습 때 흑백·대비 그대로
+  applyView(refImg, refView);        // 연습 때 반전·회전 그대로
   mine.src = drawingSrc;
   redPad.clear();
   resetPosition();

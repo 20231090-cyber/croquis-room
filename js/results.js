@@ -3,9 +3,7 @@
 import { getRecords, formatRecord, totalSeconds } from './record.js';
 import { formatTime } from './timer.js';
 import { makeCredit } from './materials.js';
-import { saveRecordPng } from './save.js';
-
-const SAVE_GAP = 300;     // Save All: 한 장씩 받는 간격(ms), 브라우저가 막지 않게
+import { saveRecordPng, saveSheet } from './save.js';
 
 const title = document.getElementById('result-title');
 const list = document.getElementById('result-list');
@@ -53,17 +51,7 @@ export function showResults() {
   const records = getRecords();
   title.textContent = `이번 연습 결과 · ${records.length}장 · 총 ${formatTime(totalSeconds())}`;
   list.replaceChildren(...records.map(makeCard));
-  saveAllButton.disabled = false;
 }
 
-// Save All: 그린 장을 순서대로 하나씩 (받는 동안 버튼 막음)
-saveAllButton.addEventListener('click', () => {
-  const records = getRecords();
-  saveAllButton.disabled = true;
-  records.forEach((record, i) => {
-    setTimeout(() => {
-      saveRecordPng(record);
-      if (i === records.length - 1) saveAllButton.disabled = false;
-    }, i * SAVE_GAP);
-  });
-});
+// Save All: 그린 장 모두를 PNG 한 장으로 (내 그림만 격자로)
+saveAllButton.addEventListener('click', () => saveSheet(getRecords()));

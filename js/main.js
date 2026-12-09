@@ -2,7 +2,7 @@
 import { setTool, setEraserSize, setLocked, undo, clearAll, reset, getDrawing, hasDrawn, onStrokeStart } from './drawing.js';
 import { startTimer, stopTimer, pauseTimer, resumeTimer, leftSeconds, formatTime } from './timer.js';
 import { getPicked, showInFrame, makeCredit } from './materials.js';
-import { setAdjust } from './adjust.js';
+import { setAdjust, currentView } from './adjust.js';
 import { startSession, current, hasNext, goNext, progressText, sheetNumber } from './session.js';
 import { openOverlay } from './overlay.js';
 import { clearRecords, startRecord, endRecord, cancelRecord, currentRecord, getRecords, formatRecord } from './record.js';
@@ -44,6 +44,7 @@ let state = 'ready';     // 'ready' 시작 전 / 'running' 그리는 중 / 'paus
 let swapped = localStorage.getItem('swap') === 'on';           // 좌우 바꾸기 (기본 끔)
 let undoOn = localStorage.getItem('undoOn') !== 'off';         // Undo (기본 켬)
 let eraserSize = localStorage.getItem('eraserSize') || 'S';    // 지우개 크기 (기본 S)
+let shuffleOn = localStorage.getItem('shuffle') === 'on';      // 순서 섞기 (기본 끔)
 
 // 화면 하나만 보이기
 function showScreen(screen) {
@@ -104,7 +105,7 @@ function showSheet() {
 function showOverlay() {
   const item = current();
   const record = currentRecord();
-  openOverlay(refImage.src, refImage.style.filter, record.drawing);
+  openOverlay(refImage.src, refImage.style.filter, record.drawing, currentView());
   overlayCredit.replaceChildren(makeCredit(item));
   overlayProgress.textContent = progressText();
   overlayRecord.textContent = formatRecord(record);
@@ -144,7 +145,7 @@ function saveRecord(drawnSec, stopped) {
 function startPractice() {
   if (getPicked().length === 0) return;
   clearRecords();
-  startSession(getPicked());
+  startSession(getPicked(), shuffleOn);
   showSheet();
 }
 
@@ -214,6 +215,15 @@ swapButton.addEventListener('click', () => {
   showSwap();
 });
 showSwap();
+
+// Shuffle: 켜면 연습을 시작할 때 고른 목록의 복사본을 섞음 (고른 목록은 그대로)
+const shuffleButton = document.getElementById('shuffle');
+shuffleButton.classList.toggle('active', shuffleOn);
+shuffleButton.addEventListener('click', () => {
+  shuffleOn = !shuffleOn;
+  localStorage.setItem('shuffle', shuffleOn ? 'on' : 'off');
+  shuffleButton.classList.toggle('active', shuffleOn);
+});
 
 // 그리기 끝: 기록 남기고 잠근 뒤 겹쳐 보기
 function finish(drawnSec) {

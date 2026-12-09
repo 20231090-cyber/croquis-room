@@ -68,3 +68,23 @@ export function recordFileName(record, sheetNo) {
   const d = record.startedAt;
   return `croquis-${dateText(d)}-${two(d.getHours())}${two(d.getMinutes())}-${two(sheetNo)}.png`;
 }
+
+// 한 장 PNG 그림 아래 글 → "3/5 · 1:24 / 2:00" (중단이면 끝에 " (중단)")
+export function formatShort(record) {
+  const stopped = record.stopped ? ' (중단)' : '';
+  return `${record.sheetText} · ${formatTime(record.drawnSec)} / ${formatTime(record.limitSec)}${stopped}`;
+}
+
+// 한 장 PNG 맨 위 → "2026-12-09 18:50 · 5장 · 총 6:40" (첫 장 시작 시각)
+export function formatSession(list) {
+  const d = list[0].startedAt;
+  const time = `${two(d.getHours())}:${two(d.getMinutes())}`;
+  const total = list.reduce((sum, r) => sum + r.drawnSec, 0);
+  return `${dateText(d)} ${time} · ${list.length}장 · 총 ${formatTime(total)}`;
+}
+
+// 한 장 PNG 파일 이름 → "croquis-sheet-2026-12-09-1850.png" (첫 장 시작 시각)
+export function sheetFileName(list) {
+  const d = list[0].startedAt;
+  return `croquis-sheet-${dateText(d)}-${two(d.getHours())}${two(d.getMinutes())}.png`;
+}
