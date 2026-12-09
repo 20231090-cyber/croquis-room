@@ -2,6 +2,25 @@
 
 버전마다 바뀐 점을 적습니다. 최신 버전이 위에 옵니다.
 
+## v1.1 — 2026-12-09
+
+격자(그리드)
+
+### 추가
+- `js/grid.js`: 3×4칸 격자(한 칸 200px)를 SVG로 만들어 세 곳에 넣음
+  - 자료 틀: 사진 위 / 그리기 판: 캔버스 아래(내 선이 격자 위에 그려짐) / 겹쳐 보기: 원본·흰 레이어 위, 내 그림 아래
+  - 선은 1px, `rgba(0,0,0,0.25)`로 얇고 연하게, 안쪽 선만. `pointer-events: none`이라 그리기·드래그·붉은 펜에 영향 없음
+- [그리드] 켜기/끄기 버튼을 연습 화면과 겹쳐 보기 도구 막대 양쪽에. `body`의 `grid-on` 클래스 하나로 상태를 공유하고, 장이 바뀌어도 유지. 기본 꺼짐
+
+### 레퍼런스
+- SpeedSketch (MIT, Copyright (c) 2025 Ava Pun, https://github.com/AvaLovelace1/speed-sketch)
+  - `src/lib/components/Gridlines.svelte`의 방식을 바닐라 JS로 옮김: `viewBox`를 칸 수(`0 0 3 4`)로 잡고 `preserveAspectRatio="none"`으로 틀에 맞춰 늘림, `vector-effect="non-scaling-stroke"`로 선 굵기 1px 유지, 가로선 `M 0 r H 열`·세로선 `M c 0 V 행`
+  - 원본은 바깥 테두리(rect)도 그리지만, 우리 틀에는 테두리가 이미 있어서 안쪽 선만 그림
+
+### 정한 값 (12/9)
+- 3×4칸, 선 1px `rgba(0,0,0,0.25)`, 안쪽 선만, 기본 꺼짐, 버튼은 두 도구 막대에 두고 상태 공유
+- 개발 단계: v1.1을 격자로, 자료 검색 다듬기는 v1.2로 미룸
+
 ## v1.0 — 2026-12-09
 
 배포 + README

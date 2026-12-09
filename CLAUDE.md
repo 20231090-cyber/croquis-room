@@ -26,6 +26,8 @@
 - Openverse API (코드 MIT, 이미지는 각각 CC·퍼블릭 도메인): `GET https://api.openverse.org/v1/images/?q=검색어`
   - 키 없이 요청. 한 번에 최대 20장, 검색어당 최대 240장. 한도 분당 100번·하루 1000번. CORS 허용
   - 결과마다 title, url, thumbnail, creator, license, license_url, attribution 있음 → 화면에 저작자·라이선스 표시
+- SpeedSketch (MIT, Copyright (c) 2025 Ava Pun, https://github.com/AvaLovelace1/speed-sketch): 격자. 12/9 추가
+  - `src/lib/components/Gridlines.svelte`의 SVG 격자 방식만 `js/grid.js`에 바닐라 JS로 옮김 (파일 복사 아님). 원본 클론: `C:\Unix_Project\references\speed-sketch`
 - 제외: MediaPipe(전신 사진에서 손발이 잘림, 12/3 결정), imgly 배경 제거(AGPL), DoodleNet·ml5.js, Excalidraw
 
 ## 정해진 값
@@ -61,6 +63,10 @@
   - 크기 슬라이더 50~150%, 단계 5% / 회전 슬라이더 −45°~+45°, 단계 1° / 이동은 드래그
   - 원위치: 위치·크기·회전만 되돌림 (사진 흐리게는 그대로)
   - [이동] / [붉은 펜] 버튼으로 마우스 역할 전환. 붉은 펜 표시는 원본 기준 고정, [붉은 펜 지우기] 하나만
+- 그리드 (12/9 결정)
+  - 3×4칸 (한 칸 200px), 안쪽 선만 (세로 2, 가로 3). 선 1px, `rgba(0,0,0,0.25)`, pointer-events: none
+  - 자료 틀(사진 위)·그리기 판(캔버스 아래)·겹쳐 보기(내 그림 아래)에 같은 격자
+  - [그리드] 버튼을 연습·겹쳐 보기 도구 막대 양쪽에, 상태 공유. 기본 꺼짐
 - 점수·판정 기능 없음 (크로키 목적은 동세·비율·생략이지 트레이싱 정확도가 아님)
 - 디자인: 심플+모던, 흑백 위주, 글은 짧게. 직접 그릴 에셋 없음
 
@@ -79,7 +85,8 @@
 | v0.4 | 자료 다듬기 | 연습 화면 도구 막대에 흑백 전환, 대비 슬라이더 (다듬기 화면 대신 연습 화면에 넣음, 12/9 결정) |
 | v0.5 | 연속 연습 + 겹쳐 보기 | 다음·중단, 진행 표시, 드래그·크기·회전·사진 흐리게·원위치·붉은 펜 |
 | v1.0 | 배포·README | GitHub Pages에서 처음부터 끝까지 동작 |
-| v1.1 | 자료 검색 다듬기 | v1.0 다음에 한다. 지금은 시스템 완성(v0.3~v1.0)을 먼저 한다 |
+| v1.1 | 격자 | 자료 틀·그리기 판·겹쳐 보기에 3×4칸 격자, [그리드] 켜기/끄기 |
+| v1.2 | 자료 검색 다듬기 | v1.1 다음에 한다 |
 
 ## 실행·테스트
 - VS Code Live Server로 `index.html` 열기 (ES 모듈이라 file:// 로는 동작 안 함)

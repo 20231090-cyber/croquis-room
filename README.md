@@ -4,7 +4,7 @@
 
 - 유닉스시스템프로그래밍 기말 프로젝트 (2026-2)
 - 배포 주소: https://20231090-cyber.github.io/croquis-room/
-- 버전: v1.0
+- 버전: v1.1
 
 ## 소개
 
@@ -41,10 +41,12 @@
   - 연습 시간 30초 / 1분 / 2분 / 5분. 시작 전과 시간이 끝난 뒤에는 그릴 수 없음
   - 흑백 켜기/끄기, 대비 100~200% (변경 금지 자료에는 쓸 수 없음)
   - 진행 표시 (예: 3/20), 중단
+  - 그리드: 3×4칸 격자(한 칸 200px)를 자료 틀과 그리기 판에 같이 표시. 비율을 맞춰 보기 쉽게 함 (기본 꺼짐)
 - 겹쳐 보기
   - 원본 위에 내 그림을 겹쳐 표시. "사진 흐리게" 슬라이더로 사진만 흐리게
   - 내 그림 드래그 이동, 크기(50~150%), 회전(−45°~45°), 원위치
   - 붉은 펜으로 표시, 붉은 펜 지우기
+  - 그리드 (연습 화면과 켜짐/꺼짐이 같음)
   - 다음 장으로 넘어가기, 마지막 장에서 끝내기, 중단
 
 ## 사용법
@@ -79,6 +81,7 @@
 | `js/timer.js` | 연습 시간 타이머 |
 | `js/session.js` | 연속 연습: 자료 순서와 진행 표시 |
 | `js/overlay.js` | 겹쳐 보기: 이동·크기·회전, 사진 흐리게, 붉은 펜 |
+| `js/grid.js` | 그리드: 3×4칸 격자 (SVG) |
 | `lib/atrament/` | Atrament 5.1.0 원본 파일과 라이선스 (고치지 않음) |
 | `CHANGELOG.md` | 버전별 변경 기록 |
 | `CLAUDE.md` | Claude Code 작업 규칙과 정한 값 |
@@ -89,8 +92,10 @@
 | --- | --- | --- |
 | [Atrament](https://github.com/jakubfiala/atrament) 5.1.0 | 그리기 판과 겹쳐 보기의 붉은 펜 (선 그리기, 지우개, 그리기 막기) | MIT (Copyright 2024 Jakub Fiala) |
 | [Openverse](https://github.com/WordPress/openverse) API | 자료 사진 검색 `GET https://api.openverse.org/v1/images/` | 코드 MIT (Copyright 2021 Openverse), 이미지는 사진마다 다름 |
+| [SpeedSketch](https://github.com/AvaLovelace1/speed-sketch) | 그리드. `src/lib/components/Gridlines.svelte`의 SVG 격자 방식을 바닐라 JS로 옮김 | MIT (Copyright (c) 2025 Ava Pun) |
 
 - Atrament는 `lib/atrament/`에 원본 `dist/esm/index.js`를 고치지 않고 복사했고, 라이선스 파일을 함께 두었습니다. 코드에서 Atrament를 쓴 부분은 주석에 `[레퍼런스]`로 표시했습니다.
+- SpeedSketch는 Svelte로 만든 프로그램이라 파일을 복사하지 않고, 격자를 그리는 방식(칸 수로 잡은 SVG 좌표, 선 굵기 유지)만 `js/grid.js`에 옮겼습니다. 그 부분은 주석에 `[레퍼런스]`와 저작권을 적었습니다.
 - Openverse로 찾은 사진은 CC 라이선스나 퍼블릭 도메인이고 사진마다 조건이 다릅니다. 그래서 썸네일과 연습 화면에 제목·저작자·라이선스(링크)를 표시했습니다.
 - 변경 금지(by-nd, by-nc-nd) 사진은 흑백·대비를 막았습니다. 겹쳐 보기는 원본을 바꾸지 않고 위에 층을 얹는 방식이라 모든 사진에 허용했습니다.
 - 흑백·대비는 CSS filter로 했습니다. 다른 사이트의 이미지를 캔버스에서 픽셀 단위로 읽으면 CORS 때문에 막힐 수 있기 때문입니다.

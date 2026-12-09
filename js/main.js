@@ -5,6 +5,7 @@ import { getPicked, showInFrame, makeCredit } from './materials.js';
 import { setAdjust } from './adjust.js';
 import { startSession, current, hasNext, goNext, progressText } from './session.js';
 import { openOverlay } from './overlay.js';
+import './grid.js';
 
 const pickScreen = document.getElementById('pick-screen');
 const practiceScreen = document.getElementById('practice-screen');
