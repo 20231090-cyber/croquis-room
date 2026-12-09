@@ -70,7 +70,7 @@
 **[참고]**
 - [Atrament](https://github.com/jakubfiala/atrament) 5.1.0 — 그리기 판, 붉은 펜
 - [Openverse API](https://github.com/WordPress/openverse) — 사진 검색
-- [Unsplash API](https://unsplash.com/documentation) — 사진 검색 ([가이드라인](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)에 맞춰 핫링크·다운로드 집계·저작자 표시)
+- [Unsplash API](https://unsplash.com/documentation) — 사진 검색 ([가이드라인](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines)에 맞춰 핫링크·다운로드 집계·저작자 표시)s
 - [SpeedSketch](https://github.com/AvaLovelace1/speed-sketch) — 격자 그리는 방식 (`Gridlines.svelte`)
 - [Tabler Icons](https://github.com/tabler/tabler-icons) 3.56.0 — 아이콘 22개 (SVG 경로만 `index.html`에 넣음)
 
@@ -105,6 +105,4 @@
 - Tabler Icons: MIT (Copyright (c) 2020-2026 Paweł Kuna)
 - SpeedSketch: MIT (Copyright (c) 2025 Ava Pun)
 - 로고는 직접 그림
-- AI 사용: 코드 초안 작성과 로고의 이진화·벡터(SVG) 변환에 Claude(Claude Code)를 사용했고, 코드는 직접 테스트·수정함
 
-자세한 변경 내역은 [CHANGELOG.md](CHANGELOG.md) 참고.
