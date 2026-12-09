@@ -16,6 +16,7 @@ const clock = document.getElementById('clock');
 const notice = document.getElementById('notice');
 const progress = document.getElementById('progress');
 const startButton = document.getElementById('start');
+const skipButton = document.getElementById('skip');
 const toolButtons = document.querySelectorAll('#tools button');
 const timeButtons = document.querySelectorAll('#times button');
 
@@ -52,6 +53,7 @@ function showSheet() {
   clock.textContent = formatTime(seconds);
   progress.textContent = progressText();
   notice.textContent = '시간을 고르고 시작을 누르세요';
+  skipButton.hidden = false;      // 시작 전에만 건너뛰기
   showScreen(practiceScreen);
 }
 
@@ -106,6 +108,7 @@ startButton.addEventListener('click', () => {
   reset();
   setLocked(false);
   setRunning(true);
+  skipButton.hidden = true;
   notice.textContent = '그리는 중';
 
   startTimer(
@@ -120,14 +123,19 @@ startButton.addEventListener('click', () => {
 });
 
 // 다음 장 또는 끝내기
-nextButton.addEventListener('click', () => {
+function nextOrEnd() {
   if (hasNext()) {
     goNext();
     showSheet();
   } else {
     endSession();
   }
-});
+}
+
+nextButton.addEventListener('click', nextOrEnd);
+
+// 건너뛰기: 겹쳐 보기 없이 다음 장 (목록에서 빼지 않음)
+skipButton.addEventListener('click', nextOrEnd);
 
 // 중단 (연습·겹쳐 보기 화면)
 document.getElementById('stop').addEventListener('click', endSession);
