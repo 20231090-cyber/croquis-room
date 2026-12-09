@@ -1,7 +1,7 @@
 // 자료 고르기: 검색 결과, 내 사진 올리기, 고른 자료 목록
 import { searchImages } from './openverse.js';
 
-const MAX_PICK = 20;                          // 최대 장수
+const MAX_PICK = 20;                          // 검색 자료 최대 장수 (내 사진은 제한 없음)
 const ND_LICENSES = ['by-nd', 'by-nc-nd'];    // 변경 금지 라이선스
 
 const form = document.getElementById('search-form');
@@ -11,6 +11,9 @@ const moreButton = document.getElementById('more');
 const message = document.getElementById('pick-msg');
 const dropZone = document.getElementById('drop');
 const fileInput = document.getElementById('file');
+const folderInput = document.getElementById('folder');
+const pickedBar = document.querySelector('.picked-bar');
+const expandButton = document.getElementById('expand');
 const pickedBox = document.getElementById('picked');
 const pickedCount = document.getElementById('picked-count');
 const goButton = document.getElementById('go');
@@ -81,18 +84,27 @@ function isPicked(id) {
   return picked.some((item) => item.id === id);
 }
 
+function isMyPhoto(item) {
+  return item.id.startsWith('my-');
+}
+
+// 고른 검색 자료 장수
+function searchCount() {
+  return picked.filter((item) => !isMyPhoto(item)).length;
+}
+
 // 막대 위에 2.5초 알림
-function showLimit() {
-  limitMessage.textContent = `최대 ${MAX_PICK}장까지 고를 수 있습니다.`;
+function showToast(text) {
+  limitMessage.textContent = text;
   limitMessage.hidden = false;
   clearTimeout(limitTimer);
   limitTimer = setTimeout(() => { limitMessage.hidden = true; }, 2500);
 }
 
-// 고르기. 20장이 차면 false
+// 고르기. 검색 자료가 20장 차면 false (내 사진은 제한 없음)
 function pick(item) {
-  if (picked.length >= MAX_PICK) {
-    showLimit();
+  if (!isMyPhoto(item) && searchCount() >= MAX_PICK) {
+    showToast(`검색 자료는 최대 ${MAX_PICK}장까지 고를 수 있습니다.`);
     return false;
   }
   picked.push(item);
@@ -105,7 +117,7 @@ function unpick(id) {
   const index = picked.findIndex((item) => item.id === id);
   if (index === -1) return;
   const [item] = picked.splice(index, 1);
-  if (item.id.startsWith('my-')) URL.revokeObjectURL(item.src);   // 내 사진 주소 정리
+  if (isMyPhoto(item)) URL.revokeObjectURL(item.src);   // 내 사진 주소 정리
   message.textContent = '';
 }
 
@@ -119,6 +131,7 @@ function renderPicked() {
     const img = document.createElement('img');
     img.src = item.thumb;
     img.alt = item.title;
+    img.loading = 'lazy';    // 보일 때만 불러오기
 
     const remove = document.createElement('button');
     remove.textContent = '×';
@@ -132,7 +145,8 @@ function renderPicked() {
     pickedBox.append(box);
   });
 
-  pickedCount.textContent = `${picked.length}/${MAX_PICK}`;
+  const searched = searchCount();
+  pickedCount.textContent = `검색 ${searched}/${MAX_PICK} · 내 사진 ${picked.length - searched}`;
   goButton.disabled = picked.length === 0;
   cards.forEach((card, id) => card.classList.toggle('picked', isPicked(id)));
 }
@@ -213,22 +227,33 @@ form.addEventListener('submit', (event) => {
 
 moreButton.addEventListener('click', loadNextPage);
 
-// 내 사진 추가
+// 내 사진 추가 (읽힌 순서 그대로). 추가한 장수를 돌려줌
 function addFiles(files) {
+  let count = 0;
   for (const file of files) {
     if (!file.type.startsWith('image/')) continue;   // 이미지만
-    const item = fromFile(file);
-    if (!pick(item)) {
-      URL.revokeObjectURL(item.src);
-      break;
-    }
+    pick(fromFile(file));
+    count += 1;
   }
   renderPicked();
+  return count;
 }
 
 fileInput.addEventListener('change', () => {
   addFiles(fileInput.files);
   fileInput.value = '';                 // 같은 파일 다시 고르기 허용
+});
+
+// 폴더 넣기 (하위 폴더 포함)
+folderInput.addEventListener('change', () => {
+  if (addFiles(folderInput.files) === 0) showToast('이미지가 없는 폴더예요');
+  folderInput.value = '';
+});
+
+// 고른 목록 막대 펼치기/접기
+expandButton.addEventListener('click', () => {
+  const open = pickedBar.classList.toggle('open');
+  expandButton.textContent = open ? '접기' : '펼치기';
 });
 
 dropZone.addEventListener('dragover', (event) => {

@@ -20,6 +20,12 @@
         내 사진 올리기 · 끌어다 놓기
         <input id="file" type="file" accept="image/*" multiple hidden>
       </label>
+
+      <!-- 폴더 넣기: 하위 폴더까지, 이미지만 (브라우저 밖으로 보내지 않음) -->
+      <label class="drop">
+        폴더 넣기
+        <input id="folder" type="file" webkitdirectory hidden>
+      </label>
     </div>
 
     <p id="pick-msg" class="msg"></p>
@@ -31,8 +37,9 @@
     <!-- 고른 자료 목록: 고른 순서 = 연습 순서 -->
     <div class="picked-bar">
       <p id="limit-msg" class="toast" hidden></p>
-      <span id="picked-count">0/20</span>
+      <span id="picked-count">검색 0/20 · 내 사진 0</span>
       <div id="picked" class="strip"></div>
+      <button id="expand">펼치기</button>
       <button id="go" class="primary" disabled>다음</button>
     </div>
   </section>

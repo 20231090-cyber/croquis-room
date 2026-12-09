@@ -207,6 +207,15 @@ a { color: inherit; }
   min-height: 64px;
 }
 
+/* 펼친 막대: 여러 줄 격자, 화면 높이의 40%까지, 넘치면 세로 스크롤 */
+.picked-bar.open .strip {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 40vh;
+}
+
 .mini {
   position: relative;
   flex: none;
